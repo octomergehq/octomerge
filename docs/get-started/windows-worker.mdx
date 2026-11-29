@@ -1,0 +1,68 @@
+---
+title: "Run a worker on Windows"
+description: "Connect a Windows PC as a worker or a remote, running in WSL2."
+---
+
+On Windows the worker runs in WSL2, the Linux that Windows 10 and 11 include: its workspace, agents' commands and terminals are in a Linux distribution on your PC, and agents' commands can start Windows programs too. [`otti`](/cli/otti#on-windows) also runs on Windows directly.
+
+## Install WSL and Ubuntu
+
+In PowerShell, as administrator:
+
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+
+Restart when Windows asks (WSL needs virtualization turned on in the computer's firmware), open **Ubuntu 24.04** from the Start menu, and choose a user name and password. The distribution keeps its disk on your C: drive.
+
+## Install and start the worker
+
+In Ubuntu, install Git, Node.js, npm and Bun, then the worker, as on any Linux machine ([Connect a worker](/get-started/add-worker)):
+
+```bash
+sudo apt update && sudo apt install -y git nodejs npm unzip
+curl -fsSL https://bun.sh/install | bash
+source ~/.bashrc
+bun install --global --backend=copyfile --exact @octomerge/otti-worker @octomerge/otti --registry https://npm.octomerge.dev
+otti-worker auth
+otti-worker start --label my-pc
+```
+
+Ubuntu 24.04's Git, 2.43, is new enough. For a remote instead of a worker, sign in with `otti-worker auth --remote` and start it with `otti-worker start --remote --label my-pc` ([Connect a remote](/get-started/add-remote)).
+
+Keep the worker's files in Ubuntu, where they are by default, rather than under `/mnt/c`: Windows' drive is much slower from WSL. The worker in Ubuntu and an `otti` you run on Windows are two machines to Octomerge, each with its own sign-in.
+
+## Start it when you sign in to Windows
+
+Windows stops a WSL distribution once nothing runs in it, so a worker you start in a terminal runs while that terminal is open. To start it in the background whenever you sign in to Windows, without a window, add a script in Ubuntu, with your label:
+
+```bash
+cat > ~/start-otti-worker.sh <<'EOF'
+#!/bin/bash
+export PATH="$HOME/.bun/bin:$PATH"
+exec otti-worker start --label my-pc >> ~/otti-worker.log 2>&1
+EOF
+```
+
+and a shortcut to it in your Startup folder, in PowerShell:
+
+```powershell
+$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Startup'))\Octomerge worker.lnk")
+$shortcut.TargetPath = "$env:WINDIR\System32\conhost.exe"
+$shortcut.Arguments = "--headless $env:WINDIR\System32\wsl.exe -d Ubuntu-24.04 --cd ~ --exec /bin/bash start-otti-worker.sh"
+$shortcut.Save()
+```
+
+The worker's output goes to `~/otti-worker.log` in Ubuntu. A second start for the same worker stops at once, so starting it in a terminal as well does no harm. To stop it starting, delete the shortcut: **Run** (Windows+R) `shell:startup` opens the folder.
+
+## What agents can do there
+
+- Everything they do on a Linux worker. Their commands get Linux's `PATH`, without Windows' folders: they start Windows programs by path, such as `/mnt/c/Windows/System32/cmd.exe /d /c ver` or `/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe`, and find your C: drive at `/mnt/c`. Windows programs they start run in your Windows session, as if you had started them.
+- Docker: install Docker Engine in Ubuntu and let your user run it, then restart Ubuntu (`wsl --terminate Ubuntu-24.04` in PowerShell) and the worker. It needs systemd, which Ubuntu 24.04 for WSL turns on (`[boot] systemd=true` in `/etc/wsl.conf`).
+
+  ```bash
+  sudo apt install -y docker.io
+  sudo usermod -aG docker $USER
+  ```
+
+- A worker stopped hard, as by `wsl --terminate` or a crash, carries on by itself at its next start, as after any [hard stop](/get-started/add-worker#changes-made-while-the-worker-was-stopped).

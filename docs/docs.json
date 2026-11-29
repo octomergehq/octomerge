@@ -24,6 +24,7 @@
               "get-started/worker-container",
               "get-started/cloud-server",
               "get-started/add-remote",
+              "get-started/windows-worker",
               "get-started/macos-worker",
               "get-started/browser",
               "get-started/browser-container",
