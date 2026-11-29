@@ -34,7 +34,7 @@ To pass a message on stdin in PowerShell ([Start and continue a conversation](#s
 
 ```powershell
 @'
-Fix the build: `bun run typecheck` fails since $OTTI_ROOT moved.
+Remove exactly those: `docker rm -f -v <name>`, plus the folder in $env:TEMP.
 '@ | otti session prompt --prompt-file - SESSION_ID
 ```
 
