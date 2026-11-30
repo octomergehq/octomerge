@@ -16,6 +16,30 @@ Octomerge may stop accepting changes from an `otti` that is too old for it. Such
 
 Approve the matching device code in the browser. The CLI saves its credential in `~/.config/r5d/r5dctl/config.json`, readable only by your account. One sign-in per machine and server is enough: `otti auth login`, `otti-worker auth` and `otti-browser auth` (`auth` alone is their `auth login`) save the same credential for the server they sign in to, which `otti`, the worker (`otti-worker start`) and the browser (`otti-browser start`) on that machine share. Device credentials stay valid until revoked or signed out. `auth logout` revokes the credential, which signs out the worker and the browser that used it too; **Settings → CLI & API → Authorized devices** does the same.
 
+### On Windows
+
+`otti` runs on Windows 10 and 11, in PowerShell, Windows PowerShell, Command Prompt and Git Bash. Install [Bun](https://bun.sh) and [Node.js](https://nodejs.org) 18 or newer, then `otti` the same way:
+
+```powershell
+powershell -c "irm bun.sh/install.ps1 | iex"
+bun install --global --backend=copyfile --exact @octomerge/otti --registry https://npm.octomerge.dev
+otti auth login
+```
+
+Bun's installer adds `%USERPROFILE%\.bun\bin`, where the install puts `otti.exe`, to your `PATH`: open a new terminal after installing it. The sign-in is saved in `%USERPROFILE%\.config\r5d\r5dctl\config.json`, which only your account and the computer's administrators can read.
+
+With npm instead (`npm install -g @octomerge/otti --registry https://npm.octomerge.dev`), PowerShell refuses the `otti.ps1` npm creates while running scripts is disabled, as it is by default ("running scripts is disabled on this system"). Run `otti.cmd` there, or allow the scripts you install with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+To pass a message on stdin in PowerShell ([Start and continue a conversation](#start-and-continue-a-conversation)), use a single-quoted here-string, which keeps it exactly as written, like a heredoc with a quoted delimiter:
+
+```powershell
+@'
+Remove exactly those: `docker rm -f -v <name>`, plus the folder in $env:TEMP.
+'@ | otti session prompt --prompt-file - SESSION_ID
+```
+
+Windows PowerShell 5.1 sends text to programs as ASCII unless told otherwise, so every other character arrives as `?`. Run `$OutputEncoding = [System.Text.UTF8Encoding]::new()` first, use PowerShell 7, which sends UTF-8, or save the message in a file and pass `--prompt-file PATH`.
+
 ### What a sign-in may do
 
 When you approve a sign-in, you choose what its credential may do:
