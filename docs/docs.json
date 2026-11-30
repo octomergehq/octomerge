@@ -8,6 +8,15 @@
     "light": "#22D3EE",
     "dark": "#0E7490"
   },
+  "navbar": {
+    "links": [
+      {
+        "label": "Community",
+        "href": "https://octomerge.dev/discord",
+        "icon": "discord"
+      }
+    ]
+  },
   "navigation": {
     "tabs": [
       {

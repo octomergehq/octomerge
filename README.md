@@ -11,6 +11,7 @@ This repository holds Octomerge's user manual and its public issue tracker.
 
 - **Use Octomerge:** [octomerge.dev](https://octomerge.dev)
 - **Read the manual:** [docs.octomerge.dev](https://docs.octomerge.dev)
+- **Join the community:** [Discord](https://octomerge.dev/discord): get help, see what others build with their agents, and share yours
 - **Report a problem:** [open an issue](https://github.com/octomergehq/octomerge/issues/new/choose)
 
 ## Report a problem
@@ -23,6 +24,7 @@ Found a bug in Octomerge, or a mistake in the manual? Search the [open issues](h
 
 Issues are public. Leave out secrets, tokens, private repository contents and anything else you wouldn't post publicly.
 
+- **A question about using Octomerge:** ask the [community on Discord](https://octomerge.dev/discord).
 - **An idea or a missing feature:** open a [feature request](https://github.com/octomergehq/octomerge/issues/new?template=feature_request.yml).
 - **A security vulnerability:** don't open an issue. Email [contact@octomerge.dev](mailto:contact@octomerge.dev) ([SECURITY.md](SECURITY.md)).
 - **Plans, teams and Enterprise:** use the [contact form](https://octomerge.dev/contact).
