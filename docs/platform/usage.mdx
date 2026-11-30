@@ -1,9 +1,41 @@
 ---
 title: "Usage and limits"
-description: "What your account holds and runs against its limits: your workspace's files, storage and checkouts, your archive, each project's history, and your agents running at once."
+description: "Track token and model usage with configurable cost estimates, and check what your account holds and runs against its workspace, archive, project history and agent limits."
 ---
 
-**Settings → Usage** shows what your account holds and runs against its limits, with the share of each limit in use. It updates by itself while it is open. A limit comes from your plan, from an administrator, or from Octomerge's defaults, and the page says which. The Standard plan and a team's [Team plan](/platform/teams#the-team-plan) give the defaults below; the Pro plan gives more.
+Octomerge tracks usage in two places:
+
+- **Usage** (`/usage`, from the bar-chart icon in the sidebar, under **More**, or with **⌘U** / **Ctrl+U**) shows your token volume, prompt-cache hit rate and estimated API-equivalent cost across models, connections and projects.
+- **Settings → Workspace & limits** (`/settings/usage`) shows what your account holds and runs against its limits, with the share of each limit in use.
+
+## Token and model usage
+
+Open **Usage** to inspect token consumption and estimated costs across your chats over **24h**, **7d**, **30d** or **90d**, filtered by project or model connection, and switched between **Cost** and **Tokens**.
+
+- **Overview and chart**: shows the headline cost or processed-token total, session and step counts, a ranked list of connections, and an hourly (`24h`) or daily (`7d`–`90d`) trend chart.
+- **Token and effort breakdowns**: breaks usage down into cached input, uncached input, cache write and output tokens — with prompt-cache hit rate and estimated cache savings — plus reasoning effort (`low`, `medium`, `high`, `xhigh`, `max`).
+- **Model, Project and Day tabs**: inspect per-model, per-project and daily totals; select a model row to open its detail view and jump straight to its rate settings.
+
+Historical usage survives deleting a chat so past totals remain accurate.
+
+### Model cost parameters and presets
+
+Cost figures are **estimated API-equivalent rates** (USD per 1M input, output, cache-read and cache-write tokens) rather than a live billing ledger. Open **Model prices** from **Usage** — or **Cost parameters**, **Rates**, or any model's rate chip in **Settings → Models** — to view or customize rates:
+
+- **Built-in presets** cover Open LLM Router models, Otti Connect (**Your agents**) models, and standard Anthropic, OpenAI, Bedrock and Gemini API models. Models without a preset appear as **Unpriced** with an amber indicator until you set a rate.
+- **Custom overrides** apply retroactively across historical charts and session dialogs, and are kept separate from provider model catalogs so refreshing models never overwrites your rates. Explicit `$0` rates count as priced (not unpriced).
+- **Set subscription models to $0** zeroes estimated costs for subscription-backed connections, and **Reset all to presets** restores default rates.
+
+### Session and sub-agent usage
+
+Open any conversation's **⋯** / **⋮** menu and select **Usage & cost…** (which previews the tree's estimated cost and token count directly in the menu) to inspect that chat together with its entire descendant sub-agent tree:
+
+- Total estimated cost split between the session itself and its sub-agents, plus processed tokens, cache hit rate and cache savings.
+- A nested tree of the session and its sub-agents with status, model, effort, steps, cache hit rate, tokens and estimated cost — select any sub-agent row to open its chat. Opened on a sub-agent, a banner links back to the root conversation.
+
+## Workspace and limits
+
+**Settings → Workspace & limits** shows what your account holds and runs against its limits, with the share of each limit in use. It updates by itself while it is open and links to **Token & model usage** at the top. A limit comes from your plan, from an administrator, or from Octomerge's defaults, and the page says which. The Standard plan and a team's [Team plan](/platform/teams#the-team-plan) give the defaults below; the Pro plan gives more.
 
 ## Workspace
 
