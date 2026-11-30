@@ -53,7 +53,7 @@ $shortcut.Arguments = "--headless $env:WINDIR\System32\wsl.exe -d Ubuntu-24.04 -
 $shortcut.Save()
 ```
 
-The worker's output goes to `~/otti-worker.log` in Ubuntu. A second start for the same worker stops at once, so starting it in a terminal as well does no harm. To stop it starting, delete the shortcut: **Run** (Windows+R) `shell:startup` opens the folder.
+The worker's output goes to `~/otti-worker.log` in Ubuntu. It starts a minute or two after you sign in: Windows opens the apps in your Startup folder after its other startup apps, one after another. After Windows restarts, it starts once you sign in again. A second start for the same worker stops at once, so starting it in a terminal as well does no harm. To stop it starting, delete the shortcut: **Run** (Windows+R) `shell:startup` opens the folder.
 
 ## What agents can do there
 
