@@ -132,11 +132,11 @@ these checks.
   machine.
 - `otti --json ps history --worker <label> --limit 30`: commands that
   ended recently (`completedAt`).
-- `otti --json sessions recent --limit 30` lists project chats, without
-  their worker: run `otti session status <id>` for those updated in the
-  last hour. A session whose `Worker` is your label and that is running or
-  queued works there. Workspace chats aren't listed: one that works on this
-  worker shows in the two lists above.
+- `otti --json sessions recent --worker <label> --limit 30` lists recent active
+  project and workspace chats assigned to `<label>` (excluding archived chats),
+  ordered by recent activity. Each entry includes `workerLabel`, live
+  `runState` and `lastActivityAt`; a session whose `runState` is `running` or
+  `queued` works there.
 - You run on this machine, so you can look at a terminal's shell (its `pid`)
   directly: `pgrep -P <pid> -a` shows the command it runs (nothing: it waits
   at its prompt), and
