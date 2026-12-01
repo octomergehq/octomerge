@@ -122,18 +122,27 @@ The web viewer uses your signed-in account on that installation, with the same o
 
 ```bash
 otti get projects
+otti create project my-notes --no-remote
+otti create project api --github acme/api
 otti describe project my-project
+otti rename project my-project new-name
+otti -p my-project remote status
+otti -p my-project remote sync
 otti -p my-project get branches
 otti -p my-project get sessions --branch main
 otti -p my-project create branch fix/tests \
   --source worktree:main --working-tree carry
 ```
 
+`otti create project SLUG` creates a project with no remote (`--no-remote`), an existing provider repository (`--github owner/repo` or numeric repository ID, or `--provider PROVIDER --repo owner/repo|ID`), a new GitHub repository (`--create-github [--repo-name NAME] [--private|--public] [--description TEXT]`), an SSH remote (`--ssh URL [--key deploy|account]`), or an HTTPS remote (`--https URL [--username USER] [--token TOKEN]`). Manage a project's remote with `otti -p PROJECT remote [status|connect|sync|check-access|retry-import|remove]`. For a renamed or transferred GitHub repository, `otti -p PROJECT remote sync` refreshes the stored URL, identity, repository name, team repository keys, and worker `origin` remotes by the repository's stable GitHub ID.
+
+`otti rename project OLD NEW [--wait|--no-wait]` (or `otti update project OLD --slug NEW [--wait|--no-wait]`) safely renames a project across storage and workers, moving `projects/OLD/<branch>` to `projects/NEW/<branch>`, rewriting in-checkout shown plan paths, and preserving conversations, branches, archives, environment variables, shares, and schedules. Stop active conversations and running shell commands in the project before renaming; every active workspace worker must be up to date.
+
 `-p` accepts a project ID or the project's slug (its name within your account, as `otti get projects` lists it). `--working-tree carry` starts the branch at the commit Octomerge last synchronized from the source checkout, with the source checkout's synchronized uncommitted changes still uncommitted, like `git switch -c`; `clean` starts from that commit. A worker synchronizes a change within seconds of making it. When an agent runs the command in its shell, the branch starts from the source as the agent's worker has it at that moment, unpushed commits and an edit made a second before included. A branch from the remote (`--source remote:BRANCH`) always starts clean, and `--working-tree` defaults to `clean` for it. The command answers once the branch is ready and prints it, or says why it was refused, for example when the name is taken or the source branch has never synchronized. Every worker receives the new branch's files and sets up its checkout by itself; `otti -p PROJECT -b BRANCH checkout path` from a conversation on a worker sets it up there at once.
 
 `otti -p PROJECT get branches --remote` lists the branches of the project's remote that Octomerge has no branch of, someone else's or yours from another machine: each with its last commit's date and author, its pull request (`review=#409 open`, on GitHub) and its first message line, newest first. By default only those not merged (commits the primary branch doesn't have, and no pull request merged or closed at their last commit); `--all` lists every one, `--name TEXT` those whose name contains it. Octomerge reads the remote when asked, unless it did in the last three minutes (`--refresh` reads it again), and the command waits up to a minute for the read. A read-only sign-in (`auth login --read-only`) can't ask for a read: the command then prints the list as last read, and says so. A branch name that holds a control or bidirectional character, which anyone who can push to the remote can give a branch, is printed quoted with that character escaped (`"fix/c1\u0085x"`), so it can't act on your terminal or reorder the line; `--json` keeps it as it is. Continue one with `create branch NAME --source remote:NAME`: under the same name, Pull and Push go to the same branch on the remote. See [Branches only on the remote](/platform/git-remotes#branches-only-on-the-remote).
 
-When something that clears by itself stands in the way, such as a source that has not synchronized yet, `--no-wait` refuses at once and `--wait` waits until it clears. Without either, your own credential is refused at once and an agent waits. A wait that takes longer than the request prints what it waits for and keeps waiting until the branch is created; Ctrl-C cancels it. The same `--wait` and `--no-wait` work with `delete branch` and `delete project` (a conversation still running), `session start --new-worktree` and `session set-worker`.
+When something that clears by itself stands in the way, such as a source that has not synchronized yet, `--no-wait` refuses at once and `--wait` waits until it clears. Without either, your own credential is refused at once and an agent waits. A wait that takes longer than the request prints what it waits for and keeps waiting until the branch is created; Ctrl-C cancels it. The same `--wait` and `--no-wait` work with `rename project`, `delete branch` and `delete project` (a conversation still running), `session start --new-worktree` and `session set-worker`.
 
 With your own credential, the operation waits only while the command waits for it: the command reads its state again and again, and when nothing has read it for a minute (the command was stopped, or could not reach Octomerge all that time), Octomerge cancels it and none of it runs. The command then says so. An agent's wait goes on without it: the operation runs as soon as what it waits for changes, and the agent receives its outcome as a wake.
 

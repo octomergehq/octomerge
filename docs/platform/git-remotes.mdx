@@ -174,7 +174,10 @@ The project's **Repository** settings show the remote, the key it uses with its 
 - **Use account key** or **Use a deploy key instead**: switch between the project's own key and your account key for the host. Switching to the account key first checks that it can read the repository.
 - **Remove remote**: the project keeps its branches and history and has no remote afterwards. Octomerge deletes the project's deploy key; remove it on the host too. Deleting the project also deletes its key.
 - **Add a remote** to a project without one: a GitHub repository (where your installation offers GitHub), an SSH remote or an HTTPS remote. The project keeps its history; Octomerge only records the remote.
+- **Sync with GitHub**: when a connected GitHub repository was renamed or transferred, refreshes the stored remote URL, repository name, team links, and worker `origin` remotes using its stable GitHub repository ID.
 - **Retry import**: when the repository's import failed or stopped before it finished ([If an import fails](#if-an-import-fails)).
+
+In the project's **General** settings, you can also **rename the project** (its slug and `projects/<slug>/<branch>` checkout directory) across storage and connected workers while keeping all conversations, branches, archives, environment variables, shares, and schedules. Stop active conversations and running commands in the project first, and make sure every active workspace worker is updated.
 
 For an HTTPS remote they show which credential it uses, the project's own or your account's for the host, and when it was saved and last used. **Replace credentials** checks the new ones before switching to them while the remote works; **Use account credential instead** deletes the project's own token. Removing the remote deletes the project's token: revoke it on the host too if nothing else uses it.
 

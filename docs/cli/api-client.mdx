@@ -20,7 +20,10 @@ const client = new R5dctlClient({
 });
 
 const projects = await client.projects.list();
+const created = await client.projects.create({ slug: "my-notes", remote: { type: "none" } });
 const project = await client.projects.describe("my-project");
+const renamed = await client.projects.rename(project.id, { slug: "renamed-project" });
+const remoteSync = await client.projects.remote.sync(project.id);
 const sessions = await client.projects.sessions.list(project.id, { branch: "main" });
 ```
 
