@@ -62,7 +62,7 @@ A client whose sign-in lacks the access it needs says which and how to add it, f
 
 ### Approving on the page
 
-**Settings → Workers**, **Settings → Browser** and the onboarding's Worker host and Browser steps show the sign-in command with `--pair <token>`: a one-time token that pairs the sign-in with your account and with the access the command asks for (Full access for `otti-worker auth`, Remote for `otti-worker auth --remote`, Remote with your secrets for `otti-worker auth --remote --secrets`, Browser for `otti-browser auth`). Run it, and its code appears on that page among two others. Pick the one your terminal shows, check what the sign-in may do, and approve. Picking another code refuses the sign-in: run the page's new command then. Only your account sees a paired sign-in, on that page and on the approval page alike.
+**Settings → Workers**, **Settings → Browser** and the onboarding's **Worker** and **Browser** steps show the sign-in command with `--pair <token>`: a one-time token that pairs the sign-in with your account and with the access the command asks for (Full access for `otti-worker auth`, Remote for `otti-worker auth --remote`, Remote with your secrets for `otti-worker auth --remote --secrets`, Browser for `otti-browser auth`). Run it, and its code appears on that page among two others. Pick the one your terminal shows, check what the sign-in may do, and approve. Picking another code refuses the sign-in: run the page's new command then. Only your account sees a paired sign-in, on that page and on the approval page alike.
 
 A paired command works once, for 15 minutes, and the page shows a new one once it is spent or expired. Running the same command twice refuses both sign-ins, in case a copy of it ran somewhere else. With `--pair`, `auth login` always asks, so that the page sees it: on a machine whose sign-in of yours already allows that access, approving changes nothing. A machine signed in to another Octomerge account is refused until you run `auth logout` there. Every client takes `--pair`. An older one refuses the page's command, as an unknown auth command (`r5dp_…`) or an unknown flag, so install the release the page shows first. Without `--pair`, you approve the code on the approval page instead.
 
@@ -74,6 +74,23 @@ otti --base-url https://stage.octomerge.dev auth status
 ```
 
 Production and stage have separate credentials and data. `--no-open` skips opening a local browser; `--no-qr` prints the approval link and code without a QR image.
+
+### Two-step remote sign-in (`auth start` and `auth finish`)
+
+For headless servers, SSH scripts, and coding agents that should not hold an interactive SSH session open while waiting for approval, `otti-worker` splits device authorization into two non-blocking commands:
+
+```bash
+ssh my-server 'otti-worker auth start --no-open --no-qr --json'
+# Open the returned verificationUriComplete in your browser and click Approve, then:
+ssh my-server 'otti-worker auth finish --json'
+```
+
+`auth start` stores the secret `deviceCode` strictly on the target host in a `0600` (owner read/write only) pending-auth file beside `config.json` (`~/.config/r5d/r5dctl/pending-auth.json`, or `<stem>.pending-auth.json` beside `--config`) and exits immediately. It never prints `deviceCode` to stdout or stderr:
+
+- If the host already has a valid sign-in covering the requested access, it returns `status: "current"`.
+- Otherwise, it returns `status: "pending"` with `requestId`, `userCode`, `verificationUri`, `verificationUriComplete`, `expiresAt`, and `requestedScopes`.
+
+Once you approve `verificationUriComplete` in your browser, `otti-worker auth finish [requestId] [--json]` reads the pending `deviceCode` on the target host, polls until approved, saves the credential to the config file, and removes the pending entry. Omit `requestId` when only one pending sign-in exists for that server. `auth start` accepts the same scope flags as `auth login` (`--remote`, `--remote --secrets`, `--access <list>`, `--device-name <name>`, `--base-url <url>`, `--config <file>`).
 
 ### Server and credential
 
@@ -254,6 +271,9 @@ otti -p my-project session start \
   --worker WORKER_LABEL --worktree main \
   "Investigate the failing tests"
 
+otti session start --workspace \
+  "Check which workers are connected and summarize disk usage"
+
 otti session status SESSION_ID
 otti -s SESSION_ID conversation -f
 
@@ -263,7 +283,9 @@ otti session stop SESSION_ID
 otti session resume SESSION_ID --confirm
 ```
 
-Choose an available worker in **Settings → Workers**. Without `--model`, `session start` runs on the project and branch's default model at its default effort; to choose a model and effort, see [models](#models).
+Choose an available worker in **Settings → Workers**. Without `--model`, `session start` runs on the project and branch's default model (or your account's default model for `--workspace`) at its default effort; to choose a model and effort, see [models](#models).
+
+Pass `--workspace` (without `-p`/`--project` or `--worktree`) to start an [account workspace chat](/platform/workspace-chats) directly from the terminal. `--worker WORKER_LABEL` is optional with `--workspace`: when omitted, Octomerge chooses your default worker or your sole eligible live worker. The command prints the session ID and chat URL (`--json` returns the full response), and `-f`/`--follow`/`--watch` attaches to stream the session. `--workspace` cannot be combined with `-p`/`--project`, `--worktree`/`--new-worktree`, or scheduling flags (`--delay`, `--schedule`, `--cron`).
 
 `session prompt` reaches the session on the worker it runs on now, which `session status` shows, and never moves it, whether you or an agent sends it. The output names that worker. Two flags name a worker:
 
@@ -533,6 +555,22 @@ If a reset stops part way, for example because the worker could not reach the se
 
 `workspace recover-hydration` is not a reset of this kind: it keeps the checkout's current files beside the worker's state (under `reset-retained-…/source`, with a `recovery.json`) before it installs an interrupted checkout again. Copies that earlier releases kept on resets stay where they are.
 
+## Account status
+
+```bash
+otti account status
+otti account status --json
+```
+
+`otti account status` checks your account's live setup readiness and prints direct browser URLs for anything that is not configured yet:
+
+- **Models**: default provider and model, enabled connections, live Otti Connect agent hosts, and the ready-to-run `connectCommand`.
+- **Workers**: registered workspace workers with their connection state (`connected`, `stale`, `disconnected`), your default worker, and any remotes with their access level.
+- **Plan** (when billing is active): whether your account can run agents, subscription status, and whether a free trial is available.
+- **Browser** and **Access** (optional): live connected browsers, connected Git providers, SSH git host count, account secret/env entry count, and whether an account `AGENTS.md` is set.
+
+`otti account status --json` (or `otti --json account status`) returns structured readiness fields (`ready`, `account`, `auth`, `models`, `workers`, `browsers`, `plan`, `access`, `chats`, and `urls`) with zero secret values. Coding agents following `https://octomerge.dev/setup.md` use it to skip steps that are already complete.
+
 ## Account workers
 
 ```bash
@@ -589,8 +627,6 @@ Saving reads the current file's hash and saves over exactly that version, in the
 Account entries apply across your projects and workers. `env` entries become environment variables; `secrets` entries become protected files, with the variable containing the file path. Lists return metadata, not stored account secret values. Agents use `account env list` and `account secrets list` to find the names and descriptions of your entries when a task needs a credential, so write a description that says what an entry is for; adding or editing an entry doesn't change what running agents were sent. New commands receive the latest credential snapshot; running commands keep the snapshot they started with. Revocation prevents future delivery but cannot erase copies already held by a process.
 
 An entry can have one [lifetime](/platform/shell-environment#secrets): `--expires-at TIME` lists it as expired from then and changes nothing else; `--delete-after TIME` deletes it then; `--ttl DURATION` deletes it that long after each new value is saved; `--no-lifetime` removes it. A time is a duration from now (`7d`, `2h`), a date (`2027-01-31`, the start of that day in local time), or a date and time (`2027-01-31T09:00` in local time, or with its offset, such as `2027-01-31T09:00:00Z`); a duration is a number and `s`, `m`, `h` or `d`, from 1 minute to 366 days. Without one of these flags an entry keeps its lifetime, and a new value restarts a `--ttl`; `set NAME --ttl 1h` alone changes only the lifetime. Lists show each entry's lifetime, such as `expires 2027-01-31T08:00:00Z` or `deletes 2026-12-01T18:00:00Z (ttl 10m)`, and `--json` adds `expiresAt`, `deleteAfter`, `ttl` and `expired`. `otti -p PROJECT set envs` takes the same flags for every variable it sets, and `get envs` shows lifetimes too.
-
-Entries from a [deploy connection](/platform/deploy-targets), such as `VERCEL_TOKEN` or `KUBECONFIG`, can't be set here: `set` is refused and says where the entry comes from. `revoke` or `delete` on one disconnects the whole connection, like **Disconnect** in Settings, and prints every entry it removed and whether the provider revoked Octomerge's access. With `--json`, each listed entry from a connection has a `source` (its provider and account), and `revoke` and `delete` answer `disconnected`.
 
 An entry an administrator set for you ([Secrets](/platform/shell-environment#secrets)) ends its line in lists with `set by an administrator`, and has `setByAdministrator` with `--json`. `set`, `revoke` and `delete` are refused for it and say to ask an administrator to change or remove it.
 

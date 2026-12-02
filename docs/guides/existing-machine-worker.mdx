@@ -1,0 +1,172 @@
+---
+title: "Run a worker on your laptop, home server, or Linux SSH box"
+description: "Connect a Mac or Linux computer you already own — locally with paired auth or over SSH with non-blocking two-step auth — and keep it running as a background service."
+---
+
+Using hardware you already own costs $0 extra and gives agents direct access to your local tools, caches, GPUs, or LAN services.
+
+- **Local Mac or Linux laptop/desktop:** fast to set up with paired interactive sign-in and `launchd` / `systemd`. Note that when a laptop sleeps or loses Wi-Fi, chats on it pause until it wakes — if you want agents running while your laptop is closed, consider an always-on [~$7/mo Hetzner Cloud VPS](/guides/hetzner-vps-worker).
+- **Home server or existing Linux SSH box:** stays awake continuously and authorizes cleanly over SSH with non-blocking two-step auth (`otti-worker auth start` / `finish`).
+
+## Prerequisites
+
+Every worker needs:
+
+- **Bun 1.3+** (`bun --version`)
+- **Node.js 18+ with npm** (`node --version`)
+- **`/usr/bin/git` 2.42+** (`/usr/bin/git --version` — Ubuntu 24.04, Debian 13+, or updated Xcode Command Line Tools on macOS; see [Connect a worker](/get-started/add-worker) for upgrading older Ubuntu/Debian Git)
+- **Docker** *(optional)* — add your Linux user to the `docker` group (`sudo usermod -aG docker "$USER"`) or install Docker Desktop / OrbStack on macOS with system CLI symlinks in `/usr/local/bin`.
+
+For Windows PCs, run the worker in WSL2 ([Windows worker](/get-started/windows-worker)).
+
+---
+
+## Option A: Connect this machine (local macOS or Linux)
+
+### 1. Install the CLIs
+
+If Bun is not installed yet, install it first (`curl -fsSL https://bun.sh/install | bash`), then install `@octomerge/otti-worker` and `@octomerge/otti`:
+
+```bash
+export PATH="$HOME/.bun/bin:$PATH"
+bun install --global --backend=copyfile --exact \
+  @octomerge/otti-worker @octomerge/otti \
+  --registry https://npm.octomerge.dev
+```
+
+<Note>
+If `otti-worker` is not found in new terminals, add `export PATH="$HOME/.bun/bin:$PATH"` to `~/.zshrc` or `~/.bashrc`.
+</Note>
+
+### 2. Sign in
+
+Run `otti-worker auth` (or copy the paired `otti-worker auth --pair …` command from **Settings → Workers** or onboarding's **Worker** step to approve right on the page):
+
+```bash
+otti-worker auth
+```
+
+Approve the sign-in with **Full access** in your browser. If you already signed in on this machine with `otti auth login` using Full access, `otti-worker auth` reuses that credential immediately.
+
+### 3. Start and verify
+
+Start the worker once in your terminal to confirm it connects:
+
+```bash
+otti-worker start --label "$(hostname -s)" --description "My laptop"
+```
+
+Verify in another terminal (or in **Settings → Workers**):
+
+```bash
+otti account status --json
+otti account workers list
+```
+
+### 4. Keep it running in the background
+
+Stop the foreground test with **Ctrl+C**, then install a persistent background service so the worker starts automatically on login or boot:
+
+- **macOS (`launchd`):** create `~/Library/LaunchAgents/dev.r5d.worker.plist` and load it with `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.r5d.worker.plist` — copy the full plist from [Run the worker as a service (macOS)](/get-started/worker-service#macos-launchd).
+- **Linux (`systemd`):** install a system unit or rootless user unit with `RestartPreventExitStatus=78` and `loginctl enable-linger "$USER"` — see [Run the worker as a service (Linux)](/get-started/worker-service#linux-systemd).
+
+---
+
+## Option B: Connect an existing Linux SSH server or home server
+
+### 1. Check prerequisites and install the CLIs over SSH
+
+Check what the remote host already has:
+
+```bash
+SSH_HOST="user@home-server"
+ssh "$SSH_HOST" '/usr/bin/git --version; node -v; bun -v; docker version --format "{{.Server.Version}}" 2>/dev/null || echo "no docker"'
+```
+
+Install Bun (if missing) and the Octomerge CLIs on the remote host:
+
+```bash
+ssh "$SSH_HOST" 'bash -s' <<'EOF'
+set -euo pipefail
+if [ ! -x "$HOME/.bun/bin/bun" ]; then
+  curl -fsSL https://bun.sh/install | bash
+fi
+export PATH="$HOME/.bun/bin:$PATH"
+bun install --global --backend=copyfile --exact \
+  @octomerge/otti-worker @octomerge/otti \
+  --registry https://npm.octomerge.dev
+EOF
+```
+
+### 2. Authorize with non-blocking two-step SSH auth
+
+Start device authorization on the remote host without holding SSH open:
+
+```bash
+ssh "$SSH_HOST" 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth start --no-open --no-qr --json'
+```
+
+- If `status` is `"current"`, the host already has a valid Full-access sign-in — skip to step 3.
+- Otherwise, `auth start` keeps the secret `deviceCode` strictly on the remote host in a `0600` pending-auth file (`~/.config/r5d/r5dctl/pending-auth.json`) and prints `verificationUriComplete` and `userCode` without exposing `deviceCode`.
+
+Open `verificationUriComplete` in your browser and click **Approve**, then finish authorization over SSH:
+
+```bash
+ssh "$SSH_HOST" 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth finish --json'
+```
+
+<Tip>
+Want agents to run commands on a server without syncing your full workspace there? Pass `--remote` (or `--remote --secrets`) to `auth start`, and `--remote` to `otti-worker start` ([Connect a remote](/get-started/add-remote)).
+</Tip>
+
+### 3. Install a persistent systemd unit
+
+**With root / sudo (system service):**
+
+```bash
+WORKER_LABEL="home-server"
+REMOTE_USER="$(ssh "$SSH_HOST" 'whoami')"
+REMOTE_HOME="$(ssh "$SSH_HOST" 'printf %s "$HOME"')"
+
+ssh "$SSH_HOST" "sudo tee /etc/systemd/system/otti-worker.service >/dev/null" <<EOF
+[Unit]
+Description=Octomerge worker (${WORKER_LABEL})
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+User=${REMOTE_USER}
+WorkingDirectory=${REMOTE_HOME}
+Environment=HOME=${REMOTE_HOME}
+Environment=PATH=${REMOTE_HOME}/.bun/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=${REMOTE_HOME}/.bun/bin/otti-worker start --label ${WORKER_LABEL} --base-url https://octomerge.dev
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=78
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+ssh "$SSH_HOST" 'sudo systemctl daemon-reload && sudo systemctl enable --now otti-worker'
+```
+
+**Without root (user service):** save the unit to `~/.config/systemd/user/otti-worker.service` without `User=` and with `WantedBy=default.target`, then run:
+
+```bash
+ssh "$SSH_HOST" 'systemctl --user daemon-reload && systemctl --user enable --now otti-worker && loginctl enable-linger "$USER"'
+```
+
+### 4. Verify
+
+```bash
+otti account status --json
+otti account workers list
+```
+
+To inspect logs on the remote host, run `ssh "$SSH_HOST" 'journalctl -u otti-worker -n 50 --no-pager'` (or add `--user` for a user service).
+
+## Disconnect or retire a machine
+
+Stop the service (`sudo systemctl disable --now otti-worker` on Linux, or `launchctl bootout gui/$(id -u)/dev.r5d.worker` on macOS), let any pending workspace sync finish first (`otti workspace sync --worker <label>`), then run `otti account workers forget <label>` or disconnect it under **Settings → Workers**.

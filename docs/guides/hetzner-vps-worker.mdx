@@ -1,0 +1,177 @@
+---
+title: "Run a worker on a Hetzner Cloud VPS"
+description: "Recommended default: provision an always-on ~$7/mo Ubuntu 24.04 Hetzner Cloud VPS with hcloud, two-step SSH auth, Docker, and systemd."
+---
+
+An always-on low-cost VPS is the recommended default for most Octomerge users. A **~$7/mo Hetzner Cloud VPS** (4 vCPU, 8 GB RAM, 80 GB NVMe) runs 24/7 so agents keep working while your laptop sleeps, includes full Docker support, needs no inbound ports besides SSH for setup, and connects immediately whenever you open Octomerge from your phone or browser.
+
+## What you need
+
+- A [Hetzner Cloud](https://www.hetzner.com/cloud) account and a project API token (Read & Write).
+- The [`hcloud`](https://github.com/hetznercloud/cli) CLI installed and configured (`hcloud context list` shows an active context, or export `HCLOUD_TOKEN`).
+- An SSH key pair on your computer (`~/.ssh/id_ed25519` / `~/.ssh/id_ed25519.pub`).
+- `otti` installed and signed in on your computer (optional, for verification).
+
+## 1. Create the Ubuntu 24.04 VPS
+
+Upload your SSH public key to Hetzner once (skip if it already exists in `hcloud ssh-key list`):
+
+```bash
+hcloud ssh-key create --name default --public-key-from-file ~/.ssh/id_ed25519.pub
+```
+
+Create an Ubuntu 24.04 server. In Europe (`fsn1`, `nbg1`, `hel1`), `cx33` (4 vCPU, 8 GB RAM, x86) or `cax21` (4 vCPU, 8 GB RAM, Arm64) sits right around ~$7/mo. In the US (`ash`, `hil`), use `cpx21` or `cpx31`:
+
+```bash
+WORKER_LABEL="hetzner-1"
+
+hcloud server create \
+  --name "$WORKER_LABEL" \
+  --type cx33 \
+  --image ubuntu-24.04 \
+  --location fsn1 \
+  --ssh-key default
+```
+
+<Note>
+Hetzner server stock can vary by location. Run `hcloud server-type list` to check available types and prices, or switch `--location` (`fsn1`, `nbg1`, `hel1`, `ash`, `hil`, `sin`) or `--type` (`cax21`, `cx23`, `cpx21`).
+</Note>
+
+Grab the server's IPv4 address:
+
+```bash
+SERVER_IP="$(hcloud server ip "$WORKER_LABEL")"
+echo "$SERVER_IP"
+```
+
+## 2. Install prerequisites and the Octomerge CLIs
+
+Run this bootstrap over SSH. It installs Git 2.42+ (Ubuntu 24.04 ships Git 2.43), Docker, Node.js 24, a dedicated `otti` user with `sudo` and `docker` group access, Bun, and `@octomerge/otti-worker` + `@octomerge/otti`:
+
+```bash
+ssh -o StrictHostKeyChecking=accept-new "root@${SERVER_IP}" 'bash -s' <<'EOF'
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+
+apt-get update -qq
+apt-get install -y -qq --no-install-recommends \
+  curl ca-certificates git unzip jq sudo gnupg \
+  docker.io docker-compose-v2 docker-buildx
+
+# Node.js 24 LTS (required for otti, worker launcher, and terminals)
+curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
+apt-get install -y -qq nodejs
+
+# Disable SSH password login (key-only SSH)
+printf 'PasswordAuthentication no\n' > /etc/ssh/sshd_config.d/99-no-password.conf
+systemctl reload ssh || systemctl reload sshd || true
+
+# Dedicated non-root worker user with sudo and docker access
+if ! id -u otti >/dev/null 2>&1; then
+  useradd -m -s /bin/bash otti
+fi
+usermod -aG sudo,docker otti
+printf 'otti ALL=(ALL) NOPASSWD:ALL\n' > /etc/sudoers.d/otti
+chmod 0440 /etc/sudoers.d/otti
+
+install -d -o otti -g otti -m 0700 /home/otti/.ssh
+install -o otti -g otti -m 0600 /root/.ssh/authorized_keys /home/otti/.ssh/authorized_keys
+
+# Install Bun and the Octomerge CLIs as otti
+su - otti -c '
+  set -euo pipefail
+  if [ ! -x "$HOME/.bun/bin/bun" ]; then
+    curl -fsSL https://bun.sh/install | bash
+  fi
+  export PATH="$HOME/.bun/bin:$PATH"
+  bun install --global --backend=copyfile --exact \
+    @octomerge/otti-worker @octomerge/otti \
+    --registry https://npm.octomerge.dev
+'
+EOF
+```
+
+## 3. Authorize the worker (non-blocking two-step SSH)
+
+Start device authorization on the VPS without holding SSH open:
+
+```bash
+ssh "otti@${SERVER_IP}" 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth start --no-open --no-qr --json'
+```
+
+- If the output says `"status": "current"`, the server already has a valid Full-access sign-in — skip to step 4.
+- Otherwise, `auth start` stores the secret `deviceCode` strictly on the VPS in a `0600` pending-auth file (`~/.config/r5d/r5dctl/pending-auth.json`) and prints `verificationUriComplete` and `userCode` without exposing `deviceCode`.
+
+Open `verificationUriComplete` in your browser and click **Approve**, then finish authorization over SSH:
+
+```bash
+ssh "otti@${SERVER_IP}" 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth finish --json'
+```
+
+<Tip>
+Prefer an unattended one-time token instead? Create one in **Settings → Workers → Enrollment tokens** and run `ssh "otti@${SERVER_IP}" 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth --enroll r5de_… --base-url https://octomerge.dev'` ([Enroll a machine with a token](/get-started/add-worker#enroll-a-machine-with-a-token)).
+</Tip>
+
+## 4. Install and enable the systemd service
+
+Create `/etc/systemd/system/otti-worker.service` with `RestartPreventExitStatus=78` (exit code `78` means the sign-in was revoked or lost required access, so systemd stays stopped instead of restarting in a loop until you re-authorize):
+
+```bash
+ssh "otti@${SERVER_IP}" "sudo tee /etc/systemd/system/otti-worker.service >/dev/null" <<EOF
+[Unit]
+Description=Octomerge worker (${WORKER_LABEL})
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+User=otti
+WorkingDirectory=/home/otti
+Environment=HOME=/home/otti
+Environment=PATH=/home/otti/.bun/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/otti/.bun/bin/otti-worker start --label ${WORKER_LABEL} --description "Hetzner Cloud VPS (${WORKER_LABEL})" --base-url https://octomerge.dev
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=78
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# Keep Ubuntu's needrestart from interrupting active agent runs during package upgrades
+ssh "otti@${SERVER_IP}" 'echo '\''$nrconf{override_rc}{qr(^otti-worker\.service$)} = 0;'\'' | sudo tee /etc/needrestart/conf.d/otti-worker.conf >/dev/null'
+
+ssh "otti@${SERVER_IP}" 'sudo systemctl daemon-reload && sudo systemctl enable --now otti-worker'
+```
+
+## 5. Verify the worker is live
+
+From your computer (or inside any Octomerge chat):
+
+```bash
+otti account status --json
+otti account workers list
+```
+
+Your worker should appear as `connected` with Docker, Git, Node.js, and Bun detected. The worker connects outbound over HTTPS, so you do not need to open any inbound firewall ports for Octomerge.
+
+## Delete the VPS
+
+Before deleting the server, publish any local changes from its checkouts so your other workers and Octomerge storage have them:
+
+```bash
+otti workspace sync --worker "$WORKER_LABEL"
+hcloud server delete "$WORKER_LABEL"
+otti account workers forget "$WORKER_LABEL"
+```
+
+`account workers forget` removes the offline worker from your lists and revokes its sign-in (or revoke it under **Settings → CLI & API → Authorized devices**).
+
+## Troubleshooting
+
+- **Check service status and logs:**
+  ```bash
+  ssh "otti@${SERVER_IP}" 'systemctl status otti-worker --no-pager && journalctl -u otti-worker -n 50 --no-pager'
+  ```
+- **Service exited with `status=78/CONFIG`:** the sign-in was revoked or lacks Full access. Re-run step 3 (`auth start` / `auth finish`), then `ssh "otti@${SERVER_IP}" 'sudo systemctl start otti-worker'`.
+- **Docker permission errors:** verify `otti` is in the `docker` group (`ssh "otti@${SERVER_IP}" 'id otti'`) and restart the service with `sudo systemctl restart otti-worker`.

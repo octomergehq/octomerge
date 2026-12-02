@@ -27,6 +27,7 @@
             "group": "Get started",
             "pages": [
               "index",
+              "get-started/agentic-setup",
               "get-started/sign-in",
               "get-started/add-worker",
               "get-started/worker-service",
@@ -51,7 +52,6 @@
             "group": "Platform",
             "pages": [
               "platform/shell-environment",
-              "platform/deploy-targets",
               "platform/git-remotes",
               "platform/workspace-chats",
               "platform/archiving",
@@ -80,7 +80,11 @@
             "group": "Guides",
             "root": "guides/index",
             "pages": [
-              "guides/boat-dev-worker"
+              "guides/hetzner-vps-worker",
+              "guides/existing-machine-worker",
+              "guides/beam-cloud-worker",
+              "guides/boat-dev-worker",
+              "guides/gcp-worker"
             ]
           }
         ]
@@ -91,6 +95,10 @@
     {
       "source": "/cli/r5dctl",
       "destination": "/cli/otti"
+    },
+    {
+      "source": "/platform/deploy-targets",
+      "destination": "/platform/shell-environment"
     }
   ]
 }
