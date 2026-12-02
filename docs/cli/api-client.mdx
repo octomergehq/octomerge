@@ -118,6 +118,7 @@ Abort the iterator to detach. Use `client.sessions.stop(session.id)` to stop the
 ## Account settings
 
 ```ts
+const status = await client.account.status();
 const settings = await client.account.getSettings();
 await client.account.instructions.set("Run the project checks before reporting completion.\n");
 await client.account.environment.save({
@@ -128,7 +129,7 @@ await client.account.environment.save({
 });
 ```
 
-Environment reads return metadata only. To replace a stored entry, pass its `id`; omitting `value` preserves its value. `environment.revoke(id)` clears the value, and `environment.delete(id)` removes the entry.
+`client.account.status()` (`GET /api/r5dctl/account/status`) returns structured setup readiness (`ready`, `models`, `workers`, `browsers`, `plan`, `access`, `urls`) with no secret values — the same payload as `otti account status --json`. Environment reads return metadata only. To replace a stored entry, pass its `id`; omitting `value` preserves its value. `environment.revoke(id)` clears the value, and `environment.delete(id)` removes the entry.
 
 ## Team integrations
 

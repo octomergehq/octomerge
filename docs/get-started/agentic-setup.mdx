@@ -1,0 +1,65 @@
+---
+title: "Set up with a coding agent"
+description: "Connect your models and workers to Octomerge from a coding harness like Claude Code or Codex using octomerge.dev/setup.md."
+---
+
+You can set up Octomerge from a coding harness like Claude Code or Codex by pointing it at `https://octomerge.dev/setup.md`:
+
+```text
+Start my workspace on Octomerge: https://octomerge.dev/setup.md
+```
+
+Your coding agent fetches the live setup briefing, checks what is already configured on your account, and helps connect your **models and workers** — plus an optional initial repository or local Chrome browser. Once your models, a workspace worker, and (on octomerge.dev) a plan are ready, opening [octomerge.dev](https://octomerge.dev) skips web onboarding automatically.
+
+<Note>
+`setup.md` connects your workspace and opens the app when ready — it does not force launching a first chat unless you explicitly ask for one.
+</Note>
+
+## Agent-readable endpoints
+
+Every Octomerge server exposes three plain Markdown endpoints for coding agents:
+
+| Endpoint | Purpose |
+| --- | --- |
+| `https://octomerge.dev/setup.md` | Full agentic setup briefing (initial workspace setup and `#add-a-worker`). |
+| `https://octomerge.dev/agents.md` | Alias returning the same briefing. |
+| `https://octomerge.dev/llms.txt` | Concise index linking to `/setup.md`, `/setup.md#add-a-worker`, and the user manual. |
+
+## What the setup briefing does
+
+1. **Installs `otti` and checks readiness.** Your agent installs `@octomerge/otti` if needed, runs `otti auth login --access full --no-qr` (opening your browser to sign in and approve), and calls `otti account status --json`. Anything already configured is skipped.
+2. **Connects models** (if not yet ready). You choose between **Otti Connect** (reusing local Claude Code, Codex, or Antigravity sign-ins via `@octomerge/otti-connect`) or opening **Settings → Models** in your browser for Open LLM Router or API keys.
+3. **Connects a workspace worker** (if not yet ready). Your agent asks where you want the worker to run — an always-on ~$7/mo Hetzner VPS, your current computer, an existing Linux SSH server, an on-demand VM (beam.cloud or boat.dev), or a cloud-credit VM (such as GCP) — installs `otti-worker`, authorizes it, sets up a background service, and confirms it appears live.
+4. **Plan** (on octomerge.dev, if not yet active). Opens [octomerge.dev/plans](https://octomerge.dev/plans) in your browser so you can start a 7-day free trial or choose a plan.
+5. **Optional extras.** Offers to connect local Chrome (`otti-browser`) or add an initial repository with `otti create project <slug> --github <owner/repo>` (or `--ssh`, `--https`, or `--no-remote`).
+6. **Verifies and opens Octomerge.** Confirms `ready === true` via `otti account status --json`, summarizes what is connected, and opens `https://octomerge.dev/`. If you explicitly ask to start a workspace chat from your terminal, the agent can run `otti session start --workspace "<prompt>"`, which returns the chat URL.
+
+## Add a worker later
+
+To provision or connect another worker later, paste this prompt into a coding harness like Claude Code or Codex, **or into any existing Octomerge chat**:
+
+```text
+Add a new worker to my Octomerge workspace: https://octomerge.dev/setup.md#add-a-worker
+```
+
+This same prompt is available to copy on **Settings → Workers**, onboarding's **Worker** step, and the **Add worker or remote** dialog. Inside an existing Octomerge chat, `otti` is already installed and signed in via `$OTTI_TOKEN`, so the agent skips CLI installation and sign-in and goes straight to provisioning and connecting the new machine.
+
+## Security rules
+
+The `setup.md` briefing enforces two strict credential boundaries:
+
+- **No secrets in chat.** Your agent never asks you to paste API keys, passwords, or tokens into chat. Instead, it opens `https://octomerge.dev/settings/models`, `/settings/git`, `/settings/secrets`, or `/plans` directly in your browser.
+- **Device codes stay on the target host.** When setting up a remote Linux server or VPS over SSH, the agent uses non-blocking two-step authorization (`otti-worker auth start --no-open --no-qr --json` followed by `otti-worker auth finish --json`). The secret `deviceCode` stays on the remote host in a `0600` pending-auth file and is never printed to stdout or copied into chat ([Two-step remote sign-in](/get-started/add-worker#non-interactive-ssh-sign-in)).
+
+## Worker hosting guides
+
+If you want to review the exact commands your agent will run — or run them yourself — each hosting option has a standalone, CLI-first guide:
+
+<Columns cols={2}>
+  <Card title="Hetzner Cloud VPS (~$7/mo)" icon="server" href="/guides/hetzner-vps-worker">Recommended default: always-on Ubuntu 24.04 VPS with Docker, systemd, and two-step SSH auth.</Card>
+  <Card title="Laptop, home server, or SSH box" icon="laptop" href="/guides/existing-machine-worker">Connect a Mac or Linux computer you already have, locally or over SSH.</Card>
+  <Card title="beam.cloud persistent VM" icon="bolt" href="/guides/beam-cloud-worker">On-demand Ubuntu microVM billed by the second with fast cold boots and optional GPU.</Card>
+  <Card title="boat.dev sandbox" icon="box" href="/guides/boat-dev-worker">On-demand Ubuntu sandbox with clean pre-stop hooks and an optional keep-alive skill.</Card>
+  <Card title="Google Cloud VM (credits)" icon="cloud" href="/guides/gcp-worker">CLI-first `gcloud` setup for users running workers on monthly cloud credits.</Card>
+  <Card title="Docker or Kubernetes container" icon="cubes" href="/get-started/worker-container">Run the official `otti-worker` image with a one-time enrollment token.</Card>
+</Columns>

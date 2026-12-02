@@ -1,25 +1,33 @@
 ---
 title: "Run a worker on a boat.dev sandbox"
-description: "A worker on a boat.dev virtual machine that stops when you aren't using it and starts again from boat's dashboard, with a skill that keeps it running while agents work."
+description: "A CLI-first setup for running an Octomerge worker on a boat.dev virtual machine that stops when idle and reconnects cleanly when resumed, with an optional keep-alive skill."
 ---
 
-[boat.dev](https://boat.dev) sandboxes are Ubuntu virtual machines with git, Docker and Node.js, billed by the second while they run. A stopped sandbox keeps its disk, and boat stops a sandbox at its auto-stop time: an hour after you start it, unless something extends it. That makes a sandbox a worker you pay for only while you use it.
+[boat.dev](https://boat.dev) sandboxes are Ubuntu 24.04 virtual machines with git, Docker and Node.js, billed by the second while they run. A stopped sandbox keeps its disk, and boat stops a sandbox at its auto-stop time: an hour after you start it, unless something extends it. That makes a sandbox a worker you pay for only while you use it.
 
-This guide sets up a sandbox as an Octomerge worker that stops cleanly whenever boat stops it and connects again when you start it. An optional skill then keeps it running while agents work on it, and lets boat stop it once it's idle.
+This guide sets up a sandbox from the command line as an Octomerge worker that stops cleanly whenever boat stops it and connects again when you start it. An optional keep-alive skill then keeps it running while agents work on it, and lets boat stop it once it's idle.
+
+## Always-on vs on-demand wake trade-offs
+
+An on-demand sandbox saves compute cost while idle, with one trade-off compared to an always-on [~$7/mo Hetzner Cloud VPS](/guides/hetzner-vps-worker):
+
+- While the sandbox is stopped, chats assigned to it pause with **Paused until worker '…' reconnects** and cannot accept new messages until you resume the sandbox (`boat resume <sandbox>` or boat's dashboard). Octomerge does not auto-wake stopped sandboxes for you.
+- If you want one-tap waking from a phone, shortcut, or webhook, you can wire your own small start/stop trigger or lightweight serverless endpoint that calls boat's API with a scoped API key. If you prefer instant 24/7 availability with no wake step, pick an always-on VPS instead.
 
 ## What you need
 
-- A boat.dev account with a plan or its free trial. The trial allows 2 sandboxes running at once, 25 hours of compute and an auto-stop time of at most 2 hours.
-- An Octomerge installation that offers worker templates: **Settings → Workers** shows **Cloud server** and **boat.dev** when you create an enrollment token.
+- A [boat.dev](https://boat.dev) account with a plan or its free trial. The trial allows 2 sandboxes running at once, 25 hours of compute and an auto-stop time of at most 2 hours.
+- The `boat` CLI installed and signed in on your computer.
 
 ## How it works
 
-Octomerge writes a setup script around a one-time enrollment token. boat runs it once in the new sandbox, as the sandbox's user `user`, who has passwordless `sudo` and the `docker` group. The script:
+You create a boat.dev sandbox and run a one-time bootstrap script inside it as the sandbox's user `user` (who has passwordless `sudo` and the `docker` group) using a compact one-time enrollment token from **Settings → Workers → Enrollment tokens**. The script:
 
-1. installs Bun at the version Octomerge pins, checked against its published checksum, and the CLIs at your environment's version;
+1. installs Bun and the Octomerge CLIs (`@octomerge/otti-worker` and `@octomerge/otti`);
 2. enrolls the sandbox as your worker with the token (`otti-worker auth --enroll`);
-3. runs the worker as the systemd service `otti-worker`, with the sandbox's ID in its description (`boat.dev sandbox bx_…`) and in `/home/user/.boat/sandbox-id`;
-4. adds boat's pre-stop hook, `~/.boat/pre-stop`.
+3. writes the sandbox ID to `/home/user/.boat/sandbox-id` and installs `/usr/local/bin/otti-wait-for-boat-restore` so the service waits until boat finishes restoring `/home/user` on cold resumes;
+4. installs and enables the systemd service `otti-worker` (with `RestartPreventExitStatus=78` and `TimeoutStopSec=50`);
+5. adds boat's pre-stop hook, `~/.boat/pre-stop`.
 
 boat runs the pre-stop hook before every stop: yours, the dashboard's and the auto-stop, for up to 60 seconds. A stop doesn't signal the sandbox's programs, and a worker that is simply cut off can't tell how the commands it ran ended (its next start moves its workspace lock aside, but their outcomes stay unknown), so the hook stops the worker first: it ends what runs on it and releases its workspace before boat saves the disk.
 
@@ -28,25 +36,115 @@ When you start the sandbox again, the worker connects by itself:
 - **Within 10 minutes of the stop**, boat gives you the same machine back, as it was. The hook left a timer that starts the worker as soon as the machine wakes up: it connects within a few seconds. Started again only seconds after it stopped, the machine may not notice it slept, and the worker connects within 3 minutes.
 - **Later**, the sandbox starts on a new machine from the saved disk. The worker waits until boat has restored your home folder, then connects, usually within 15 seconds.
 
-While the worker is offline, chats on it pause with **Paused until worker '…' reconnects** and continue by themselves once it connects ([When the chat's worker is unavailable](/platform/workspace-chats#when-the-chat’s-worker-is-unavailable)). You can't send a new message to a chat whose worker is offline: start the sandbox first.
+While the worker is offline, chats on it pause with **Paused until worker '…' reconnects** and continue by themselves once it connects ([When the chat's worker is unavailable](/platform/workspace-chats#when-the-chat’s-worker-is-unavailable)).
 
 ## Create the sandbox
 
-1. In **Settings → Workers → Enrollment tokens**, enter a label for the worker, such as `boat-1`, choose **Worker** and create the token. In the setup checklist, choose **A boat.dev sandbox** under **Where will your agents run?** instead.
-2. Choose **boat.dev** and copy the setup script, `r5d-boat-setup.sh`. The token in it works once, within an hour, so create the sandbox within that hour.
-3. In boat's dashboard, open **Sandboxes → Advanced create** (the button beside **New**):
-   - choose a size; `default` (4 vCPU, 8 GB) suits most work;
-   - keep **Auto-stop after** at 1 hour, or set a longer time;
-   - turn on **No env**, so your boat secrets, GitHub access and agent logins stay off a machine where Octomerge's agents run;
-   - paste the script under **Setup script**, and create the sandbox.
-
-   With the boat CLI, download the script instead and run, in its directory:
+1. In Octomerge, open **Settings → Workers → Enrollment tokens**, enter a label for the worker (such as `boat-1`), choose **Worker**, and create a one-time token. Copy the enrollment token shown in the command (it works once, within an hour).
+2. Create the sandbox with `--no-env` (so your boat secrets, GitHub access and agent logins stay off a machine where Octomerge's agents run):
 
    ```bash
-   boat new --no-env --name "Octomerge boat-1" --setup-file r5d-boat-setup.sh
+   boat new --no-env --name "Octomerge boat-1"
    ```
 
-4. The worker shows under **Your workers** within about a minute. To follow the setup, `boat info <sandbox>` shows whether it succeeded, and `boat ssh <sandbox> journalctl -u otti-worker -f` the worker's log.
+   Note the created sandbox ID (for example `bx_…`, also shown by `boat list`).
+3. Save this bootstrap script as `boat-worker-setup.sh`:
+
+   ```bash boat-worker-setup.sh
+   #!/usr/bin/env bash
+   set -euo pipefail
+
+   : "${WORKER_LABEL:?WORKER_LABEL is required}"
+   : "${OTTI_ENROLL_TOKEN:?OTTI_ENROLL_TOKEN is required}"
+   OTTI_BASE_URL="${OTTI_BASE_URL:-https://octomerge.dev}"
+   SANDBOX_ID="${SANDBOX_ID:-${BOAT_ID:-}}"
+
+   export PATH="$HOME/.bun/bin:/usr/local/bin:/usr/bin:/bin"
+
+   if [ ! -x "$HOME/.bun/bin/bun" ]; then
+     curl -fsSL https://bun.sh/install | bash
+   fi
+   grep -qs '.bun/bin' "$HOME/.bashrc" || echo 'export PATH="$HOME/.bun/bin:$PATH"' >> "$HOME/.bashrc"
+
+   bun install --global --backend=copyfile --exact \
+     @octomerge/otti-worker @octomerge/otti \
+     --registry https://npm.octomerge.dev
+
+   otti-worker auth --enroll "$OTTI_ENROLL_TOKEN" --base-url "$OTTI_BASE_URL"
+   unset OTTI_ENROLL_TOKEN
+
+   mkdir -p "$HOME/.boat"
+   DESCRIPTION=""
+   if [ -n "$SANDBOX_ID" ]; then
+     printf '%s\n' "$SANDBOX_ID" > "$HOME/.boat/sandbox-id"
+     DESCRIPTION=" --description \"boat.dev sandbox ${SANDBOX_ID}\""
+   fi
+
+   # On cold resumes, wait until boat finishes restoring /home/user from the snapshot.
+   sudo tee /usr/local/bin/otti-wait-for-boat-restore >/dev/null <<'WAIT'
+   #!/bin/sh
+   while [ -e /var/lib/ascii-lazy/active ] || [ "$(findmnt -n -o FSTYPE --target /home/user)" = fuse ]; do
+     sleep 1
+   done
+   WAIT
+   sudo chmod 755 /usr/local/bin/otti-wait-for-boat-restore
+
+   sudo tee /etc/systemd/system/otti-worker.service >/dev/null <<UNIT
+   [Unit]
+   Description=Octomerge worker ${WORKER_LABEL} (boat.dev sandbox)
+   Wants=network-online.target
+   After=network-online.target docker.service
+
+   [Service]
+   User=user
+   WorkingDirectory=/home/user
+   Environment=HOME=/home/user
+   Environment=PATH=/home/user/.bun/bin:/usr/local/bin:/usr/bin:/bin
+   ExecStartPre=/usr/local/bin/otti-wait-for-boat-restore
+   TimeoutStartSec=infinity
+   ExecStart=/home/user/.bun/bin/otti-worker start --label ${WORKER_LABEL} --base-url ${OTTI_BASE_URL}${DESCRIPTION}
+   Restart=always
+   RestartSec=10
+   RestartPreventExitStatus=78
+   TimeoutStopSec=50
+
+   [Install]
+   WantedBy=multi-user.target
+   UNIT
+
+   # Clean pre-stop hook: stop otti-worker before boat snapshots the disk, and arm a revive unit for warm resumes.
+   cat > "$HOME/.boat/pre-stop" <<'HOOK'
+   #!/bin/bash
+   log() { echo "$(date -Is) pre-stop: $*" >> "$HOME/.boat/pre-stop.log"; }
+   log "stopping otti-worker"
+   sudo systemctl stop otti-worker-revive.service 2>/dev/null || true
+   sudo systemctl stop otti-worker.service
+   log "otti-worker is $(systemctl is-active otti-worker.service)"
+   sudo systemd-run --quiet --collect --unit=otti-worker-revive --description="Start otti-worker after a resume" \
+     /bin/bash -c 'last=$(date +%s); for i in $(seq 1 180); do sleep 1; now=$(date +%s); if [ $((now - last)) -gt 2 ]; then echo "woke after $((now - last)) s"; break; fi; last=$now; done; systemctl start otti-worker.service'
+   log "armed otti-worker-revive"
+   HOOK
+   chmod +x "$HOME/.boat/pre-stop"
+
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now otti-worker.service
+   ```
+
+4. Run the script inside the sandbox (passing the enrollment token on stdin so it never appears in process arguments):
+
+   ```bash
+   SANDBOX_ID="<bx_…>"
+   read -rsp "Enrollment token: " OTTI_ENROLL_TOKEN; echo
+   {
+     printf 'WORKER_LABEL=%q\n' "boat-1"
+     printf 'SANDBOX_ID=%q\n' "$SANDBOX_ID"
+     printf 'OTTI_ENROLL_TOKEN=%q\n' "$OTTI_ENROLL_TOKEN"
+     cat boat-worker-setup.sh
+   } | boat ssh "$SANDBOX_ID" -- bash -s
+   unset OTTI_ENROLL_TOKEN
+   ```
+
+5. The worker shows under **Settings → Workers** (and in `otti account workers list`) within about a minute. Follow its log with `boat ssh "$SANDBOX_ID" -- journalctl -u otti-worker -f`.
 
 ## Start and stop it
 
@@ -101,9 +199,8 @@ simply stops.
 - `BOAT_API_KEY`: a boat API key with the actions `sandbox.read`,
   `sandbox.update` and `sandbox.stop`. It is in your shell's environment
   (account secrets); never print it. If it is missing, say so and stop.
-- The sandbox's ID, which Octomerge's setup script wrote to
-  `/home/user/.boat/sandbox-id` on this machine. If that file is missing, you
-  are not on a boat worker set up by Octomerge: say so and stop.
+- The sandbox's ID, written to `/home/user/.boat/sandbox-id` on this machine.
+  If that file is missing, say so and stop.
 - Your worker's label: `otti --json describe session "$OTTI_SESSION_ID" | jq -r .workerLabel`.
 
 The deadline, and the two things you do with the sandbox (each command is
@@ -127,11 +224,10 @@ user starts it.
 Leave out your own session (`$OTTI_SESSION_ID`) and the commands you run for
 these checks.
 
-- `otti --json ps list --worker <label>`: agent commands and open
-  terminals (run IDs `terminal:…`) running now. `pid` is the process on this
-  machine.
-- `otti --json ps history --worker <label> --limit 30`: commands that
-  ended recently (`completedAt`).
+- `otti --json ps list --worker <label>`: agent commands and open terminals
+  (run IDs `terminal:…`) running now. `pid` is the process on this machine.
+- `otti --json ps history --worker <label> --limit 30`: commands that ended
+  recently (`completedAt`).
 - `otti --json sessions recent --worker <label> --limit 30` lists recent active
   project and workspace chats assigned to `<label>` (excluding archived chats),
   ordered by recent activity. Each entry includes `workerLabel`, live
@@ -179,12 +275,12 @@ change the worker's setup.
 
 Delete the sandbox with **Delete permanently** in its menu in boat's dashboard, or `boat delete <sandbox>`. That deletes its disk and snapshots, with anything the worker hadn't published. Then, in Octomerge:
 
-- revoke its sign-in under **Settings → CLI & API → Authorized devices**, where it is listed as **Only boat-1**;
+- revoke its sign-in under **Settings → CLI & API → Authorized devices**, where it is listed as **Only boat-1** (or run `otti account workers forget boat-1`);
 - stop or delete its keep-alive chat;
 - revoke the boat API key in boat's dashboard once no sandbox needs it.
 
 ## If something goes wrong
 
-- **The worker doesn't connect after you create the sandbox.** `boat info <sandbox>` shows the setup's status and error. A token works once, within an hour: create a new token, copy the new script into the sandbox and run it there (`bash r5d-boat-setup.sh` in `boat ssh <sandbox>`). Running the script again finishes what a failed setup left.
-- **The worker doesn't connect after you start the sandbox.** `boat ssh <sandbox> journalctl -u otti-worker -n 50` shows why; `systemctl status otti-worker` whether it runs.
+- **The worker doesn't connect after running the setup script.** Re-run the bootstrap script over `boat ssh` to finish what an interrupted setup left. An enrollment token works once, within an hour: if it expired, create a new token in **Settings → Workers → Enrollment tokens**.
+- **The worker doesn't connect after you start the sandbox.** `boat ssh <sandbox> -- journalctl -u otti-worker -n 50` shows why; `systemctl status otti-worker` whether it runs.
 - **The sandbox stopped while agents worked.** Its auto-stop time came. Start it again: the chats continue. Add the keep-alive skill, or give the sandbox a longer auto-stop time in boat's dashboard (**Stops in** on its row).

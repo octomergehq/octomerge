@@ -1,6 +1,18 @@
 ---
 title: "Guides"
-description: "Step-by-step setups for running Octomerge in particular places, tested end to end."
+description: "Crisp, CLI-first guides for hosting Octomerge workers on a VPS, your own hardware, on-demand persistent VMs, or cloud credits."
 ---
 
-Each guide walks through one setup from start to finish: what to create, what Octomerge writes for you, and what to expect once it runs.
+Every guide below is self-contained, CLI-first, and written so either you or a coding agent following `https://octomerge.dev/setup.md#add-a-worker` can run it end to end.
+
+## Choosing where to run a worker
+
+| Setup | Typical cost | Availability | Best for |
+| --- | --- | --- | --- |
+| **[Hetzner Cloud VPS](/guides/hetzner-vps-worker)** *(recommended default)* | ~$7/mo | Always on | Most users: agents keep working while your laptop sleeps, with full Docker support and predictable low monthly cost. |
+| **[Laptop, home server, or Linux SSH box](/guides/existing-machine-worker)** | $0 (existing hardware) | While powered on & awake | Quick local start on your Mac/Linux computer, or reusing a home server or existing SSH box. |
+| **[beam.cloud persistent VM](/guides/beam-cloud-worker)** | Pay per second ($0 compute while stopped) | On-demand (~1 s cold boot or RAM pause/resume) | Bursty workloads, optional GPUs, and zero idle compute cost when you don't mind waking the VM before chatting. |
+| **[boat.dev sandbox](/guides/boat-dev-worker)** | Pay per second ($0 compute while stopped) | On-demand (auto-stops when idle) | Sandbox VMs with clean pre-stop hooks and an optional keep-alive skill. |
+| **[Google Cloud VM](/guides/gcp-worker)** | Covered by GCP credits | Always on (or stop when idle) | Teams and developers with monthly Google Cloud credits. |
+
+For Docker, Docker Compose, or Kubernetes clusters, see [Run a worker in a container](/get-started/worker-container). For macOS or Windows (WSL2) specifics, see [macOS VM worker](/get-started/macos-worker) and [Windows worker](/get-started/windows-worker).

@@ -21,10 +21,31 @@ Agent shells receive the exact `otti` version bundled with their running worker,
 - Changes, **Revoke value** and **Delete entry** apply to commands started afterwards. Running commands keep the values they started with, and copies already made on machines remain: rotate a credential at its provider if it may have leaked.
 - Credentials already on your worker can be used without uploading them. Refer to secrets by name, never by value, in instructions and chats.
 - An agent can also type a variable's value into a website's sign-in field with your browser, by name, without the value being in its tool call or result: only at the site you named, and never a file entry ([Filling in secrets](/get-started/browser#filling-in-secrets)).
-- **Deploy and cloud**, above the list, connects Vercel, Cloudflare, Fly.io, a kubeconfig or AWS ([Deploy access](/platform/deploy-targets)). A connection's entries, such as `VERCEL_TOKEN`, appear in the list marked with where they came from, for example **From Vercel sign-in**. They can't be edited or shown, and removing one disconnects the connection with all of its entries.
 - Where your organization's administrators set up accounts, an administrator can give you entries too, such as a `KUBECONFIG` for its cluster. They are marked **Set by an administrator**. Your commands receive them like your own entries, but you can't edit, show, revoke or delete them, and a value you give an agent can't replace one: ask an administrator to change or remove it.
 
-`otti account env` and `otti account secrets` manage the same entries ([Use otti](/cli/otti#account-instructions-and-credentials)).
+`otti account env` and `otti account secrets` manage the same entries ([Use otti](/cli/otti#account-instructions-and-credentials)). Agents and scripts can list entry names, descriptions, and lifetimes without printing values using `otti account env list` and `otti account secrets list`.
+
+### Deploy and cloud credentials
+
+Give agents deploy access to hosting providers, cloud platforms, or clusters by adding ordinary environment variables or protected files in **Settings → Secrets** (for every project) or a project's **Settings → Environment variables** (for one project):
+
+| Target | Entry kind | Common names |
+| --- | --- | --- |
+| Vercel | Variable (`Env`) | `VERCEL_TOKEN` (plus optional `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`) |
+| Cloudflare | Variable (`Env`) | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
+| Fly.io | Variable (`Env`) | `FLY_API_TOKEN` |
+| Kubernetes | Protected file (`File`) | `KUBECONFIG` (use inline credentials such as `certificate-authority-data`, `client-certificate-data`, `client-key-data`, or `token` rather than local file paths) |
+| AWS | Variable (`Env`) or file (`File`) | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION` — or a protected `AWS_CONFIG_FILE` alongside `AWS_PROFILE` |
+
+Add scoped, least-privilege tokens and give each entry a clear description (such as `"Cloudflare token for staging Workers deploys"`) so agents know which variables exist when they run `otti account env list` or `otti account secrets list`. You can also set them from your terminal:
+
+```bash
+otti account env set VERCEL_TOKEN --description "Vercel deploy token" --stdin
+otti account env set CLOUDFLARE_API_TOKEN --description "Cloudflare Workers and Pages deploy token" --stdin
+otti account secrets set KUBECONFIG --description "Staging cluster kubeconfig" --file ~/.kube/staging.yaml
+```
+
+Set a **Lifetime** (`--expires-at`, `--delete-after`, or `--ttl`) on short-lived tokens, and rotate or revoke credentials at their provider if a machine is retired or compromised.
 
 ### Project environment variables
 
