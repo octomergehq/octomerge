@@ -147,6 +147,14 @@ Choose one of your agents in the model menu at the bottom of the composer, under
 - Images you attach to a message reach the agent with it.
 - Its commands and file edits show in the chat as calls of Octomerge's tools, on the chat's worker.
 
+### Switching from an API model
+
+Because Claude Code, Codex and Antigravity run in their own local sessions on your computer, they cannot load raw message history from an API model directly. When you switch an existing chat from an API model to one of your agents — by sending a message, resuming, replying to a question or environment request, sending a draft, or editing a message — Octomerge asks you to confirm before continuing, then compacts the active API context into a handover first:
+
+- When the previous API model is available, Octomerge asks it to write a handover summary (reusing its cached context) and passes that summary into the agent's new session alongside your message.
+- If the previous API model failed on its last step, is unavailable, or times out, Octomerge automatically falls back to a server-rendered transcript of the conversation with bounded recent tool outputs so the agent still starts with your work.
+- Your full conversation history stays in the transcript, and the agent can inspect any earlier message or tool result with `otti conversation overview`.
+
 If the computer goes away during a turn, because Otti Connect stopped or the computer slept or lost its network, the chat says so, for example "Codex could not finish the turn: Otti Connect on your agent host home-server stopped during the turn. Send a message to go on." Your next message carries on, on your next connected computer with that agent. An agent's session stays on the computer that ran it, so a turn on another computer starts a new session there, given the conversation so far. When none of your computers with the agent is connected, the chat says so: start Otti Connect on one of them (**Settings → Your agents** shows the command), then send the message again.
 
 Your plan's usage limits apply as they do in the agent's own terminal: when the agent reaches one, it says so in the chat.
