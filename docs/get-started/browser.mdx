@@ -229,6 +229,12 @@ On cooperating sites, WebMCP exposes structured site tools. The agent discovers 
 
 An update reconnects to Chrome without changing its launch flags. If Chrome was already open before these defaults were added, save your work, stop `otti-browser`, quit its dedicated Chrome, and start `otti-browser` again to apply them. The client does not restart Chrome automatically just to apply them.
 
+## Dark mode and accessibility settings
+
+Pages in the browser's Chrome follow your appearance and accessibility settings, such as macOS's dark appearance, Reduce Motion and Increase Contrast, whether or not `otti-browser` is connected, and agents read and screenshot them as you see them.
+
+To check how a page looks or behaves another way, an agent can show one tab in dark or light mode, with reduced motion, more contrast or forced colors. Your other tabs keep your settings. You see that tab the same way while it lasts: through the tab's navigations and the client's restarts, until the agent ends it, the tab closes or Chrome quits. When the agent hands the tab over to you, it ends, unless the agent keeps it to show you the page that way. An `otti-browser` from before this feature can't do it, and the agent is told to have it updated.
+
 ## Downloads
 
 Files that websites download in the browser's Chrome go to the client's own downloads folder, `downloads` in its state directory (`~/.r5d/personal-browser/<environment>/downloads` without `--root`), not your `~/Downloads`. Every [isolated session](#isolated-sessions) saves to it, and every chat that uses this browser sees the same folder.
