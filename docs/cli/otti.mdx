@@ -465,30 +465,6 @@ Both use the acting session: the one `-s` names, else `OTTI_SESSION_ID`, which i
 
 `teams sidebar` turns your own switch for a team on or off, or says where it is without `on` or `off`: off, your sidebar leaves out the sessions you read only through that team ([Show a team's sessions in your sidebar](/platform/teams#show-a-team’s-sessions-in-your-sidebar)). It names the team by its URL name.
 
-## Session action buttons
-
-```bash
-otti -s SESSION_ID session actions add \
-  --id test --label "Run tests" --command "bun test"
-otti -s SESSION_ID session actions add \
-  --id restart --label "Restart worker" \
-  --worker WORKER_LABEL --cwd /tmp \
-  --description "Checks the remote directory" \
-  --command "pwd && ls"
-otti -s SESSION_ID session actions list
-otti -s SESSION_ID session actions remove --id test
-otti -s SESSION_ID session actions clear
-```
-
-`session actions` registers shell action buttons on a conversation for the session's owner to run from the web app, using the acting session (`-s`, else `OTTI_SESSION_ID`). When a session has actions, a compact bar appears above the composer (hidden when empty and never shown on shared team views).
-
-Clicking a button opens a review dialog showing the exact shell command, target worker and working directory without running anything. Clicking **Run command** executes it directly on that worker with live `stdout` and `stderr` streaming, a **Stop** button to terminate it, **Insert into chat** to draft the command and output into the composer, and **Remove** to remove the button.
-
-- `--id` identifies the button (letters, digits, hyphens, underscores and dots, starting with a letter or digit); adding an existing ID replaces it in place. A session holds at most 12 actions.
-- `--command -` reads the command from stdin, and `--command-file PATH` reads it from a file (or `-` for stdin). `--shell bash`, `zsh` or `sh` chooses the shell.
-- `--worker WORKER_LABEL` targets another connected worker or remote instead of the session's worker (running it there works even while the session's own worker is offline); `--cwd PATH` sets the starting directory (`~` and `$OTTI_ROOT` are expanded).
-- Only you can click and run a session action in the web app: agent credentials can list, add, remove and clear actions, never run them.
-
 ## Shells and processes
 
 ```bash
