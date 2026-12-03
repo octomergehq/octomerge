@@ -23,15 +23,49 @@ Approve the sign-in on the page that showed its command: the sign-in command the
 otti-worker start --remote --label gpu-box --cwd ~/experiments
 ```
 
-Nothing is synchronized to a remote: it keeps no checkouts. Its only own files are the conversations' artifacts folders (see below). All other options of `otti-worker start` work as for a worker (`--base-url`, `--config`, `--root`, `--shell`, `--description`, `--no-auto-update`) except `--initial-sync`. A remote updates itself like a worker, and running commands and terminals keep running across an update. Terminals on a remote need what a worker's need: macOS, or Linux with glibc 2.28 or newer on x64 or arm64 ([Terminals](/get-started/add-worker#terminals)).
+Nothing is synchronized to a remote: it keeps no checkouts. Its only own files are the conversations' artifacts folders (see below). All other options of `otti-worker start` work as for a worker (`--base-url`, `--config`, `--root`, `--shell`, `--description`, `--no-auto-update`) except `--initial-sync`. A remote updates itself like a worker, and running commands and terminals keep running across an update. Terminals on a remote need what a worker's need: macOS, or Linux with glibc 2.28 or newer on x64 or arm64 ([Terminals](/get-started/add-worker#terminals)); a remote on Windows has them too ([On Windows](#on-windows)).
 
 ### Keep it up without logging in
 
 Agents run their commands on a remote as its user, and a command can stop or end the remote with everything else of that user: `kill -STOP -1`, `pkill -u`, `killall bun`. `otti-worker start` runs the remote under its [life vest](/get-started/add-worker#the-life-vest), which resumes it when a signal stops it, along with the other processes of the user that the same stop froze, and starts it again when it exits or hangs; on Linux it also resumes itself. A remote has no workspace lock, so it comes back even after it had to be killed. To have it come back after a reboot, or after every one of its processes was killed, run it as a service ([Run the worker as a service](/get-started/worker-service)); [Run a worker on a cloud server](/get-started/cloud-server) shows how to run a worker or remote on a Linux VPS with systemd.
 
+A remote on Windows keeps itself up differently: see [On Windows](#on-windows).
+
 **Settings → Workers** lists the remote with a **Remote** badge, and **Full access**, **Secrets** or **Restricted** for what it gets. Its **⋯** menu has no **Sync workspace**, and it cannot be your default worker. A conversation's worker menu lists your remotes under your workers, with the same badges, to show what agents can reach from it, but a conversation can't be put on one ([The worker menu](/get-started/add-worker#the-worker-menu)).
 
 The cog next to a remote, in a worker menu or in **Settings → Workers**, opens its settings, as for a worker: what it is for, its command slots, its access, and **Disconnect**, or **Forget** once it is offline ([A machine's settings](/get-started/add-worker#a-machine’s-settings)).
+
+### On Windows
+
+A remote runs natively on Windows 11 on x64 (Windows 10 version 1809 or newer should work too). Agents can then build, test and run Windows programs there, with your Windows account's files and tools. A worker with a workspace runs in WSL2 on Windows instead ([Run a worker on Windows](/get-started/windows-worker)).
+
+The remote needs Bun, Node.js with npm (for terminals and updates) and Git for Windows, whose Git Bash runs agents' commands and terminals. Install whichever you don't have, in PowerShell for example:
+
+```powershell
+powershell -c "irm bun.sh/install.ps1 | iex"
+winget install OpenJS.NodeJS.LTS
+winget install Git.Git
+```
+
+Then open a new PowerShell window, so that it finds them, and install, sign in and start the remote as above. The commands are the same in Windows PowerShell and PowerShell 7:
+
+```powershell
+bun install --global --backend=copyfile --exact @octomerge/otti-worker @octomerge/otti --registry https://npm.octomerge.dev
+otti-worker auth --remote
+otti-worker start --remote --label my-pc --description "Windows PC for builds and tests"
+```
+
+Bun puts `otti-worker` in `%USERPROFILE%\.bun\bin`, which its installer adds to your `PATH`. Without Git for Windows the remote doesn't start, and says so.
+
+- **Agents' commands run in Git Bash**, as they would on Linux, in your home folder unless the remote starts with `--cwd`. Their `PATH` is your Windows `PATH`, so they run Windows programs too (`dotnet`, `msbuild`, `cmd.exe //c ver`, `powershell.exe -Command …`). Git Bash converts arguments that look like POSIX paths (`/c/…`, `/tmp`) into Windows paths for Windows programs; a command that must keep them sets `MSYS_NO_PATHCONV=1`.
+- **Paths.** The file tools take `C:\…`, `C:/…`, Git Bash's `/c/…` and `~\…` (your user folder), and show Windows paths.
+- **Stopping a command** sends it Ctrl+Break; whatever it started that still runs 10 seconds later is ended, including what it left running in the background. Exit codes are Windows' full codes: a command stopped this way exits with -1073741510.
+- **Programs with windows** that an agent starts run in your Windows session, so their windows open on your desktop. Agents' commands themselves open no console windows.
+- **Terminals** (the **Shell** page and `otti shell`) open Git Bash, as Git for Windows' own Git Bash window does. They need Node.js.
+- **Stopping the remote.** Press **Ctrl+C** in its window, or close the window. To stop it from anywhere, use **Disconnect** in its settings: its sign-in is revoked, so it stays stopped until you sign it in again.
+- **Keeping it up.** Its life vest starts it again when it exits or hangs; nothing on Windows stops a process the way `kill -STOP` does.
+- **Starting when you sign in.** To start the remote each time you sign in to Windows, add a shortcut to your Startup folder: press **Windows+R**, enter `shell:startup`, right-click in the folder that opens, choose **New → Shortcut**, and enter `"%USERPROFILE%\.bun\bin\otti-worker.exe" start --remote --label my-pc` as its location (with your label, and `--base-url` for another environment). In the shortcut's **Properties**, set **Run** to **Minimized**, so that its window waits in the taskbar. Windows starts it a minute or two after you sign in, once its own startup programs have run. Starting it a second time while it runs stops at once, so starting it in a terminal as well does no harm.
+- **Its state** is in `%USERPROFILE%\.local\share\r5d` unless you choose a `--root`. Keep a `--root` inside your user folder, where other accounts on the PC can't read it, and short: Windows limits the length of a path the remote keeps in it, so the remote refuses a root that is too long and says how long it may be.
 
 ### What a remote gets
 
