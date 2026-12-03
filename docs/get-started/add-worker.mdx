@@ -179,7 +179,7 @@ otti-worker start --label my-laptop --shell zsh
 otti-worker start --label my-laptop --shell /opt/homebrew/bin/bash
 ```
 
-A terminal starts the shell as a terminal window does, so it reads your startup files (`~/.zshrc` or `~/.bashrc`). Commands, including `otti shell -c` and the agent's, run with `-c` and skip them. **Settings → Workers** shows each worker's shell and why it was chosen (open the worker, then its version details), and agents are told which shell each connected worker uses. A single terminal or agent command can ask for bash, zsh or sh instead (`otti shell --shell bash`); a shell the worker does not have falls back to bash, then sh.
+A terminal starts the shell as a terminal window does, so it reads your startup files (`~/.zshrc` or `~/.bashrc`). Commands, including `otti shell -c` and the agent's, run with `-c` and skip them. **Settings → Workers** shows each worker's shell and why it was chosen (open the worker, then its version details), and agents are told which shell each connected worker uses. A single terminal or agent command can ask for bash, zsh or sh instead (`otti shell --shell bash`); a shell the worker does not have falls back to bash, then sh. A remote on Windows also has PowerShell and cmd ([On Windows](/get-started/add-remote#on-windows)).
 
 ### Large workspaces on Linux
 
