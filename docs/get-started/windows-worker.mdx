@@ -1,9 +1,9 @@
 ---
 title: "Run a worker on Windows"
-description: "Connect a Windows PC as a worker or a remote, running in WSL2."
+description: "Connect a Windows PC as a worker or a remote, running in WSL2, or as a remote natively."
 ---
 
-On Windows the worker runs in WSL2, the Linux that Windows 10 and 11 include: its workspace, agents' commands and terminals are in a Linux distribution on your PC, and agents' commands can start Windows programs too. [`otti`](/cli/otti#on-windows) also runs on Windows directly.
+On Windows the worker runs in WSL2, the Linux that Windows 10 and 11 include: its workspace, agents' commands and terminals are in a Linux distribution on your PC, and agents' commands can start Windows programs too. [`otti`](/cli/otti#on-windows) also runs on Windows directly, and so does a remote: agents then run commands on Windows itself, in Git Bash, to build and test Windows programs ([Connect a remote → On Windows](/get-started/add-remote#on-windows)).
 
 ## Install WSL and Ubuntu
 
@@ -28,7 +28,7 @@ otti-worker auth
 otti-worker start --label my-pc
 ```
 
-Ubuntu 24.04's Git, 2.43, is new enough. For a remote instead of a worker, sign in with `otti-worker auth --remote` and start it with `otti-worker start --remote --label my-pc` ([Connect a remote](/get-started/add-remote)).
+Ubuntu 24.04's Git, 2.43, is new enough. For a remote instead of a worker, sign in with `otti-worker auth --remote` and start it with `otti-worker start --remote --label my-pc` ([Connect a remote](/get-started/add-remote)); a remote also runs natively on Windows, without WSL ([On Windows](/get-started/add-remote#on-windows)).
 
 Keep the worker's files in Ubuntu, where they are by default, rather than under `/mnt/c`: Windows' drive is much slower from WSL. The worker in Ubuntu and an `otti` you run on Windows are two machines to Octomerge, each with its own sign-in.
 
