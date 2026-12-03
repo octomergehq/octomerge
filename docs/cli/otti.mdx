@@ -88,7 +88,7 @@ ssh my-server 'otti-worker auth finish --json'
 `auth start` stores the secret `deviceCode` strictly on the target host in a `0600` (owner read/write only) pending-auth file beside `config.json` (`~/.config/r5d/r5dctl/pending-auth.json`, or `<stem>.pending-auth.json` beside `--config`) and exits immediately. It never prints `deviceCode` to stdout or stderr:
 
 - If the host already has a valid sign-in covering the requested access, it returns `status: "current"`.
-- Otherwise, it returns `status: "pending"` with `requestId`, `userCode`, `verificationUri`, `verificationUriComplete`, `expiresAt`, and `requestedScopes`.
+- Otherwise, it returns `status: "pending"` with `requestId`, `userCode`, `verificationUri`, `verificationUriComplete`, `expiresAt`, `expiresIn` (seconds), `baseUrl`, `requestedScopes`, and `upgrade` (whether approving adds access to the host's existing sign-in).
 
 Once you approve `verificationUriComplete` in your browser, `otti-worker auth finish [requestId] [--json]` reads the pending `deviceCode` on the target host, polls until approved, saves the credential to the config file, and removes the pending entry. Omit `requestId` when only one pending sign-in exists for that server. `auth start` accepts the same scope flags as `auth login` (`--remote`, `--remote --secrets`, `--access <list>`, `--device-name <name>`, `--base-url <url>`, `--config <file>`).
 

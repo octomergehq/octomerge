@@ -17,7 +17,7 @@ Your coding agent fetches the live setup briefing, checks what is already config
 
 ## Agent-readable endpoints
 
-Every Octomerge server exposes three plain Markdown endpoints for coding agents:
+Octomerge serves three plain Markdown endpoints for coding agents:
 
 | Endpoint | Purpose |
 | --- | --- |
@@ -32,7 +32,7 @@ Every Octomerge server exposes three plain Markdown endpoints for coding agents:
 3. **Connects a workspace worker** (if not yet ready). Your agent asks where you want the worker to run — an always-on ~$7/mo Hetzner VPS, your current computer, an existing Linux SSH server, an on-demand VM (beam.cloud or boat.dev), or a cloud-credit VM (such as GCP) — installs `otti-worker`, authorizes it, sets up a background service, and confirms it appears live.
 4. **Plan** (on octomerge.dev, if not yet active). Opens [octomerge.dev/plans](https://octomerge.dev/plans) in your browser so you can start a 7-day free trial or choose a plan.
 5. **Optional extras.** Offers to connect local Chrome (`otti-browser`) or add an initial repository with `otti create project <slug> --github <owner/repo>` (or `--ssh`, `--https`, or `--no-remote`).
-6. **Verifies and opens Octomerge.** Confirms `ready === true` via `otti account status --json`, summarizes what is connected, and opens `https://octomerge.dev/`. If you explicitly ask to start a workspace chat from your terminal, the agent can run `otti session start --workspace "<prompt>"`, which returns the chat URL.
+6. **Verifies and opens Octomerge.** Confirms `ready === true` via `otti account status --json` and that the new worker shows as live (`ready` counts every registered worker, connected or not), summarizes what is connected, and opens `https://octomerge.dev/`. If you explicitly ask to start a workspace chat from your terminal, the agent can run `otti session start --workspace "<prompt>"`, which returns the chat URL.
 
 ## Add a worker later
 
