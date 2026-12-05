@@ -196,9 +196,6 @@ Every file uploaded with a message is attached to that message, even if you remo
 
 The **Files** tab reads the conversation's workspace. **Terminal** runs a command in that same workspace, **Preview** opens the registered application, and **Attachments** lists saved conversation assets. Historical workspace conversations also remain available in the sidebar.
 
-The branch **Code** viewer is read-only. Select a file in the tree to preview it; Python (`.py`, `.pyw`, `.pyi`) has syntax highlighting. Markdown (`.md`, `.markdown`, `.mdx`) opens rendered, with **Source** to view the original text and **Preview** to switch back. MDX components and scripts are not executed. Markdown above 100,000 characters or 2,000 lines opens as source to keep the viewer responsive.
-
-Use **Download file** for the original file, including unsupported formats. Text previews require UTF-8 and show at most the first 1 MiB, with a notice when truncated. Empty files are labeled. If a preview fails, use **Retry preview** or download it; if syntax highlighting cannot load, the source remains readable as plain text. **Refresh files** reloads the tree and selected preview.
 
 Conversation history and input acceptance live in the installation database. Project content lives in its independent storage service, and the workspace keeper supervises ongoing host tools. During routine releases, existing work stays with its owning generation while new work starts on the promoted generation.
 
@@ -243,7 +240,7 @@ Every page of a branch has the same header at its top: a chat on the branch, the
 - **On the right:** a chat's subagents (how many at any depth, opening their list, finished ones included, each under the subagent that started it); the branch's views, **Git**, **Shell**, **Code** and **Settings**, after **Sessions** with how many sessions the branch has on the branch's own pages; **New chat** on the branch's own pages; **Shared** while a team can read it, which opens the share dialog; and the menu (**⋮**). The menu ends with the branch's actions, **Open pull request** when it has one, **Share…**, **Archive branch…** and **Delete branch…**, each saying why when it can't be done now, such as while a session on the branch is working; on a chat, the chat's actions come before them. An archived branch's pages have **Unarchive…** and **Delete branch…** instead.
 - **Git says the branch's git state.** **↑2** for commits the remote doesn't have (on a branch that isn't on the remote yet, its commits that aren't in the project's primary branch), **↓3** for commits the remote has that the branch doesn't, both on a branch that has diverged, and **↓** alone for new commits on the remote that Octomerge couldn't count yet (pushed from elsewhere, or from a host that can't send them without their files); then the synced changes, such as **+148 −9**. A grey dot on its icon says that what it shows may be out of date: Octomerge couldn't read the remote, or the changes may be stale. With nothing to say it shows **Git**. Point at it for all of it in words, such as "4 files changed, 148 added, 9 removed; 2 commits not pushed", or "the remote has no branch of this name yet" for a new branch; the **Git** view says the same at its top, where **Push** and **Pull** are. Octomerge reads the remote when the header opens, after a session's turn ends, after **Push** and **Pull**, and from time to time; the header, the list and the **Git** page always say the same.
 
-On a chat, the views open beside it: **Git** is the branch's synced changes, with Compare, History, **Commit**, **Push** and **Pull**; **Shell** a terminal on the chat's worker; **Code** the branch's files; **Settings** the branch's settings. The open one is marked in the header. Select it again, or **×** at the top of the panel, to close the panel, or another view to show that one instead. Escape belongs to the view, as a terminal needs it, and doesn't close the panel. **Expand** (⤢) at the top of the panel opens the view's page, with the file open in Code or the section open in Settings; Back returns to the chat with the panel as it was, and so does reloading the chat. Closing **Shell** and opening it again, or expanding it, shows the same shell. Drag a panel's left edge to give it more or less of the window, or focus the edge and use the arrow keys; double-click it to share the window evenly again. This browser remembers the width of each view's panel.
+On a chat, the views open beside it: **Git** is the branch's synced changes, with Compare, History, **Commit**, **Push** and **Pull**; **Shell** a terminal on the chat's worker; **Code** the branch's files, which you can edit ([the Code view](#the-code-view)); **Settings** the branch's settings. The open one is marked in the header. Select it again, or **×** at the top of the panel, to close the panel, or another view to show that one instead. Escape belongs to the view, as a terminal needs it, and doesn't close the panel. **Expand** (⤢) at the top of the panel opens the view's page, with the file open in Code or the section open in Settings; Back returns to the chat with the panel as it was, and so does reloading the chat. Closing **Shell** and opening it again, or expanding it, shows the same shell. Drag a panel's left edge to give it more or less of the window, or focus the edge and use the arrow keys; double-click it to share the window evenly again. This browser remembers the width of each view's panel.
 
 A panel is at least 360 pixels wide and the chat keeps 480, so the views open beside a chat where the page beside the sidebar has that much room: in a window about 1130 pixels wide or wider with the sidebar at its usual width, and in a narrower one with the sidebar collapsed. Where it hasn't, each view opens its page instead, and a panel that was open closes; a file you were reading moves to a dialog. On the branch's own pages the views go from page to page, and the page shown is marked.
 
@@ -252,6 +249,38 @@ Where the window is narrow, the views show their icons only, with **Git** keepin
 On a phone, the header shows the menu button for the sidebar, the title with what is below it, and the menu (**⋮**). The menu starts with the marks: the parent chat of a subagent, the subagents (select their summary to expand the list; it starts collapsed each time you open the menu), the review and the links, then the branch's views, each opening its page, with **Git** saying the branch's git state in words. On a shared chat, **Share…** says who can read it.
 
 On an archived branch the header keeps its views: **Git** is read-only, and **Shell** says that the branch has no checkout on any worker. A teammate's session that you read has the same header without the branch's views: below its name, the project, the branch and whose session it is, and its **Read-only** button where **Shared** would be ([Teams](/platform/teams#reading-a-shared-session)). A workspace chat has no branch and no views; the files it links open beside it.
+
+### The Code view
+
+**Code** shows the branch's files and lets you edit them. Beside a chat, the panel's top bar is Code's toolbar:
+
+- **☰** opens the list of files.
+- **The open file**: its name, and its folder below it. Select it to copy its path.
+- **A dot** after the name while the file has changes you haven't saved.
+- **Save**, or ⌘S (Ctrl+S on Windows and Linux).
+- **⋯**, with **Reload from server**, **Copy path** and **Download**.
+
+While the panel is narrow, the files slide in from the left over the file you are reading. Select a file, press Escape, or select the dimmed file to close them. In a wider panel, and on the Code page (**Expand**), the files stay beside the file: drag their edge to resize them, and **☰** hides and shows them. **Refresh** in the files list reads the files again, keeping your unsaved changes.
+
+Text files open in an editor. **Save** writes the file to the branch on Octomerge. The branch's workers take the change in within seconds, so the agent sees it there; until you save, only you see your changes. Saving doesn't commit: the file shows in **Git** as a change until it is committed. Your unsaved changes stay with each file while you open others. Leaving the page with unsaved changes asks first, and so does closing the panel, which offers **Save**, **Discard** or **Keep editing**.
+
+If the file changed after you opened it, for example because the agent edited it, saving overwrites nothing and says so:
+
+- **Compare** shows the version on the server next to your changes.
+- **Reload the current version** takes the version on the server and drops your changes.
+- **Save over it** saves your version anyway.
+
+A file you can't edit shows **Read-only**; point at it to see why. An archived branch's files are read-only, and so are files larger than 512 KB.
+
+Markdown files (`.md`, `.markdown`, `.mdx`) have three views:
+
+- **Preview** shows the document rendered. It is the view a Markdown file opens in.
+- **Split** shows the source next to a preview that follows your typing.
+- **Edit** shows the source alone.
+
+In a narrow panel the preview goes under the source, and the three views are in one menu. Links in the preview to other files of the branch open those files in the editor, and web links open in a new tab. The preview never runs MDX components or scripts. A document of more than 100,000 characters has no live preview.
+
+Pictures show in Code. Other files that aren't text offer **Download**.
 
 ### The branch page
 
@@ -394,6 +423,10 @@ File links in agent messages open the file in the chat, including files outside 
 - **Relative to the agent's working directory** when it wrote the message, such as `[screenshot](shot.png)`, `[notes](./docs/notes.md)` or `[log](../build.log)`. In a project conversation that is the branch's checkout, `$OTTI_ROOT/projects/<project>/<branch>`; in an account conversation, the workspace root. Octomerge records the worker and working directory with each message, so a link keeps its meaning after the conversation moves to another branch checkout or worker. Messages from before Octomerge recorded working directories cannot resolve relative links; the preview says so.
 - **Portable**, such as `[report]($OTTI_ROOT/plans/.../report.md)`: the worker resolves its own managed root.
 - **Absolute or home-relative**, such as `[report](/tmp/report.txt)`, `[passwd](/etc/passwd)` or `[notes](~/notes.txt)`, on the message's worker. Your worker account's file permissions still apply.
+
+A link can also name lines of the file after its path: `#L12`, `#L12-L20`, `:12` or `:12-20`, as in `[the cache key](src/cache.ts#L12-L16)`.
+
+A link to a text file of the chat's own branch opens the file in the branch's [**Code**](#the-code-view) beside the chat instead, where you can edit and save it. Code brings the lines the link names into view and marks them. Selecting the same link again brings them back. On a phone, or wherever the page has no room for a panel, the link opens the Code page. A file of the branch that Octomerge doesn't keep, such as one Git ignores, opens in the file viewer as above.
 
 Web links, and links in web pages the agent read, open in a new tab. A link to a session, and a session's ID, in full or shortened to its first eight characters, that the agent writes on its own show as a chip that opens the session ([Mention a session](/platform/teams#mention-a-session)). Previews follow the file:
 
