@@ -23,6 +23,8 @@ Fix what the reason names, if anything, then choose **Retry import**. The import
 
 If adding an SSH or HTTPS project gets no answer, for example because your connection dropped, the project may have been added anyway: add it again with the same name and remote, and Octomerge continues with that project instead of saying the name is taken.
 
+A project without a remote can be added while its first commit can't be stored yet, for example because your synchronized workspace is at its file limit. The project then waits for its first commit, which creates its `main` branch: New project's notice says why, with **Retry**, which stores the first commit (it never adds the project again), and **Open project**. Opening the project's `main` or its **Repository** settings tries the first commit again, and while it still fails says why, with **Retry first commit**. Make room first if the reason asks for it.
+
 ## SSH remotes
 
 Enter the repository's SSH URL, either `git@gitlab.com:group/repo.git` or `ssh://git@git.example.com:2222/group/repo.git`. Once you have connected GitHub repositories, `github.com` repositories use the GitHub option instead; until then, and on an installation that doesn't offer GitHub, they are SSH remotes like any other host's.
@@ -176,6 +178,7 @@ The project's **Repository** settings show the remote, the key it uses with its 
 - **Add a remote** to a project without one: a GitHub repository (where your installation offers GitHub), an SSH remote or an HTTPS remote. The project keeps its history; Octomerge only records the remote.
 - **Sync with GitHub**: when a connected GitHub repository was renamed or transferred, refreshes the stored remote URL, repository name, team links, and worker `origin` remotes using its stable GitHub repository ID.
 - **Retry import**: when the repository's import failed or stopped before it finished ([If an import fails](#if-an-import-fails)).
+- **Retry first commit**: when a project without a remote still waits for its first commit ([If an import fails](#if-an-import-fails)).
 
 In the project's **General** settings, you can also **rename the project** (its slug and `projects/<slug>/<branch>` checkout directory) across storage and connected workers while keeping all conversations, branches, archives, environment variables, shares, and schedules. Stop active conversations and running commands in the project first, and make sure every active workspace worker is updated.
 
