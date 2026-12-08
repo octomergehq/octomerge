@@ -845,9 +845,11 @@ estimated token count for each part:
   with and calls them with, which carry the rules it follows for third-party
   tools, and each connected MCP server they reach, with its tools and status.
   A server's tools are looked up when needed, so they have no size here.
-- **Tools**: the core tools (files, shell, browser, web, plans, subagents). A
-  workspace remediation chat also lists **Workspace remediation**, the two
-  tools its agent uses to recheck the workspace and confirm the remediation.
+- **Tools**: the core tools (files, shell, web, plans, subagents, and the
+  two tools the agent looks up the browser's tools with and calls them
+  with). A workspace remediation chat also lists **Workspace remediation**,
+  the two tools its agent uses to recheck the workspace and confirm the
+  remediation.
 - **Messages**: the conversation itself.
 
 The system prompt says how to look things up rather than listing them, so
@@ -857,7 +859,9 @@ cached prompt. The agent looks them up when a task needs them, for example
 `otti get skills` before it starts a task, `otti account env list` before
 it asks you for a credential, and its MCP lookup before it uses a server.
 MCP servers' tools aren't in the agent's tool list either, so a server's new
-or changed tools don't start the cache over.
+or changed tools don't start the cache over. Neither are the browser's tools:
+the agent looks them up before it first uses the browser in a chat, so a chat
+that never uses the browser doesn't carry their definitions in every request.
 
 Select a part to read its exact text or tool definitions; an MCP server shows
 the tools the agent's lookup would list for it now. Counts are estimates;
