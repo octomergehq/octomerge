@@ -183,6 +183,9 @@ otti get sessions my-project
 otti -p my-project get sessions --branch main
 otti get sessions my-project --mine   # without teammates' sessions
 otti get sessions --archived          # the sessions you archived
+# What a team shares, in every project, also ones you don't have:
+otti teams sessions acme
+otti teams sessions acme priya/notes --status running
 # Equivalent long form:
 otti projects sessions list my-project --branch main
 
@@ -219,6 +222,8 @@ otti conversation file SESSION_ID '$OTTI_ROOT/artifacts/SESSION_ID/clip.mp4' --o
 Project lists contain only sessions without a recorded parent. Filtering by branch never promotes a child whose parent is on another branch, deleted, or inaccessible. Child lists follow the actual parent relationship across worktrees, branches and projects you own; they ignore the current `-p`, `-b`, and `-s` context. Deleted/internal sessions are excluded from both lists and counts.
 
 A project's list also has the top-level sessions your [teams](/platform/teams#teammates’-sessions-in-your-sidebar) share with you on the project's repository, as your sidebar shows them: their `PROJECT` is `@<owner>/<their project>`, such as `@alex/storefront`, and `--json` gives their `owner` and `shared`, the team you read them through and their team page (their `projectId` is null). A teammate's subagent shared without the session that started it is listed at the top level. `--mine` leaves teammates' sessions out. `sessions children` of a teammate's session lists its subagents your team reads. A project without a remote lists only your own sessions.
+
+`teams sessions` lists the top-level sessions a [team](/platform/teams) shares, as its team page does: every member's, yours too, in every project, also projects you don't have yourself and projects without a remote. Its `PROJECT` is `@<owner>/<their project>`, and a session archived for the team shows `archived` as its `STATUS`. Name one of the team's projects after the team to list only its sessions: by repository (`github.com/acme/api`), by owner and name (`acme/api`), by name (`api`), as `@<owner>/<project>`, or, for a project without a remote, by its owner and name (`priya/notes`). `--branch` and `--status` (`running`, `waiting_for_input`, `completed`, `failed`, `stopped`, `idle` or `provisioning`) narrow it, and `--archived` lists the sessions archived for the team instead. Read one with `otti conversation overview SESSION_ID --skeleton`. A team API key lists its team's sessions the same way.
 
 Both lists use these stable columns: `ID`, `PROJECT`, `BRANCH`, `STATUS`, `UPDATED_AT`, `CHILDREN`, `NAME`. `CHILDREN` counts **direct**, visible children across all authorized projects and branches, not all descendants. Workspace children show `(workspace)` as their project and `-` as their branch. Unnamed sessions show `(unnamed)`; an empty name shows `""`.
 
