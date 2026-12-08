@@ -218,7 +218,7 @@ otti conversation file SESSION_ID '$OTTI_ROOT/artifacts/SESSION_ID/clip.mp4' --o
 
 Project lists contain only sessions without a recorded parent. Filtering by branch never promotes a child whose parent is on another branch, deleted, or inaccessible. Child lists follow the actual parent relationship across worktrees, branches and projects you own; they ignore the current `-p`, `-b`, and `-s` context. Deleted/internal sessions are excluded from both lists and counts.
 
-A project's list also has the top-level sessions your [teams](/platform/teams#teammates’-sessions-in-your-projects) share with you on the project's repository, as your sidebar shows them: their `PROJECT` is `@<owner>/<their project>`, such as `@alex/storefront`, and `--json` gives their `owner` and `shared`, the team you read them through and their team page (their `projectId` is null). A teammate's subagent shared without the session that started it is listed at the top level. `--mine` leaves teammates' sessions out. `sessions children` of a teammate's session lists its subagents your team reads. A project without a remote lists only your own sessions.
+A project's list also has the top-level sessions your [teams](/platform/teams#teammates’-sessions-in-your-sidebar) share with you on the project's repository, as your sidebar shows them: their `PROJECT` is `@<owner>/<their project>`, such as `@alex/storefront`, and `--json` gives their `owner` and `shared`, the team you read them through and their team page (their `projectId` is null). A teammate's subagent shared without the session that started it is listed at the top level. `--mine` leaves teammates' sessions out. `sessions children` of a teammate's session lists its subagents your team reads. A project without a remote lists only your own sessions.
 
 Both lists use these stable columns: `ID`, `PROJECT`, `BRANCH`, `STATUS`, `UPDATED_AT`, `CHILDREN`, `NAME`. `CHILDREN` counts **direct**, visible children across all authorized projects and branches, not all descendants. Workspace children show `(workspace)` as their project and `-` as their branch. Unnamed sessions show `(unnamed)`; an empty name shows `""`.
 
@@ -449,8 +449,9 @@ otti -s SESSION_ID share session --team acme
 otti -s SESSION_ID share branch --team acme
 otti -p my-project share project --team acme
 otti -s SESSION_ID share list
-otti teams sidebar acme off
 otti teams sidebar acme
+otti teams sidebar acme hide api
+otti teams sidebar acme show --all
 otti -s SESSION_ID session work-items add --url https://github.com/acme/api/issues/42 --title "Fix login" --icon issue
 otti -s SESSION_ID session work-items add --url https://git.example.com/group/repo/-/merge_requests/12 --icon pull-request
 otti -s SESSION_ID session work-items list
@@ -463,7 +464,7 @@ otti -s SESSION_ID session work-items remove --url https://github.com/acme/api/i
 
 Both use the acting session: the one `-s` names, else `OTTI_SESSION_ID`, which in an agent's shell is the agent's own session.
 
-`teams sidebar` turns your own switch for a team on or off, or says where it is without `on` or `off`: off, your sidebar leaves out the sessions you read only through that team ([Show a team's sessions in your sidebar](/platform/teams#show-a-team’s-sessions-in-your-sidebar)). It names the team by its URL name.
+`teams sidebar` lists a team's projects with whether your sidebar shows each, or shows or hides some of them: `show` or `hide` with projects named by repository (`github.com/acme/api`), by owner and name (`acme/api`) or by name (`api`) where only one of the team's projects has it, or `--all` for every one ([Choose a team's projects for your sidebar](/platform/teams#choose-a-team’s-projects-for-your-sidebar)). A project shared with the team later shows too, until you hide it. It names the team by its URL name.
 
 ## Shells and processes
 
