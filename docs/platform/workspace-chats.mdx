@@ -628,7 +628,8 @@ itself.
 ### When the workspace is full
 
 Your synchronized workspace holds at most your plan's limits across all its
-project checkouts and account files: 200,000 files (1,000,000 on the Pro
+project checkouts and account files, each file counted once however many
+checkouts hold it: 200,000 files (1,000,000 on the Pro
 plan), and what your plan's [storage](/platform/usage#storage) leaves it, the
 storage your workspace and your conversations share: 10 GiB, 50 GiB on the Pro
 plan. `otti workspace status` shows what it holds against yours. A change that would take it past either is refused, and says how much
@@ -637,9 +638,10 @@ the sidebar, and on the message in New Chat's queue that was to create it, a
 launch link's included), and a worker that
 would publish it stops for an **Unsafe File Remediation**, whose agent excludes
 only content no project needs and otherwise asks you to make room. Archive or
-delete branches you no longer need: their files leave the workspace at once (an
-archived branch's stay readable on Octomerge and come back when you unarchive it;
-see [Archiving](/platform/archiving)), and creating the branch again, or
+delete branches you no longer need: the files only they hold leave the
+workspace at once (an archived branch's stay readable on Octomerge and come
+back when you unarchive it; see [Archiving](/platform/archiving)), and
+creating the branch again, or
 **Retry** on that message, then succeeds. When your storage is what is full,
 deleting conversations you no longer need makes room too. A stopped worker doesn't wait for
 its remediation: once the workspace has room for what it holds back (branches

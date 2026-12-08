@@ -63,15 +63,15 @@ Your workspace is the files your workers synchronize: every branch's checkout, a
 | Storage: the size of those files | 10 GiB | 50 GiB |
 | Checkouts: one per branch | 5,000 | 5,000 |
 
-On a plan, the size of your files counts toward the [storage](#storage) your workspace shares with your conversations, and the page shows it there. Storage counts a file once for each place it is in: two branches that hold the same file count it twice. Sizes are binary (1 GiB is 1,024 MiB).
+Each file counts once, however many branches hold it: a new branch counts only the files no other branch holds, so a branch made from another costs only what it changes. Identical files count once too, wherever they are. The page also shows what your workspace holds counting every branch's copy. On a plan, the size of your files counts toward the [storage](#storage) your workspace shares with your conversations, and the page shows it there. Sizes are binary (1 GiB is 1,024 MiB).
 
 From 80% of a limit the page warns you. Only growth past a limit is refused: once your workspace is full, a worker with new files stops for review (a workspace remediation chat explains what it holds back, and the worker publishes by itself once there is room again), and new branches can't be created, until the workspace is under its limit again. Editing and deleting files, and archiving, keep working.
 
 ### What uses your workspace
 
-Under **What uses your workspace**, each project lists what its branches hold together, largest first, and your account's own files follow. Open a project to see each of its branches, with **Primary**, **Merged** (into the primary branch) and **Idle** (no conversation for 30 days) next to their names. A branch's **⋯** menu opens its files, or archives it: [archiving](/platform/archiving) takes the branch off your workers and out of your workspace limits, and keeps it on Octomerge until you unarchive it. The primary branch is archived only with its project.
+Under **What uses your workspace**, each project lists what its branches hold together, each file once, largest first, and your account's own files follow. Open a project to see what each of its branches adds, largest first: the files no other branch holds, which is what archiving or deleting the branch frees, with the size of its whole checkout under its name. **Primary**, **Merged** (into the primary branch) and **Idle** (no conversation for 30 days) show next to their names. A branch's **⋯** menu opens its files, or archives it: [archiving](/platform/archiving) takes the branch off your workers and out of your workspace limits, and keeps it on Octomerge until you unarchive it. The primary branch is archived only with its project.
 
-`otti workspace status` shows the same totals against your limits.
+`otti workspace status` shows the same totals against your limits, and what your workspace holds counting every branch's copy.
 
 ## Conversations
 
@@ -83,7 +83,7 @@ Your largest conversations are listed below the total, largest first, with where
 
 ## Archive
 
-Archived branches count toward your archive quota instead of your workspace: 50 GiB of archived files (by size), 250 GiB on the Pro plan. Archiving more than the quota holds is refused; to make room, delete archived branches you no longer need, in **Archived** (under **More** in the sidebar) or with `otti -p PROJECT delete branch BRANCH --confirm`.
+Archived branches count toward your archive quota instead of your workspace: 50 GiB, 250 GiB on the Pro plan. The quota counts what only archived branches keep, each file once: a file a live branch also holds counts toward your workspace, not your archive. Archiving more than the quota holds is refused; to make room, delete archived branches you no longer need, in **Archived** (under **More** in the sidebar) or with `otti -p PROJECT delete branch BRANCH --confirm`.
 
 ## Project history
 
