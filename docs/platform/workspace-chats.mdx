@@ -680,6 +680,18 @@ message with **Force**, or use **Force now** on the queued message: the agent
 receives the actions as not run, followed by your message.
 `otti session resume SESSION_ID --confirm` gives the same confirmation.
 
+When the chat has moved to another branch since that step (the agent's
+`switch_branch`, or an earlier **Continue from here**), **Continue from here**,
+**Edit message** and **Fork conversation from here** first ask whether to go
+back to the branch the chat was on at that step: **Switch to** that branch (for
+a fork, **Fork on** it) or stay on the current one. Files on disk are unchanged
+either way. A branch that has since been archived or deleted can't be chosen,
+and the dialog says so. In a chat one of [your
+agents](/platform/your-agents#one-session-per-chat) runs, **Continue from
+here** and **Edit message** aren't available, because the agent's session can't
+go back to an earlier point; **Fork conversation from here** works, and the fork
+continues with an API model.
+
 ## Create a branch
 
 On a project's **Branches** page, or in a project's menu in the sidebar (**⋯** on its row), choose **New branch…**,

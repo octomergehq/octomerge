@@ -129,7 +129,7 @@ docker run -d --name otti-connect --hostname home-server \
 
 ### Which computer a chat uses
 
-With two or more agent hosts, **Which computer a chat uses** orders them. The model menu lists each signed-in agent's models once, whichever computers offer it, and a turn runs on the first computer in this order that is connected and has the agent installed and signed in. Move a computer up or down to change the order; it applies from the next turn.
+With two or more agent hosts, **Which computer a chat uses** orders them. The model menu lists each signed-in agent's models once, whichever computers offer it, and a chat's first turn with an agent runs on the first computer in this order that is connected and has the agent installed and signed in. Move a computer up or down to change the order; it applies to the next chat. Every later turn of a chat runs on the computer its first turn ran on, where the agent keeps its session for the chat ([One session per chat](#one-session-per-chat)).
 
 ### Updates
 
@@ -147,15 +147,17 @@ Choose one of your agents in the model menu at the bottom of the composer, under
 - Images you attach to a message reach the agent with it.
 - Its commands and file edits show in the chat as calls of Octomerge's tools, on the chat's worker.
 
-### Switching from an API model
+### One session per chat
 
-Because Claude Code, Codex and Antigravity run in their own local sessions on your computer, they cannot load raw message history from an API model directly. When you switch an existing chat from an API model to one of your agents — by sending a message, resuming, replying to a question or environment request, sending a draft, or editing a message — Octomerge asks you to confirm before continuing, then compacts the active API context into a handover first:
+Claude Code, Codex and Antigravity keep a chat in their own session on your computer, and only that session can continue it: Octomerge never gives one of your agents a summary or a copy of a chat it didn't run from the start. So:
 
-- When the previous API model is available, Octomerge asks it to write a handover summary (reusing its cached context) and passes that summary into the agent's new session alongside your message.
-- If the previous API model failed on its last step, is unavailable, or times out, Octomerge automatically falls back to a server-rendered transcript of the conversation with bounded recent tool outputs so the agent still starts with your work.
-- Your full conversation history stays in the transcript, and the agent can inspect any earlier message or tool result with `otti conversation overview`.
+- A chat you start with one of your agents continues with that agent, with any of its models, for as long as you like.
+- You can switch such a chat to an API model at any time. That is for good: the agent's session doesn't have the API model's turns, so your agents can't continue the chat afterwards.
+- A chat that started with an API model, or that another of your agents worked in, can't switch to your agents: the model menu leaves them out and says why. Start a new chat for the agent.
+- In a chat your agent runs, **Continue from here** and **Edit message** aren't available: the agent's session can't go back to an earlier point. **Fork conversation from here** works, and the fork continues with an API model.
+- If the agent's computer no longer has its session for the chat (it was deleted there, or the agent cleaned up old sessions), the chat says so, and continues with an API model.
 
-If the computer goes away during a turn, because Otti Connect stopped or the computer slept or lost its network, the chat says so, for example "Codex could not finish the turn: Otti Connect on your agent host home-server stopped during the turn. Send a message to go on." Your next message carries on, on your next connected computer with that agent. An agent's session stays on the computer that ran it, so a turn on another computer starts a new session there, given the conversation so far. When none of your computers with the agent is connected, the chat says so: start Otti Connect on one of them (**Settings → Your agents** shows the command), then send the message again.
+If the computer goes away during a turn, because Otti Connect stopped or the computer slept or lost its network, the chat says so, for example "Codex could not finish the turn: Otti Connect on your agent host home-server stopped during the turn. Send a message to go on." Your next message carries on there: the agent's session for the chat lives on that computer only, so another computer can't continue it. While the computer is away, the chat says so: start Otti Connect there again (**Settings → Your agents** shows the command) and send the message again, or continue the chat with an API model. For a chat's first turn, when none of your computers with the agent is connected, the chat says so: start Otti Connect on one of them, then send the message again.
 
 Your plan's usage limits apply as they do in the agent's own terminal: when the agent reaches one, it says so in the chat.
 
