@@ -101,7 +101,7 @@ otti get sessions --archived                  # WHY says by-you, for-you or the 
 
 ## Archive a branch
 
-**Settings → Workspace & limits** shows how much of your workspace limits and archive quota you use, project by project and branch by branch, and archives a branch from there too ([Usage and limits](/platform/usage#workspace-and-limits)).
+**Settings → Workspace & limits** shows how much of your workspace limits and archive quota you use, project by project and what each branch adds, and archives a branch from there too ([Usage and limits](/platform/usage#workspace-and-limits)).
 
 ### What archiving a branch does
 
@@ -116,7 +116,7 @@ otti get sessions --archived                  # WHY says by-you, for-you or the 
 | Its claims | Released. |
 | Its shares with teams | Kept: team members keep reading its conversations. |
 | Its name | Reserved: no new branch can take it while it is archived. |
-| Your workspace limits | Its files no longer count toward them (200,000 files, 1,000,000 on the Pro plan), nor toward the [storage](/platform/usage#storage) your workspace shares with your conversations (10 GiB, 50 GiB on the Pro plan). They count toward your archive quota instead: 50 GiB of archived files, 250 GiB on the Pro plan (by file size). |
+| Your workspace limits | The files only it holds no longer count toward them (200,000 files, 1,000,000 on the Pro plan), nor toward the [storage](/platform/usage#storage) your workspace shares with your conversations (10 GiB, 50 GiB on the Pro plan); a file another branch also holds still counts, once. They count toward your archive quota instead: 50 GiB, 250 GiB on the Pro plan, which counts what only archived branches keep, each file once. |
 
 The archive keeps the branch's files and commits as Octomerge last synchronized them from your workers. It doesn't wait for your workers, so it takes seconds. A worker synchronizes a change, a commit included, within seconds of making it; to be sure a change made a moment ago is included, synchronize first ([`otti workspace sync`](/cli/otti#workspace-status-and-synchronization)). Whatever a worker changed in the branch and hasn't synchronized is lost when it deletes the checkout: right away for a connected worker, when it reconnects for an offline one. The preview names the offline workers.
 
@@ -126,7 +126,7 @@ The project's primary branch is archived only with its project.
 
 ### Archive and unarchive a branch in the app
 
-**Archive branch…** is in the menu (**⋮**) of the branch's header, on the branch's own pages, and on the [branch page](/platform/workspace-chats#the-branch-page). When you archive the last live session of a merged branch, the message that confirms it offers **Archive branch…** too. To archive several branches at once, check them on the project's [Branches page](/platform/workspace-chats#a-project’s-branches) and select **Archive**. The dialog previews what archiving would do before you confirm; Octomerge never archives a branch by itself.
+**Archive branch…** is in the menu (**⋮**) of the branch's header, on the branch's own pages, and on the [branch page](/platform/workspace-chats#the-branch-page). When you archive the last live session of a merged branch, the message that confirms it offers **Archive branch…** too. To archive several branches at once, check them on the project's [Branches page](/platform/workspace-chats#a-project’s-branches) and select **Archive**. The dialog previews what archiving would do before you confirm, with what it frees of your workspace limits and what your archive quota holds after it; Octomerge never archives a branch by itself.
 
 Every page of an archived branch says so under its header, with **Unarchive**. The project's Branches page lists its archived branches under **Archived**, with when they were archived, **Unarchive** and delete; **Archived**'s **Branches** and **Projects** tabs (`/archived`, also from **All archived work…**) list the archived work of all your projects, and **Branches** suggests branches you might archive: merged ones first, then idle ones, with their pull request and the commits they have that aren't in the primary branch.
 
@@ -139,7 +139,7 @@ otti -p my-project archive branch old-experiment
 otti -p my-project archive branch old-experiment another-one --confirm
 ```
 
-Without `--confirm`, nothing changes: the preview lists each branch's files and their size, its conversations, the schedules that would pause, the processes it would stop, the workers that are offline, and your archive quota.
+Without `--confirm`, nothing changes: the preview lists each branch's files and their size and the files only it holds, its conversations, the schedules that would pause, the processes it would stop, the workers that are offline, what archiving frees of your workspace limits, and your archive quota.
 
 Find candidates and archived branches:
 
