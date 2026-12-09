@@ -173,6 +173,7 @@ When you are done, for example signed in, tell the agent in the chat; it reads t
 - **When it can't.** The link says when the tab is gone (it was closed, or Chrome restarted, which gives tabs new IDs) and when the browser that has it isn't connected. It works for tabs of any of your browsers, whichever chat uses that browser. If macOS or Windows keeps another app in front, the tab is still selected and its window shown, and the link says to switch to Chrome.
 - **Only your own browser.** In a chat shared with a team, members see the link, but it does nothing.
 - **Outside the chat.** A tab link is an Octomerge address, `https://octomerge.dev/browser/tabs/<tab ID>`. Opened from an email or another app, it shows a page with **Take over remotely** and **Bring to front** once you are signed in.
+- **In the agent's browser steps.** When you open the row of one of the agent's browser steps in the chat, such as **Opened browser tab** or **Navigated**, its tab is a link too: the tab ID in the step's tool call, and in its result the tab it acted in, such as the tab the agent just opened. Click it for the same choices. A step that closed its tab, a step the agent is still writing and the steps in a session a team shares with you have no link. A click anywhere on the row itself still opens and closes it.
 
 An `otti-browser` too old for tab links or remote takeover says so when you choose it; it updates itself.
 
