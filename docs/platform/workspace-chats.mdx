@@ -243,7 +243,7 @@ The strip's tabs, from the top:
 - **Activity**: the plan the agent shows you, over the commands that the chat and its subagents run. The plan shows its title, how many tasks are done and every task, with the one in progress while the agent works; its button opens the plan's file. Each running command shows what it is, the subagent that runs it, its worker and how long it has run, with **Stop**, and **Stop all** when two or more run; both ask you first. Select a command to follow its output, and expand it to read the whole output in a tab of its own, **Command**. The last 10 commands that ended follow, with their exit codes, how long they ran and their output. Drag the line between the plan and the commands to give either more room, or fold either of them. The bell at the top is **Notify me on completion** ([Email notifications](#email-notifications)).
 - **Agents**: the chat's subagents at any depth, each under the subagent that started it, with its status, its model and cost, its branch and worker, and while it works the task of its plan and its commands. One that asks you something shows its question and **Answer**, which opens its chat. Select a subagent to open its chat; **Open in All sessions** shows them all in the **All sessions** table.
 - **Files**: the chat's files and the images its model viewed, as [**Files…**](#the-chat-menu) shows them. A file opens in the sidebar's **File** tab.
-- **Usage**: what the agent's context holds, as the [context meter](#what-the-agent’s-context-holds) shows it, with its switches and **Compact now…**, over the conversation's estimated cost with its subagents; **Details** opens [**Usage & cost…**](/platform/usage#session-and-sub-agent-usage).
+- **Usage**: what the agent's context holds, as the [context meter](#what-the-agent’s-context-holds) shows it, with **Compact now…**, over the conversation's estimated cost with its subagents; **Details** opens [**Usage & cost…**](/platform/usage#session-and-sub-agent-usage).
 - **Git**, **Shell**, **Code** and **Settings** (project chats): the branch's views, as they open beside a chat in a narrower window ([A branch's header and pages](#a-branch’s-header-and-pages)), with **Expand** (⤢) for their pages.
 - **File** and **Command**, while they are open: the file you opened from the chat, by its name, and a command's whole output. Their **×**, or Delete on their tab, closes them and shows the tab you had open before.
 
@@ -854,8 +854,10 @@ it, and **Notify me on completion** doesn't email you about it.
 The composer's context meter (top right, for example **42k /200k**) shows how
 much of the model's context window the agent's latest model request used.
 Editing your draft or a queued message, and replying to the agent's questions, show it too.
-Hover it, or select it, to see what that request was made of, with an
-estimated token count for each part:
+Hover it, or select it, to see what that request was made of: its size and
+how much of the window it fills, a bar of its parts, and below it one row per
+part, largest first, with an estimated token count and its share of the
+request:
 
 - **System prompt**: Octomerge's instructions to the agent, in sections such as the
   base prompt, platform guidance, session memory, this conversation's project and
@@ -864,7 +866,7 @@ estimated token count for each part:
   the chat is shared with.
 - **Instructions**: your account and project `AGENTS.md`, and how the agent
   finds and uses your skills.
-- **MCP servers**: the two tools the agent looks up your MCP servers' tools
+- **MCP**: the two tools the agent looks up your MCP servers' tools
   with and calls them with, which carry the rules it follows for third-party
   tools, and each connected MCP server they reach, with its tools and status.
   A server's tools are looked up when needed, so they have no size here.
@@ -873,7 +875,7 @@ estimated token count for each part:
   with). A workspace remediation chat also lists **Workspace remediation**,
   the two tools its agent uses to recheck the workspace and confirm the
   remediation.
-- **Messages**: the conversation itself.
+- **Conversation**: the messages and tool results so far.
 
 The system prompt says how to look things up rather than listing them, so
 adding an environment variable, a skill or an MCP server, or sharing the chat,
@@ -886,28 +888,16 @@ or changed tools don't start the cache over. Neither are the browser's tools:
 the agent looks them up before it first uses the browser in a chat, so a chat
 that never uses the browser doesn't carry their definitions in every request.
 
-Select a part to read its exact text or tool definitions; an MCP server shows
-the tools the agent's lookup would list for it now. Counts are estimates;
-their total is the provider's count when it reported one.
+Select a row of several parts to list them, and a part to read its exact text
+or tool definitions; an MCP server shows the tools the agent's lookup would
+list for it now. Counts are estimates; their total is the provider's count
+when it reported one.
 
-Use the switches to turn parts off for this conversation, for example a large
-`AGENTS.md` or an MCP server the task does not need. A server you turn off is
-out of the agent's reach at once, and turning one off or on doesn't change
-what the agent was sent. **All MCP servers** turns off every server and leaves
-the two MCP tools out. The base prompt, this conversation's own facts, the
-lookups of what changes while the agent works and the core tools are always
-sent. Changes apply from the agent's next model request, and the agent is
-told which parts you turned off (or, for one MCP server, finds it in its
-lookup).
-Turned-off files stay readable: the agent can still open them with its tools
-if you ask it to.
+Every part is sent with every request. To keep an MCP server out of a chat,
+turn it off or limit it to the projects that use it in
+[**Settings → MCP servers**](/get-started/mcp-servers).
 
-Subagents the agent starts from the conversation, and forks of it, start with
-the same settings; change them there independently. Conversations started with
-`otti session start` begin with everything on. Agents cannot change these
-settings themselves.
-
-### Start a chat without parts of its context
+### Before the first message
 
 In **New Chat**, the same meter shows what a chat started in the selected
 project and branch would begin with: that branch's project `AGENTS.md`, your
@@ -915,15 +905,9 @@ account `AGENTS.md`, the skills, the MCP servers the project offers and the
 other parts, with estimated sizes. Choosing another project or branch updates
 it; with **No project**, it shows what a workspace chat would begin with: your
 account `AGENTS.md`, the skills, the MCP servers available in all projects and
-the other parts. Turn parts off there before you send the first message, for example to
-start a chat without your account or project `AGENTS.md`; the chat is created
-without them, and its subagents and forks start the same way. You can turn
-them back on in the chat at any time.
-
-The base prompt and the chat's own facts are always sent; their sizes appear
-after the chat's first request. Your choices stay in
-the New Chat draft until you send it; the next new chat starts with everything
-on. A launch link's dialog offers the same choices for the session it starts.
+the other parts. The base prompt and the chat's own facts are listed too;
+their sizes appear after the chat's first request. A launch link's dialog
+shows the same for the session it starts.
 
 ## Email notifications
 

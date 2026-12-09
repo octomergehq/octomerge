@@ -88,5 +88,5 @@ When you reopen a conversation, earlier views do not start again on their own. S
 
 - Octomerge connects to remote servers over HTTPS. Servers that run as a local process (stdio) are not supported.
 - Each server's tools are available to agents only while the server is enabled, reachable, and signed in.
-- A chat's agent can reach at most 128 MCP tools across its servers. Turn off servers a chat does not need in its context panel to bring others within reach.
+- A chat's agent can reach at most 128 MCP tools across its servers. To bring others within reach, turn off servers or tools the agents don't need, or make a server available to selected projects only.
 - Forms use a bounded subset of standard field types, not arbitrary nested schemas. Requests for model generation (sampling) are unsupported. A long-running task that asks for input is cancelled; interactive views cannot use the same durable input flow.
