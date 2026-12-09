@@ -621,6 +621,23 @@ An entry can have one [lifetime](/platform/shell-environment#secrets): `--expire
 
 An entry an administrator set for you ([Secrets](/platform/shell-environment#secrets)) ends its line in lists with `set by an administrator`, and has `setByAdministrator` with `--json`. `set`, `revoke` and `delete` are refused for it and say to ask an administrator to change or remove it.
 
+## Git identity
+
+```bash
+otti account git-identity get
+otti account git-identity set --name "Jane Doe" --email jane@work.example
+otti account git-identity set --co-author on
+otti account git-identity reset
+otti -p my-app git-identity
+otti -p my-app git-identity set --name "Jane Doe" --email 12345+jane@users.noreply.github.com
+otti -p my-app git-identity set --co-author off
+otti -p my-app git-identity reset
+```
+
+These read and change the name and email your commits are authored and committed with, as **Settings → Git → Identity** and a project's **Settings → Git identity** do ([Git identity and attribution](/platform/shell-environment#git-identity-and-attribution)). `account git-identity get` shows your identity, the one you chose or else your sign-in name and verified email, and your co-author credit. `set` takes `--name` and `--email`, and keeps the current value of the one you leave out; `--co-author on` or `off` turns co-author credit on or off. `reset` goes back to your sign-in name and verified email.
+
+`otti -p PROJECT git-identity` shows the identity the project's commits use, its own or else yours, and its co-author credit. `set` gives the project an identity of its own, and `--co-author on`, `off` or `account` (back to your account's choice) sets its co-author credit; `reset` makes the project use your identity again and leaves its co-author choice as it is. `otti describe project` shows both. Shells, agent commands and commits started afterwards use a change; running shells keep the identity they started with. `--json` prints the result as JSON.
+
 ## Automation and API keys
 
 ```bash
