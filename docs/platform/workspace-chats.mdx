@@ -217,7 +217,7 @@ When the agent is busy, the prompt's delivery picker offers **Queue**, **Steer**
 
 Queued messages keep a compact preview and show when they were queued in your local time. Hover over the timestamp or select **View full message** to see the full date, time and time zone. The original queue time stays the same when you edit the message or change delivery mode. The full-message dialog lets you read the entire message without changing or sending it. **Queue** waits for the current turn to finish; **Steer** joins the next model request. A wait is part of the turn: while the agent waits, for example for its subagents, a queued message waits until the whole turn ends, which can take hours, and **Steer** reaches the agent now. The agent is told that queued messages wait for it, and who sent them, each time it resumes from a wait. **Force now** interrupts the current tool round and continues from that message. To change a queued message, choose **Edit** in its menu: see [Edit a message](#edit-a-message).
 
-**Stop** ends the agent's work, not the commands it started. Servers, workers, builds and other processes keep running, as they do when the model provider fails and the chat stops by itself. A compact banner above the chat input shows how many processes are running (on a large screen, [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen) lists them under **Activity** instead). Select it to open the process list, then select a command for its details and live output. Select a **Command**, **stdout**, or **stderr** preview to read it in full; the Back button returns one level. With just one process, the banner shows its description and command preview and opens its details directly. The viewer fills the screen on mobile. Use **Stop** on a process or **Stop all** in the list and confirm to end them, or ask the agent to after you resume. A stopped process gets SIGTERM (a terminal gets a hangup) and 10 seconds to shut down before it is killed, so it can release its locks and save its state.
+**Stop** ends the agent's work, not the commands it started. Servers, workers, builds and other processes keep running, as they do when the model provider fails and the chat stops by itself. A compact banner above the chat input shows how many processes are running (on a large screen, [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen) lists them under **Activity** instead). Select it to open the process list, then select a command to follow it as a terminal: the prompt with the worker, the directory and the time it started, the command, then everything it writes, stdout and stderr in the order it writes them. A line from stderr is marked in the margin. When the command ends, the prompt comes back with how it ended, such as its exit code and how long it ran. **Copy** copies the command, its output or both, and **Wrap** turns off line wrapping for wide output. With just one process, the banner shows its description and command preview and opens its details directly. The viewer fills the screen on mobile. Use **Stop** on a process or **Stop all** in the list and confirm to end them, or ask the agent to after you resume. A stopped process gets SIGTERM (a terminal gets a hangup) and 10 seconds to shut down before it is killed, so it can release its locks and save its state.
 
 A stopped chat stays stopped until you send it a message or select **Resume**. The same holds for the subagents the Stop reached: those still working, and any subagent between the chat and them. Nothing that happens meanwhile restarts them. A subagent finishing, a command exiting, a transfer completing and other notices are kept, and the agent reads them first when it continues. They don't stop you from going back with **Continue from here** or **Edit message**: the agent reads them when it continues from the point you chose. A message from another agent, such as the chat that started a subagent, continues it like yours does.
 
@@ -240,10 +240,10 @@ On a large screen, where the page beside the sidebar is at least 1320 pixels wid
 
 The strip's tabs, from the top:
 
-- **Activity**: the plan the agent shows you, over the commands that the chat and its subagents run. The plan shows its title, how many tasks are done and its tasks, as the banner does (a line or two each, a long plan's done tasks folded, and its filter), with the one in progress while the agent works; its button opens the plan's file. Each running command shows what it is, the subagent that runs it, its worker and how long it has run, with **Stop**, and **Stop all** when two or more run; both ask you first. Select a command to follow its output, and expand it to read the whole output in a tab of its own, **Command**. The last 10 commands that ended follow, with their exit codes, how long they ran and their output. Drag the line between the plan and the commands to give either more room, or fold either of them. The bell at the top is **Notify me on completion** ([Email notifications](#email-notifications)).
+- **Activity**: the plan the agent shows you, over the commands that the chat and its subagents run. The plan shows its title, how many tasks are done and its tasks, as the banner does (a line or two each, a long plan's done tasks folded, and its filter), with the one in progress while the agent works; its button opens the plan's file. Each running command shows what it is, the subagent that runs it, its worker and how long it has run, with **Stop**, and **Stop all** when two or more run; both ask you first. Select a command to follow it as a terminal, with the command and its output in the order it writes them, and expand it to read the whole output in a tab of its own, **Command**. The last 10 commands that ended follow, with their exit codes, how long they ran and their output. Drag the line between the plan and the commands to give either more room, or fold either of them. The bell at the top is **Notify me on completion** ([Email notifications](#email-notifications)).
 - **Agents**: the chat's subagents at any depth, each under the subagent that started it, with its status, its model and cost, its branch and worker, and while it works the task of its plan and its commands. One that asks you something shows its question and **Answer**, which opens its chat. Select a subagent to open its chat; **Open in All sessions** shows them all in the **All sessions** table.
 - **Files**: the chat's files and the images its model viewed, as [**Files…**](#the-chat-menu) shows them. A file opens in the sidebar's **File** tab.
-- **Usage**: what the agent's context holds, as the [context meter](#what-the-agent’s-context-holds) shows it, with its switches and **Compact now…**, over the conversation's estimated cost with its subagents; **Details** opens [**Usage & cost…**](/platform/usage#session-and-sub-agent-usage).
+- **Usage**: what the agent's context holds, as the [context meter](#what-the-agent’s-context-holds) shows it, with **Compact now…**, over the conversation's estimated cost with its subagents; **Details** opens [**Usage & cost…**](/platform/usage#session-and-sub-agent-usage).
 - **Git**, **Shell**, **Code** and **Settings** (project chats): the branch's views, as they open beside a chat in a narrower window ([A branch's header and pages](#a-branch’s-header-and-pages)), with **Expand** (⤢) for their pages.
 - **File** and **Command**, while they are open: the file you opened from the chat, by its name, and a command's whole output. Their **×**, or Delete on their tab, closes them and shows the tab you had open before.
 
@@ -251,7 +251,7 @@ The tabs say what they hold while another tab is open or the sidebar is folded. 
 
 The sidebar has one width for all its tabs: 40% of the page to start with, at least 360 pixels, leaving the chat at least 480. Drag its left edge, or focus the edge and use the arrow keys; double-click it for the default width. Fold the sidebar to its strip, and open it again, with the button at its top, by selecting the open tab again, or with **⌘⌥B** (**Ctrl+Alt+B** on Windows and Linux). Your browser remembers the width, whether the sidebar is folded, and the tab you used last, which another chat opens with. The chat's address keeps the tab open, so Back and reloading the chat show it again.
 
-On a large screen, a project chat's top bar has **New chat**, a new session on the chat's branch, and neither the views nor the subagents, which are tabs. Its menu leaves out **Compact context…**, **New session in same branch**, **Usage & cost…**, **Files…** and **Notify me on completion**, which the sidebar and the top bar have. Neither the plan nor the running commands show above the chat input. A file link in a message opens the file in the **File** tab, and a link to a text file of the chat's branch opens it in the **Code** tab, both unfolding a folded sidebar; Cmd-click (Ctrl-click) still opens the file in a browser tab of its own.
+On a large screen, a project chat's top bar has **New chat**, a new session on the chat's branch, and neither the views nor the subagents, which are tabs. Its menu leaves out **Compact context…**, **New session in same branch**, **Usage & cost…**, **Files…** and **Notify me on completion**, which the sidebar and the top bar have. Neither the plan nor the running commands show above the chat input. A file link in a message or in an opened tool call ([below](#files-in-tool-calls)) opens the file in the **File** tab, and a link to a text file of the chat's branch opens it in the **Code** tab, both unfolding a folded sidebar; Cmd-click (Ctrl-click) still opens the file in a browser tab of its own.
 
 A teammate's session you read keeps the layout of a narrower window.
 
@@ -471,6 +471,10 @@ Previews show files of any size. A picture larger than 8 MiB loads from the work
 Links in a previewed Markdown file open in the same panel or dialog, from the same source worker. Links relative to the file, such as `[notes](./notes.md)`, resolve against its folder, not the agent's working directory; use the back arrow beside the title to return to the previous file, where you left it. Images in the file, such as `![screenshot](./screenshot.png)`, are read from that worker as well. Web links open in a new tab. In a file's own tab, its links open in that tab and the browser's Back returns to the previous file.
 
 These are files as they are now, not copies saved with the message: a file deleted since shows as unavailable, and a changed file shows its new content. A message's links are read on the worker it ran on, even after you move the conversation to another worker. Fetching a file local to that worker, such as its artifacts, files ignored by Git and anything outside the workspace, requires it to be connected and your account to retain access. A file the workspace synchronizes (`$OTTI_ROOT/…` and project checkouts, apart from artifacts and ignored files) can still be opened while that worker is disconnected: it is read at the same workspace path on the conversation's current worker, or from the synchronized workspace, and the preview says where it came from. A missing or unavailable file shows a message naming the cause; use **Retry** after restoring it. Messages without a recorded source worker cannot resolve file links safely—ask the agent to share a new link. The page keeps the files it read in its memory, not on disk, until you reload or close it: a file you open again or go back to shows at once while it is read again, and updates if it changed. If reading it again fails, the copy shows with a notice saying when it was read. Select **Reload** (↻) in the title bar to read the file now.
+
+### Files in tool calls
+
+When you open a tool call's row, the files its call and result name are links, and open as a file link in a message does: in the file viewer, or in **Code** for a text file of the chat's branch. That is the file the agent read, wrote or edited, such as **Wrote** `$OTTI_ROOT/artifacts/<conversation-id>/report.md`; a plan it showed or updated; a file it copied; the file of a call that failed; and the files a listing, a find or a search reports. A search's match opens its file at that line, and a read that started further down a file opens at the lines it read. A relative path starts from the agent's working directory when the call ran. Folders, files on a remote, a call the agent is still writing and the tool calls in a session a team shares with you are not links. A click anywhere on the row itself still opens and closes it.
 
 ## When the agent asks you something
 
@@ -854,8 +858,10 @@ it, and **Notify me on completion** doesn't email you about it.
 The composer's context meter (top right, for example **42k /200k**) shows how
 much of the model's context window the agent's latest model request used.
 Editing your draft or a queued message, and replying to the agent's questions, show it too.
-Hover it, or select it, to see what that request was made of, with an
-estimated token count for each part:
+Hover it, or select it, to see what that request was made of: its size and
+how much of the window it fills, a bar of its parts, and below it one row per
+part, largest first, with an estimated token count and its share of the
+request:
 
 - **System prompt**: Octomerge's instructions to the agent, in sections such as the
   base prompt, platform guidance, session memory, this conversation's project and
@@ -864,7 +870,7 @@ estimated token count for each part:
   the chat is shared with.
 - **Instructions**: your account and project `AGENTS.md`, and how the agent
   finds and uses your skills.
-- **MCP servers**: the two tools the agent looks up your MCP servers' tools
+- **MCP**: the two tools the agent looks up your MCP servers' tools
   with and calls them with, which carry the rules it follows for third-party
   tools, and each connected MCP server they reach, with its tools and status.
   A server's tools are looked up when needed, so they have no size here.
@@ -873,7 +879,7 @@ estimated token count for each part:
   with). A workspace remediation chat also lists **Workspace remediation**,
   the two tools its agent uses to recheck the workspace and confirm the
   remediation.
-- **Messages**: the conversation itself.
+- **Conversation**: the messages and tool results so far.
 
 The system prompt says how to look things up rather than listing them, so
 adding an environment variable, a skill or an MCP server, or sharing the chat,
@@ -886,28 +892,16 @@ or changed tools don't start the cache over. Neither are the browser's tools:
 the agent looks them up before it first uses the browser in a chat, so a chat
 that never uses the browser doesn't carry their definitions in every request.
 
-Select a part to read its exact text or tool definitions; an MCP server shows
-the tools the agent's lookup would list for it now. Counts are estimates;
-their total is the provider's count when it reported one.
+Select a row of several parts to list them, and a part to read its exact text
+or tool definitions; an MCP server shows the tools the agent's lookup would
+list for it now. Counts are estimates; their total is the provider's count
+when it reported one.
 
-Use the switches to turn parts off for this conversation, for example a large
-`AGENTS.md` or an MCP server the task does not need. A server you turn off is
-out of the agent's reach at once, and turning one off or on doesn't change
-what the agent was sent. **All MCP servers** turns off every server and leaves
-the two MCP tools out. The base prompt, this conversation's own facts, the
-lookups of what changes while the agent works and the core tools are always
-sent. Changes apply from the agent's next model request, and the agent is
-told which parts you turned off (or, for one MCP server, finds it in its
-lookup).
-Turned-off files stay readable: the agent can still open them with its tools
-if you ask it to.
+Every part is sent with every request. To keep an MCP server out of a chat,
+turn it off or limit it to the projects that use it in
+[**Settings → MCP servers**](/get-started/mcp-servers).
 
-Subagents the agent starts from the conversation, and forks of it, start with
-the same settings; change them there independently. Conversations started with
-`otti session start` begin with everything on. Agents cannot change these
-settings themselves.
-
-### Start a chat without parts of its context
+### Before the first message
 
 In **New Chat**, the same meter shows what a chat started in the selected
 project and branch would begin with: that branch's project `AGENTS.md`, your
@@ -915,15 +909,9 @@ account `AGENTS.md`, the skills, the MCP servers the project offers and the
 other parts, with estimated sizes. Choosing another project or branch updates
 it; with **No project**, it shows what a workspace chat would begin with: your
 account `AGENTS.md`, the skills, the MCP servers available in all projects and
-the other parts. Turn parts off there before you send the first message, for example to
-start a chat without your account or project `AGENTS.md`; the chat is created
-without them, and its subagents and forks start the same way. You can turn
-them back on in the chat at any time.
-
-The base prompt and the chat's own facts are always sent; their sizes appear
-after the chat's first request. Your choices stay in
-the New Chat draft until you send it; the next new chat starts with everything
-on. A launch link's dialog offers the same choices for the session it starts.
+the other parts. The base prompt and the chat's own facts are listed too;
+their sizes appear after the chat's first request. A launch link's dialog
+shows the same for the session it starts.
 
 ## Email notifications
 
