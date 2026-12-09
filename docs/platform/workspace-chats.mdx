@@ -892,10 +892,14 @@ or changed tools don't start the cache over. Neither are the browser's tools:
 the agent looks them up before it first uses the browser in a chat, so a chat
 that never uses the browser doesn't carry their definitions in every request.
 
-Select a row of several parts to list them, and a part to read its exact text
-or tool definitions; an MCP server shows the tools the agent's lookup would
-list for it now. Counts are estimates; their total is the provider's count
-when it reported one.
+Select a row of several parts to list them, and a part to read its text or
+tool definitions; an MCP server shows the tools the agent's lookup would list
+for it now. A text opens in **Preview**, formatted as Markdown, or in
+**Source**, exactly as the agent receives it: the switch at the top of the
+dialog changes it for every part, and your browser remembers your choice.
+Preview only formats the text: HTML, text in angle brackets and backslashes
+show as written, and only web addresses open as links. Counts are estimates;
+their total is the provider's count when it reported one.
 
 Every part is sent with every request. To keep an MCP server out of a chat,
 turn it off or limit it to the projects that use it in
