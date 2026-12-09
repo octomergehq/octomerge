@@ -208,7 +208,7 @@ In the Docker image, `otti-connect` is on the `PATH`: `docker exec otti-connect 
 
 - Each command and file operation of the agent goes from your computer through Octomerge to the chat's worker and back: quick enough for edits and commands, slower than an agent on the worker itself for many small reads.
 - The agent's computer has to stay on and connected while the agent works, even when the chat's files are on an always-on worker: a laptop that goes to sleep ends the turn it was running. For agents that keep working while your laptop sleeps, use an [always-on computer](#run-it-in-docker-on-an-always-on-computer).
-- Antigravity takes only so many tools from one connection, so Octomerge offers it the shell, file and conversation tools first, and leaves out some of the browser tools.
+- Antigravity takes only so many tools from one connection, so Octomerge offers it the shell, file and conversation tools first. The browser is two of those tools, one that looks up the browser's tools and one that calls them, so Antigravity gets all of it.
 
 ## Open source
 
