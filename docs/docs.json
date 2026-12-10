@@ -67,6 +67,7 @@
               "platform/agent-instructions-and-skills",
               "platform/launch-links",
               "platform/teams",
+              "platform/publish-chats",
               "platform/integrations",
               "platform/persistence",
               "platform/artifact-storage",
