@@ -8,6 +8,11 @@
     "light": "#22D3EE",
     "dark": "#0E7490"
   },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
   "navbar": {
     "links": [
       {
