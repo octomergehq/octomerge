@@ -19,16 +19,16 @@ Only you publish your chats, in the app. Agents read published chats with `otti`
 
 ## What anyone with the link reads
 
-| Readable | Not readable |
+| Readable | Not shared |
 | --- | --- |
 | Every message, tool call and its output, as the transcript shows them | The system prompt, with your account and project instructions, and the tool definitions |
 | Its subagents, at any depth | Its branch's Git and Code |
-| The images the agent's model saw | The output of its commands as they run, and your workers |
+| The images the agent's model saw | The output of its commands as they run, and the list of your workers |
 | The files its messages link, attach or save, exactly as they were then ([below](#files)) | Its usage and cost, and the messages you queued |
-| The plan it shows, its open questions (read-only) and the names of the models it ran on | Its project and branch |
+| The plan it shows, its open questions (read-only) and the names of the models it ran on | Its project and branch, in the page's head |
 | Your name, handle and picture | Your tags, and which chats are unseen for you |
 
-What the agent wrote and the output of its tools stay as they were, and may name your workers, paths or other details. Check that nothing in the chat is secret before you publish it.
+The page itself names none of your workers, nor the chat's project or branch, but the conversation stays as it was recorded: what you and the agent wrote, the output of its tools and the records `otti` reads may name your workers, the project and branch it works in, paths and other details. Check that nothing in the chat is secret before you publish it.
 
 Search engines don't list published chats: the page asks them not to index it, and Octomerge lists it nowhere. Whoever has the link, or is given it, can read the chat.
 
