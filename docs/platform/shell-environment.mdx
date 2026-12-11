@@ -70,7 +70,7 @@ Inside a project checkout, ordinary Git commands show that project's repository 
 
 ## Pull from the remote
 
-Open the branch's **Git** page and choose **Pull**, next to **Push** at the end of its toolbar. This updates the project's Git history and the checkout's files; the files then reach your other workers like any other change. When **Pull** or **Push** is unavailable, point at it to see why.
+Open the branch's **Git** page and choose **Pull**, next to **Push** at the end of its toolbar. This updates the project's Git history and the checkout's files; the files then reach your other workers like any other change. When **Pull** or **Push** is unavailable, point at it or select it to see why.
 
 Pull fetches the remote branch and integrates it only when a fast-forward is possible. It never force-resets your branch or automatically resolves conflicts. Commit or stash local changes first. Pull waits until no command or agent runs in the project on the selected worker: stop them, or let them finish. Open **Shell** terminals do not hold a Pull; their shells see the pulled files, as after a fast-forward in your own terminal. If the histories have diverged, use the terminal to merge or rebase deliberately, resolve any conflicts, and retry. An already-current branch reports **Already up to date**; local commits ahead of the remote are preserved.
 
