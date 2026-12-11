@@ -466,7 +466,7 @@ Web links, and links in web pages the agent read, open in a new tab. A link to a
 - **Images** (PNG, JPEG, GIF, WebP, AVIF, BMP and ICO) are displayed. SVG is displayed as a static image, which never runs its scripts, with **Source** for its markup.
 - **Recordings and videos** (MP3, M4A, AAC, WAV, Ogg, Opus, FLAC, MP4, M4V, MOV and WebM) play in your browser's player, streamed from the worker as you play and seek, whatever their size. A file your browser can't decode says so; download it to open it in another app.
 - **Plain text**, such as logs, CSV and other text files without highlighting, is shown as raw text. Files with other names are shown this way when they contain UTF-8 text.
-- Binary files, including text-named files that contain binary data, cannot be previewed; use **Download file**.
+- **Files no preview shows**, such as PDFs, Word, Excel and PowerPoint documents, archives, fonts and programs, download as soon as you select their link, their chip or their row in **Files…**, instead of opening. If such a file can't be read, for example because the worker that holds it is offline, a message says why. A file whose name doesn't say what it is and that turns out to contain binary data opens with **Download file**.
 
 Markdown images in agent messages, such as `![screenshot]($OTTI_ROOT/artifacts/<conversation-id>/screenshot.png)`, `![chart](/tmp/chart.png)` or `![diagram](docs/diagram.png)`, display inline using the same worker-file previews and the same resolution. They support the image formats above, show a loading indicator while fetching, and offer **Retry** if reading or decoding fails. Use an ordinary file link to open the preview or download the file.
 
