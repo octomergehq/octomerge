@@ -157,7 +157,7 @@ boat keeps a stopped sandbox's disk for at least 14 days. To keep it longer, sav
 
 ## Keep it running while you use it
 
-boat's auto-stop doesn't know about Octomerge: at its time, boat stops the sandbox even while agents work there. A workspace chat on the worker can watch it for you with the `boat-keepalive` skill below. Ten minutes before each auto-stop time, the chat checks the worker:
+boat's auto-stop doesn't know about Octomerge: at its time, boat stops the sandbox even while agents work there. A chat in **Chats** on the worker can watch it for you with the `boat-keepalive` skill below. Ten minutes before each auto-stop time, the chat checks the worker:
 
 - **In use**: an agent works there, a command runs for an agent (also a background process such as a dev server), or a terminal runs a command or printed something in the last 30 minutes. The chat moves the auto-stop time to an hour from then and says why in one line, such as *Extended to 15:42 UTC: 2 agents working, dev server on :3000*.
 - **A terminal idle for more than 30 minutes** doesn't count: the chat closes it and says so.
@@ -170,7 +170,7 @@ If a check fails, for example because your model provider is down, the sandbox s
 1. **A boat API key.** In boat's dashboard, open **API keys**, choose **Custom** and select only `sandbox.read`, `sandbox.update` and `sandbox.stop`. Under **Restrict to specific sandboxes or environments**, select your Octomerge sandboxes (left empty, the key covers all your sandboxes), then give it an expiry and create it. The key can only read, extend and stop sandboxes.
 2. **An account secret.** In Octomerge, open **Settings → Secrets** and add the key as the environment variable `BOAT_API_KEY` ([Secrets](/platform/shell-environment#secrets)). Every agent of your account can use it in its commands; agents never see secrets in chat.
 3. **The skill.** Open **Skills** from the sidebar's **More** tab, choose **New skill**, name it `boat-keepalive` and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
-4. **The chat.** In the sidebar's list, point at **Workspace chats** and choose its **+**, choose the boat worker in the composer's worker menu, and send:
+4. **The chat.** In the sidebar's list, point at **Chats** and choose its **+**, choose the boat worker in the composer's worker menu, and send:
 
    > Use the boat-keepalive skill to keep this worker (boat-1) alive while it's in use, and let boat stop it when it's idle.
 
@@ -179,7 +179,7 @@ If a check fails, for example because your model provider is down, the sandbox s
 ````markdown SKILL.md
 ---
 name: boat-keepalive
-description: Keeps an Octomerge worker that runs on a boat.dev sandbox alive while it is in use, and lets boat stop it when it is idle. Use in a workspace chat that runs on that worker when asked to watch, keep alive or look after a boat.dev worker.
+description: Keeps an Octomerge worker that runs on a boat.dev sandbox alive while it is in use, and lets boat stop it when it is idle. Use in a chat without a project that runs on that worker when asked to watch, keep alive or look after a boat.dev worker.
 ---
 
 # Keep a boat.dev worker alive while it is used
@@ -229,7 +229,7 @@ these checks.
 - `otti --json ps history --worker <label> --limit 30`: commands that ended
   recently (`completedAt`).
 - `otti --json sessions recent --worker <label> --limit 30` lists recent active
-  project and workspace chats assigned to `<label>` (excluding archived chats),
+  project chats and chats without a project assigned to `<label>` (excluding archived chats),
   ordered by recent activity. Each entry includes `workerLabel`, live
   `runState` and `lastActivityAt`; a session whose `runState` is `running` or
   `queued` works there.
