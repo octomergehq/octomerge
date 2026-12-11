@@ -161,7 +161,7 @@ Before stopping manually, run `otti workspace sync --worker beam-1` (or **Sync w
 
 ## Keep it running while you use it
 
-Beam's idle timer tracks CLI and API calls (`last_active_at + idle_timeout`), not background systemd services, so Beam can stop a VM while agents are still working on it. You can either turn idle sleep off (`beam vm update beam-1 --ttl 0`) or run a workspace chat on the worker with the `beam-keepalive` skill below.
+Beam's idle timer tracks CLI and API calls (`last_active_at + idle_timeout`), not background systemd services, so Beam can stop a VM while agents are still working on it. You can either turn idle sleep off (`beam vm update beam-1 --ttl 0`) or run a chat in **Chats** on the worker with the `beam-keepalive` skill below.
 
 Ten minutes before each idle deadline, the chat checks the worker:
 
@@ -176,7 +176,7 @@ If a check fails (for example because your model provider is down), Beam's idle 
 1. **A Beam API token.** In Beam's dashboard, create a workspace API token.
 2. **An account secret.** In Octomerge, open **Settings → Secrets** and add the token as `BEAM_TOKEN` ([Secrets](/platform/shell-environment#secrets)). Every agent of your account can use it in its commands; agents never see secret values in chat.
 3. **The skill.** Open **Skills** from the sidebar's **More** tab, choose **New skill**, name it `beam-keepalive`, and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
-4. **The chat.** Start a **Workspace chat**, select your Beam worker in the composer's worker menu, and send:
+4. **The chat.** Start a chat in **Chats**, select your Beam worker in the composer's worker menu, and send:
 
    > Use the beam-keepalive skill to keep this worker (beam-1) alive while it's in use, and stop it when it's idle.
 
@@ -185,7 +185,7 @@ If a check fails (for example because your model provider is down), Beam's idle 
 ````markdown SKILL.md
 ---
 name: beam-keepalive
-description: Keeps an Octomerge worker running on a beam.cloud persistent VM awake while it is in use, and stops or pauses the VM cleanly when idle. Use in a workspace chat running on a beam.cloud worker when asked to watch, keep alive or look after it.
+description: Keeps an Octomerge worker running on a beam.cloud persistent VM awake while it is in use, and stops or pauses the VM cleanly when idle. Use in a chat without a project running on a beam.cloud worker when asked to watch, keep alive or look after it.
 ---
 
 # Keep a beam.cloud worker alive while it is used
@@ -193,7 +193,7 @@ description: Keeps an Octomerge worker running on a beam.cloud persistent VM awa
 beam.cloud stops (or pauses) a persistent VM once it has been idle for
 `idle_timeout` seconds (`last_active_at + idle_timeout`). Background agents and
 systemd services do not count as activity for Beam's idle timer. You run in a
-workspace chat on the Beam worker itself. Before each deadline you decide
+chat without a project on the Beam worker itself. Before each deadline you decide
 whether the worker is still in use: then you bump its activity timer, otherwise
 you sync its workspace and stop (or pause) the VM cleanly. Never delete the VM.
 
@@ -241,7 +241,7 @@ these checks.
 - `otti --json ps history --worker <label> --limit 30`: commands that ended
   recently (`completedAt`).
 - `otti --json sessions recent --worker <label> --limit 30`: recent active
-  project and workspace chats assigned to `<label>` (excluding archived chats),
+  project chats and chats without a project assigned to `<label>` (excluding archived chats),
   ordered by recent activity. Each entry includes `workerLabel`, live `runState`
   and `lastActivityAt`; a session whose `runState` is `running` or `queued`
   works there.

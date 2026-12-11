@@ -1,9 +1,9 @@
 ---
 title: "Publish a chat"
-description: "Publish a chat to the web so that anyone with its link can read it, signed in or not, and read published chats with otti."
+description: "Publish a chat to the web so that anyone with its link reads it as a teammate does, signed in or not, and read published chats with otti."
 ---
 
-You can publish any of your chats, a project chat or a [workspace chat](/platform/workspace-chats), to the web. Anyone with its link reads it **read-only**, without signing in or having an Octomerge account: the conversation and its subagents, live as the work goes on. Nobody can send it a message, answer its agent's questions, stop it or reach your workers through it. To let only your teammates read a chat, [share it with a team](/platform/teams#share) instead.
+You can publish any of your chats, a project chat or a [chat without a project](/platform/workspace-chats), to the web. Anyone with its link reads it **read-only**, as a teammate reads a chat you [share with a team](/platform/teams#share), without signing in or having an Octomerge account: the conversation and its subagents, live as the work goes on. Nobody can send it a message, answer its agent's questions, stop it or its commands, or change its code through it. To let only your teammates read a chat, share it with a team instead.
 
 ## Publish
 
@@ -19,16 +19,18 @@ Only you publish your chats, in the app. Agents read published chats with `otti`
 
 ## What anyone with the link reads
 
-| Readable | Not shared |
-| --- | --- |
-| Every message, tool call and its output, as the transcript shows them | The system prompt, with your account and project instructions, and the tool definitions |
-| Its subagents, at any depth | Its branch's Git and Code |
-| The images the agent's model saw | The output of its commands as they run, and the list of your workers |
-| The files its messages link, attach or save, exactly as they were then ([below](#files)) | Its usage and cost, and the messages you queued |
-| The plan it shows, its open questions (read-only) and the names of the models it ran on | Its project and branch, in the page's head |
-| Your name, handle and picture | Your tags, and which chats are unseen for you |
+What a teammate reads of a chat you share with a team ([Reading a shared session](/platform/teams#reading-a-shared-session)):
 
-The page itself names none of your workers, nor the chat's project or branch, but the conversation stays as it was recorded: what you and the agent wrote, the output of its tools and the records `otti` reads may name your workers, the project and branch it works in, paths and other details. Check that nothing in the chat is secret before you publish it.
+- the whole conversation, every message, tool call and its output, the images the agent's model saw, and its subagents at any depth;
+- what the agent was sent: its system prompt, with your account and project instructions, and its tool definitions, which `otti` shows ([below](#read-it-with-otti)) and the **Usage** tab's view of the latest request lists;
+- the files its messages link, attach or save, exactly as they were then ([Files](#files)), and the plan it shows;
+- the commands the agent and its subagents run, with their output as they run, and the workers they run on, as the chat's sidebar names them;
+- the messages you queued or steered, its usage and estimated cost, and the names of the models it ran on;
+- its branch's **Git** and **Code**, read-only, for a project chat;
+- where it works (its project and branch) and its pull request, and your name, handle and picture;
+- its open questions, read-only: only you answer them.
+
+Your tags and which chats are unseen for you stay private, and nothing of your teams shows. What you and the agent wrote and the output of its tools stay as they were, and may name your workers, paths or other details. Check that nothing in the chat is secret before you publish it.
 
 Search engines don't list published chats: the page asks them not to index it, and Octomerge lists it nowhere. Whoever has the link, or is given it, can read the chat.
 
@@ -42,7 +44,7 @@ A published chat's files open as they do for a team that reads the chat ([Files 
 
 ## Read a published chat
 
-The link opens the chat read-only, for anyone, signed in or not. It follows the chat live, with its plan and its open questions. The page has no message box, sidebar, Git or Code; its menu has **Copy link**, **Files…** (the chat's files and the images its model saw), **Search conversation** and **Expand all tool work**. Signed out, **Sign in** signs you in and brings you back to the chat; signed in as its owner, **Open your chat** opens it in your workspace.
+The link opens the chat read-only, for anyone, signed in or not, as a teammate's shared session opens: it follows the chat live, with its plan, its open questions, its queued messages and the commands it runs; on a large screen the chat's sidebar has **Activity**, **Agents**, **Files**, **Usage** and the branch's **Git** and **Code**, and below a large screen the menu (**⋮**) has them. Its header names the project and branch, whose chat it is and that it is published. The page has no message box. Signed out, **Sign in** signs you in and brings you back to the chat; signed in as its owner, **Open your chat** opens it in your workspace.
 
 ## Unpublish
 
@@ -50,11 +52,12 @@ The link opens the chat read-only, for anyone, signed in or not. It follows the 
 
 ## Read it with otti
 
-`otti` reads a published chat by its link or its session ID, with the commands that read your own history, also without signing in:
+`otti` reads a published chat by its link or its session ID, as it reads a teammate's shared session, also without signing in:
 
 ```bash
 otti conversation https://octomerge.dev/p/SESSION_ID --last
 otti conversation overview SESSION_ID --skeleton --tail 12
+otti conversation SESSION_ID --tools --system     # the transcript as its agent's model saw it
 otti conversation inspect-node SESSION_ID NODE_ID
 otti conversation inspect-work SESSION_ID WORK_ID --summary
 otti sessions children SESSION_ID
@@ -62,4 +65,4 @@ otti conversation files SESSION_ID
 otti -s SESSION_ID conversation -f              # follow it live
 ```
 
-A line on stderr first says whose chat it is, with its link (`published` in `--json`). `--system` and `--tools` are refused: a published chat's system prompt and tool definitions stay its owner's. Your agents read a published chat's link the same way, for example when you give it to them in a message. `otti share list` says whether one of your chats is published, with its link ([otti](/cli/otti#share-with-a-team-and-show-work-items)).
+A line on stderr first says whose chat it is, with its link (`published` in `--json`). Your agents read a published chat's link the same way, for example when you give it to them in a message. `otti share list` says whether one of your chats is published, with its link ([otti](/cli/otti#share-with-a-team-and-show-work-items)).

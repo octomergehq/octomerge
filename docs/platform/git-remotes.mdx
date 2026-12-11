@@ -99,7 +99,7 @@ Agents are told this, and how the host labels its reviews, once the host has a [
 
 Other remotes you add yourself with `git remote add`, and any host Octomerge has no key for, use your own SSH keys and `~/.ssh/config` on the worker.
 
-Over HTTPS, your agents' `git fetch`, `git pull` and `git push` in the project's checkout use the remote's credential, and `git clone` of another repository on a host with an account credential works anywhere, for example in an account workspace chat. Hosts Octomerge has no credential for use your own credential helpers on the worker.
+Over HTTPS, your agents' `git fetch`, `git pull` and `git push` in the project's checkout use the remote's credential, and `git clone` of another repository on a host with an account credential works anywhere, for example in a chat without a project. Hosts Octomerge has no credential for use your own credential helpers on the worker.
 
 Commands Octomerge runs on the worker can read the key and credential files Octomerge delivers: the project's key or token in that project's conversations, and your account keys and HTTPS host credentials in all of your conversations. Octomerge never puts a key or token in a prompt or transcript.
 
@@ -192,7 +192,7 @@ An account key acts as you on that host: it reaches every repository your accoun
 With an account key:
 
 - adding a project from that host needs no key step, only Check access;
-- agents can use the host anywhere, for example `git clone git@gitlab.company.com:group/other.git` in an account workspace chat.
+- agents can use the host anywhere, for example `git clone git@gitlab.company.com:group/other.git` in a chat without a project.
 
 **Replace key** and removal work as for project keys. Removing a key that projects use lists them and asks for confirmation; those projects then have no key until you give each one a deploy key or add an account key again.
 
