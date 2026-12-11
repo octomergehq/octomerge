@@ -12,6 +12,10 @@ A project has at most one remote, its `origin`. When you start a project on **Ne
 
 Each project name is unique in your account, and you cannot add the same repository twice, however its URL is spelled.
 
+## While a repository imports
+
+Octomerge imports the repository's default branch when you add the project (for an SSH or HTTPS remote, once it can read the repository). A large repository takes a few minutes. Meanwhile **New project**, the setup checklist's first message, the project's **Repository** settings and `otti -p PROJECT remote status` say where the import is: fetching the history from the host (with how much has arrived), preparing it, uploading and storing it, and creating the first branch's checkout. The import goes on if you leave the page. Once it is done, the setup checklist's first message goes on to its chat, and **New project** opens the project if you are still there.
+
 ## If an import fails
 
 Octomerge imports the repository when you add the project (for an SSH remote, once **Check access** can read it). If the import doesn't finish, the project's setup says why, on **New project** and in the project's **Repository** settings:
