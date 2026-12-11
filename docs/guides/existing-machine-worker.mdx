@@ -169,4 +169,4 @@ To inspect logs on the remote host, run `ssh "$SSH_HOST" 'journalctl -u otti-wor
 
 ## Disconnect or retire a machine
 
-While the worker is still connected, publish its changes (`otti workspace sync --worker <label>`). Then stop the service (`sudo systemctl disable --now otti-worker` on Linux, or `launchctl bootout gui/$(id -u)/dev.r5d.worker` on macOS) and, once the worker shows as offline, run `otti account workers forget <label>` or disconnect it under **Settings → Workers**.
+While the worker is still connected, remove it with **Remove…** in its settings (or its **⋯** menu in **Settings → Workers**), or `otti account workers remove <label>`: it publishes its changes, stops for good and deletes its files on the machine (keep them with the dialog's checkbox, or `--keep-files`). Then stop and disable the service (`sudo systemctl disable --now otti-worker` on Linux, or `launchctl bootout gui/$(id -u)/dev.r5d.worker` on macOS), which would otherwise keep trying to start it. To only sign it out and keep it listed, use **Disconnect** instead.

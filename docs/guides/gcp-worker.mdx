@@ -149,12 +149,11 @@ Note that while the VM is stopped, chats assigned to it pause until you start th
 
 ## Delete the VM
 
-Publish any remaining local changes, delete the VM, and forget the offline worker in Octomerge:
+Remove the worker from Octomerge while it is still connected, then delete the VM. `account workers remove` publishes what the worker hasn't published yet, stops it and takes it off your account, and revokes its sign-in; `--keep-files` skips deleting its files, which go with the VM:
 
 ```bash
-otti workspace sync --worker "$VM_NAME"
+otti account workers remove "$VM_NAME" --keep-files
 gcloud compute instances delete "$VM_NAME" --zone="$ZONE"
-otti account workers forget "$VM_NAME"
 ```
 
 ## Troubleshooting

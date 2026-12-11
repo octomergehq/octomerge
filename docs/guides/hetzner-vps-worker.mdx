@@ -157,15 +157,14 @@ Your worker should appear as `connected` with Docker, Git, Node.js, and Bun dete
 
 ## Delete the VPS
 
-Before deleting the server, publish any local changes from its checkouts so your other workers and Octomerge storage have them:
+Before deleting the server, remove the worker from Octomerge while it is still connected:
 
 ```bash
-otti workspace sync --worker "$WORKER_LABEL"
+otti account workers remove "$WORKER_LABEL" --keep-files
 hcloud server delete "$WORKER_LABEL"
-otti account workers forget "$WORKER_LABEL"
 ```
 
-`account workers forget` removes the offline worker from your lists and revokes its sign-in (or revoke it under **Settings → CLI & API → Authorized devices**).
+`account workers remove` publishes the local changes of its checkouts first, so your other workers and Octomerge storage have them, then stops the worker, takes it off your lists and revokes its sign-in. `--keep-files` skips deleting its files, which go with the server.
 
 ## Troubleshooting
 
