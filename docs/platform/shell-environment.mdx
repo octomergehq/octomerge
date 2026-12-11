@@ -86,7 +86,7 @@ Beside **Pull** and **Push**, the page says how the branch stands against the re
 
 ## Browse history and compare branches
 
-The branch's **Git** page has two views, **Compare** and **History**, chosen at the start of its toolbar. A branch opens on **Compare**, **main** on **History**.
+The branch's **Git** page has two views, **Compare** and **History**, chosen at the start of its toolbar (beside a chat, at the top of the **Git** view, next to Expand and Close). A branch opens on **Compare**, **main** on **History**.
 
 - **Compare** compares the branch with another branch of the project, its primary branch (the remote's default branch, usually **main**) unless you choose another, after **with** in the toolbar (point at it to see how many commits each branch has that the other lacks): under **Files changed** the files this branch changed since the two diverged with their diffs, as a pull request shows them, and under **Commits** the commits it adds. **Working tree** shows the changes not committed yet, the checkout's files that differ from its last commit, with **Commit**. It needs no other branch: on the primary branch, **Compare** opens on **Working tree** until you choose a branch to compare with. In **History**, the number of uncommitted files in the toolbar opens it too.
 - **History** draws the branch's newest commits as a merge graph, as `git log --graph` does: each branch that was merged in has a colored line of its own from where it started to its merge, and a merge commit is a hollow circle. Labels show where this branch, its remote branch and the project's other branches point, and **Not pushed** marks the commits the remote branch doesn't have. **Show more** lists 100 more commits, up to 1,000.
