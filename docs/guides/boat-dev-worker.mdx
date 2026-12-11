@@ -273,9 +273,8 @@ change the worker's setup.
 
 ## Delete it
 
-Delete the sandbox with **Delete permanently** in its menu in boat's dashboard, or `boat delete <sandbox>`. That deletes its disk and snapshots, with anything the worker hadn't published. Then, in Octomerge:
+While the sandbox still runs, remove the worker with **Remove…** in its settings under **Settings → Workers**, or `otti account workers remove boat-1 --keep-files`: it publishes what it hasn't published yet, stops, leaves your lists and loses its sign-in (listed under **Settings → CLI & API → Authorized devices** as **Only boat-1**). Then delete the sandbox with **Delete permanently** in its menu in boat's dashboard, or `boat delete <sandbox>`, which deletes its disk and snapshots. Removed while the sandbox is stopped, the worker can't publish anything first. Then, in Octomerge and boat:
 
-- revoke its sign-in under **Settings → CLI & API → Authorized devices**, where it is listed as **Only boat-1** (or run `otti account workers forget boat-1`);
 - stop or delete its keep-alive chat;
 - revoke the boat API key in boat's dashboard once no sandbox needs it.
 
