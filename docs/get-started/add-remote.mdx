@@ -5,7 +5,7 @@ description: "Let agents run commands and edit files on a machine without bringi
 
 A **remote** is a machine agents and you can run things on without it holding your workspace: a GPU box, a build or test host, a server you administer, or a computer that should not keep a copy of your code. It works like ssh from a checkout. The conversation stays on its worker, with its files, git, plans and memory; the agent runs individual commands and file operations on the remote.
 
-A remote uses the same packages as a worker, and needs the same tools: Bun 1.3+, Node.js 18+ with npm, and Git 2.42+ ([Connect a worker](/get-started/add-worker)). On the machine, install the CLIs once with Bun, then sign in and start the remote:
+A remote uses the same packages as a worker, and needs the same tools: Bun 1.4+, Node.js 18+ with npm, and Git 2.42+ ([Connect a worker](/get-started/add-worker)). On the machine, install the CLIs once with Bun, then sign in and start the remote:
 
 ```bash
 bun install --global --backend=copyfile --exact @octomerge/otti-worker @octomerge/otti --registry https://npm.octomerge.dev

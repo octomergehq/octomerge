@@ -3,7 +3,7 @@ title: "Connect a worker"
 description: "Run project commands on your own machine and select it in Octomerge."
 ---
 
-A new account starts with no workers. A worker runs commands and retains project workbenches on your own Mac, Linux machine, VPS, or Windows PC ([in WSL2](/get-started/windows-worker)). The machine needs Bun 1.3 or newer, Node.js 18 or newer with npm, and Git 2.42 or newer: Bun installs and runs the worker; Node.js runs its command's launcher, `otti` and the worker's terminals; npm installs its automatic updates; and Git keeps its workspace. Install the CLIs on the machine once with Bun, then sign in and start the worker:
+A new account starts with no workers. A worker runs commands and retains project workbenches on your own Mac, Linux machine, VPS, or Windows PC ([in WSL2](/get-started/windows-worker)). The machine needs Bun 1.4 or newer, Node.js 18 or newer with npm, and Git 2.42 or newer: Bun installs and runs the worker (on an older Bun it doesn't start, and says which Bun it found, in its terminal and in **Settings → Workers**); Node.js runs its command's launcher, `otti` and the worker's terminals; npm installs its automatic updates; and Git keeps its workspace. Install the CLIs on the machine once with Bun, then sign in and start the worker:
 
 ```bash
 bun install --global --backend=copyfile --exact @octomerge/otti-worker @octomerge/otti --registry https://npm.octomerge.dev
