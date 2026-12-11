@@ -51,6 +51,8 @@ If a host later presents a different key, Pull, Push and imports fail with a **h
 
 **Check access** tests read access, and write access with a dry run that changes nothing on the host. It names whatever is missing, for example a deploy key without write access. Once read access works, the same check imports the repository and then shows the project ready, or why the import failed ([Retry import](#if-an-import-fails) tries it again); an empty repository starts with a first commit. Until then the project waits, and you can check again from the project's settings.
 
+If the check can't read the repository because the URL names the wrong host, port, user or path, choose **Edit URL** next to it, correct it and check again ([Fix a mistyped URL](#fix-a-mistyped-url)).
+
 ### SSH host aliases
 
 If you reach a host at another address or port than the one your remote URLs name, as `HostName` and `Port` do in `~/.ssh/config`:
@@ -81,11 +83,27 @@ Enter a username and an access token (or a password, where the host accepts one 
 
 Leave both empty for a public repository you only pull from: pushing needs a token. If you have an account credential for the host ([HTTPS hosts](#https-hosts-account-credentials)), it is selected and you enter nothing, unless you choose **Enter a username and token for this project**.
 
-Octomerge keeps tokens encrypted and never shows them again. A token goes to its host only: from Octomerge's server, from your workers for Pull and Push, and from your agents' git commands. Octomerge checks access as soon as you add the project and imports the repository once it can read it; if it can't, the project's settings say why, for example **The host asks for credentials** or **can read the repository but not push to it**.
+Octomerge keeps tokens encrypted and never shows them again. A token goes to its host only: from Octomerge's server, from your workers for Pull and Push, and from your agents' git commands. Octomerge checks access as soon as you add the project and imports the repository once it can read it; if it can't, the project's settings say why, for example **The host asks for credentials** or **can read the repository but not push to it**. A mistyped URL is corrected with **Edit URL** ([Fix a mistyped URL](#fix-a-mistyped-url)).
 
 ### Hosts Octomerge's server reaches
 
 Octomerge's server reads the repository itself (imports, Check access, the remote's branches), so it must reach the host over HTTPS with a certificate a public CA signed. It reaches public hosts; a host on a private network only where your installation's administrator allows it (Admin settings, internal hosts). A self-signed certificate, one a company's own CA signed, an expired one or one for another host name fails with **couldn't verify the host's TLS certificate**.
+
+## Fix a mistyped URL
+
+Until Octomerge has read the repository, an SSH or HTTPS remote's setup (on **New project**, and in the project's **Repository** settings) shows **Edit URL** next to its URL. Correct the host, port, user or path, then save. The remote keeps what Octomerge holds for it:
+
+- **SSH**: the project's deploy key stays the same, so a key you already added to the right repository keeps working. A remote that used your account key uses your account key for the new host, or a new deploy key if you have none there. Confirm the new host's key if asked, then choose **Check access**.
+- **HTTPS**: the project's own access token stays, and Octomerge sends it to the new URL's host from then on; when the host changes, the form says so before you save. Your account credential is used only on its own host. Saving checks access with the new URL at once, as adding the remote did.
+
+The project keeps its name: if it came from the mistyped path, rename the project in its **General** settings. A URL of the other kind (`https://` for an SSH remote, `git@…` for an HTTPS one) is another remote: remove this one and add that one. Once Octomerge has read the repository, the URL can't be changed this way: remove the remote and add it again.
+
+From the command line:
+
+```bash
+otti -p my-project remote set-url git@gitlab.example.com:group/repo.git
+otti -p my-project remote check-access
+```
 
 ## Pull, Push and agents
 
@@ -176,6 +194,7 @@ The project's **Repository** settings show the remote, the key it uses with its 
 
 - **Replace key**: Octomerge generates a new key and switches to it once Check access succeeds with it. The old key keeps working on the host until you remove it there. **Cancel replacement** discards the new key and keeps the current one.
 - **Use account key** or **Use a deploy key instead**: switch between the project's own key and your account key for the host. Switching to the account key first checks that it can read the repository.
+- **Edit URL**: while the remote still waits for Octomerge to read the repository, correct a mistyped URL in place ([Fix a mistyped URL](#fix-a-mistyped-url)).
 - **Remove remote**: the project keeps its branches and history and has no remote afterwards. Octomerge deletes the project's deploy key; remove it on the host too. Deleting the project also deletes its key.
 - **Add a remote** to a project without one: a GitHub repository (where your installation offers GitHub), an SSH remote or an HTTPS remote. The project keeps its history; Octomerge only records the remote.
 - **Sync with GitHub**: when a connected GitHub repository was renamed or transferred, refreshes the stored remote URL, repository name, team links, and worker `origin` remotes using its stable GitHub repository ID.
