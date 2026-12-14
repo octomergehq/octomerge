@@ -87,7 +87,7 @@ An enrollment token in **Settings → Workers** connects a remote the same way, 
 
 Agents see the remote in their list of connected workers and use it through the `worker` parameter:
 
-- `shell` runs a command there, in the remote's working directory and shell. `shell_poll`, `shell_write` and `shell_cancel` follow the run without naming the remote again, and `wait` wakes when it finishes.
+- `shell` runs a command there, in the remote's working directory and shell. `shell_poll`, `shell_write` and `shell_cancel` follow the run without naming the remote again, and `wait` wakes when it finishes. A command started with wake on exit wakes the agent when it finishes, also after its turn ended ([How long a command runs](/platform/shell-environment#how-long-a-command-runs)).
 - `read`, `write`, `edit`, `ls`, `find` and `grep` work on the remote's files: absolute, `~/` and relative paths (from its working directory). Results name a remote file as `gpu-box:/path`, like scp.
 - `copy_file` copies a file between the conversation's worker and a remote, or between two remotes. It lands in the destination's `$OTTI_ROOT/artifacts/$OTTI_SESSION_ID`.
 - `browser_get_download`, `browser_export_page` and `browser_upload_files` can save to, or upload from, a remote.
