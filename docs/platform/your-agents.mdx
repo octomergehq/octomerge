@@ -60,12 +60,12 @@ So the chat's files can be on any worker, such as a VPS, a container or another 
     agy acp --login     # Antigravity
     ```
 
-    An agent already signed in on the computer needs nothing more. When you haven't installed an agent yourself, its command isn't on your `PATH`: `otti-connect status` and **Settings → Your agents** show the command that signs in Otti Connect's copy. If none of your agents is signed in yet and you have no other models, the model button at the bottom of the composer reads **Select a model to start**: its **Log in to your agents** shows each agent's command for that computer, with a button that copies it.
+    An agent already signed in on the computer needs nothing more. When you haven't installed an agent yourself, its command isn't on your `PATH`: `otti-connect status` and **Settings → Your agents** show the command that signs in Otti Connect's copy. If none of your agents is signed in yet and you have no other models, the model button at the bottom of the composer reads **Select a model to start**: its **Log in to your agents** shows each agent's command for that computer, with a button that copies it; once you're signed in, the button offers the agent's models within seconds.
 
   </Step>
 </Steps>
 
-Leave Otti Connect running: your chats use the computer's agents while it runs. It prints a line when a turn starts and when it ends, never what the turn is about. It checks the agents' sign-ins every few minutes, so **Settings → Your agents** shows one you just made within a few minutes, or at once when you start Otti Connect again.
+Leave Otti Connect running: your chats use the computer's agents while it runs. It prints a line when a turn starts and when it ends, never what the turn is about. It checks the agents' sign-ins every few minutes, and at once when you open **Settings → Your agents** or come back to it, or choose **Check again** there: a sign-in you just made shows within seconds.
 
 **Ctrl+C** stops it: it ends the turns running there first, and the computer shows as **Offline** at once. Start it again with the same command; it connects with its saved sign-in. While the computer sleeps or Otti Connect is stopped, your chats use your next connected computer with the agent ([In a chat](#in-a-chat)).
 
@@ -121,7 +121,7 @@ docker run -d --name otti-connect --hostname home-server \
 
 **Settings → Your agents** is for connecting your agent hosts and checking their CLI sign-ins, and updates by itself. Choose which models from **Your agents** and your other providers are enabled and which one is your default in **Settings → Models**. The page's first lines say what else a chat needs: a project, a worker and, on octomerge.dev, a plan, each linked to where you set it up.
 
-- **Agent hosts**: each computer with its name, **Connected** or **Offline** (with when it was last seen), its system and its Otti Connect version. Under it, each agent with its version and its sign-in: **Signed in** with Claude, ChatGPT or Google, with the models it offers; **Not signed in**, with the command that signs it in on that computer; or **Not installed**.
+- **Agent hosts**: each computer with its name, **Connected** or **Offline** (with when it was last seen), its system and its Otti Connect version. Under it, each agent with its version and its sign-in: **Signed in** with Claude, ChatGPT or Google, with the models it offers; **Not signed in**, with the command that signs it in on that computer; or **Not installed**. Last, when Otti Connect last checked the agents, and **Check again**, which has it check them now. An Otti Connect too old to check when asked says so there instead; it updates itself when idle ([Updates](#updates)).
 - **Rename**, in the computer's **⋯** menu, changes the name chats and this page show.
 - **Forget**, in the same menu, removes the computer and revokes its sign-in: its agents leave the model menu, unless another computer offers them, and chats can't run them there. The agents stay installed and signed in on the computer. An Otti Connect still running there says its sign-in no longer works and shows a new code: approve it to connect the computer again, or stop it.
 - **Connect a computer** shows the command that starts Otti Connect and the steps above, and says when the new computer is connected.
