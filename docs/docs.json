@@ -43,7 +43,8 @@
               "get-started/macos-worker",
               "get-started/browser",
               "get-started/browser-container",
-              "get-started/mcp-servers"
+              "get-started/mcp-servers",
+              "get-started/connect-apps"
             ]
           },
           {
