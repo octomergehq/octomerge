@@ -197,12 +197,23 @@ The project's **Repository** settings show the remote, the key it uses with its 
 - **Edit URL**: while the remote still waits for Octomerge to read the repository, correct a mistyped URL in place ([Fix a mistyped URL](#fix-a-mistyped-url)).
 - **Remove remote**: the project keeps its branches and history and has no remote afterwards. Octomerge deletes the project's deploy key; remove it on the host too. Deleting the project also deletes its key.
 - **Add a remote** to a project without one: a GitHub repository (where your installation offers GitHub), an SSH remote or an HTTPS remote. The project keeps its history; Octomerge only records the remote.
-- **Sync with GitHub**: when a connected GitHub repository was renamed or transferred, refreshes the stored remote URL, repository name, team links, and worker `origin` remotes using its stable GitHub repository ID.
+- **Sync with GitHub**: when a connected GitHub repository was renamed or transferred, refreshes the stored remote URL, repository name, team links, and worker `origin` remotes using its stable GitHub repository ID. If another repository has taken its old name, you choose which one the project uses instead ([When a GitHub repository is renamed](#when-a-github-repository-is-renamed)).
 - **Retry import**: when the repository's import failed or stopped before it finished ([If an import fails](#if-an-import-fails)).
 
 In the project's **General** settings, you can also **rename the project** (its slug and `projects/<slug>/<branch>` checkout directory) across storage and connected workers while keeping all conversations, branches, archives, environment variables, shares, and schedules. Stop active conversations and running commands in the project first, and make sure every active workspace worker is updated.
 
 For an HTTPS remote they show which credential it uses, the project's own or your account's for the host, and when it was saved and last used. **Replace credentials** checks the new ones before switching to them while the remote works; **Use account credential instead** deletes the project's own token. Removing the remote deletes the project's token: revoke it on the host too if nothing else uses it.
+
+## When a GitHub repository is renamed
+
+Octomerge knows a GitHub repository by two things: its URL, which Git uses (every checkout's `origin`, your agents' pushes and `gh`, Pull and Push), and its GitHub repository ID, which Octomerge uses to read the repository's branches and pull requests. After a rename or a transfer, GitHub sends the old URL on to the repository, so both still lead to it. The project's **Repository** settings then say what GitHub calls the repository now, and **Sync with GitHub** (or `otti -p PROJECT remote sync`) gives the project the new name.
+
+Once another repository takes the old name, for example when you rename a repository to make way for a new one, the URL leads to the new repository and the ID to the renamed one. Octomerge notices at its next read of the remote, within minutes while the project is active, and from then on shows neither repository's state: the project's **Repository** settings, its **Branches** page and each branch say that the URL and the repository no longer match, each branch's remote state is unknown, and so is its pull request. Choose which repository the project uses:
+
+- **Follow the rename**: keep the repository the project was connected to. The project's URL, its name and every checkout's `origin` move to the repository's new name.
+- **Switch to the repository at the URL**: use the repository now at the URL, where the checkouts already push. The project keeps its branches, history and conversations, and the checkouts keep their `origin` with its remote-tracking branches.
+
+Either takes one step, and Octomerge reads the remote again at once. **Sync with GitHub** doesn't choose for you while another repository has the URL: it says so and names both. From the command line, `otti -p PROJECT remote status` shows the two repositories, and `otti -p PROJECT remote sync --follow-rename` or `--switch-to-url` chooses. If GitHub no longer shows the repository the project was connected to (it was deleted, or your GitHub connection lost access to it), only the switch is offered; if the URL leads to no repository your GitHub connection can see, only following the rename.
 
 ## Git hosts (account keys)
 
