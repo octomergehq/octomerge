@@ -264,7 +264,7 @@ otti search "create branch" --cursor TOKEN
 otti conversation inspect-node SESSION_ID NODE_ID
 ```
 
-`otti search` searches every conversation you can read: your own, in every project and branch and in your account workspace, and the sessions a team shares with you (`--mine` leaves those out). It finds three kinds of entries, newest first:
+`otti search` searches every conversation you can read: your own, in every project and branch and in your account workspace, and the sessions a team shares with you (`--mine` leaves those out). It finds three kinds of entries, newest first (the app's **Search** page finds the same, a result per session: [Search your sessions](/platform/workspace-chats#search-your-sessions)):
 
 - **message**: your prompts, other agents' messages to a session, and agents' replies;
 - **tool**: a tool call, its tool's name and input (a shell command, a file path, `start_subagent`'s branch and prompt), each capped at a few thousand characters;
