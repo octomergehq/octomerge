@@ -232,12 +232,19 @@ A stopped chat stays stopped until you send it a message or select **Resume**. T
 
 **Resume** continues on the model and the worker its banner shows: **Resume with** a model and a worker chip, which start as the chat input's choice and follow it. To continue on another model, for example when the model provider failed or is rate limited, or on another worker, choose them in the banner (or in the chat input, which the banner follows until you choose there); **Retry interrupted actions?** shows the same chips. The chosen model is the chat's from then on, as if you had sent a message with it. Resuming on another worker moves the chat there before the agent continues, as a message to another worker does ([Moving a chat to another worker](#moving-a-chat-to-another-worker)), and the banner says so. While the move runs, the chat shows it above the chat input and takes no messages; it finishes by itself, also when you close the page. A worker that is not connected, still starting, not responding or under workspace remediation is refused at once with the reason; choose another, or try again once it is ready. An agent that asks to switch to such a worker instead waits for it, and moves once it is ready, also when the worker goes away while the chat moves to it. While messages are queued, **Resume** continues with them, each on the model and worker it was sent with, and the banner says so instead of showing chips: edit a queued message to change them. **Reconcile and resume** always continues on the chat's own model and worker.
 
-A main chat's **Stop** stops it and its subagents at once. In a subagent's chat, **Stop** first asks what to stop:
+Where stopping or continuing a chat can mean more than one thing, the button you press asks what you mean in a small popover, and nothing is chosen for you. Where there is nothing to choose, it acts at once.
+
+A main chat without subagents at work stops at once. One with subagents at work asks:
+
+- **Stop all** stops it and its subagents.
+- **Stop only this chat** stops it and lets its subagents keep working. What they report waits for the chat, which reads it when you continue it.
+
+In a subagent's chat, **Stop** asks what to stop:
 
 - **Stop all** stops the whole job: the conversation the subagent belongs to, listed from its main chat down with what each agent is doing. Every agent still working on it stops.
-- **Stop this agent** stops only this subagent and its own subagents. The chat that started it is told, with your reason if you write one, and decides what to do next.
+- **Stop this agent** stops only this subagent. When it has subagents at work, choose whether they stop too or keep working. Then choose whether the chat that started it is told: **Tell it**, with your reason if you write one, and it decides what to do next; or **Pause quietly**, and it isn't told. A quietly paused subagent's status says you paused it; a message from the chat that started it, another agent or you still continues it.
 
-When a model provider failure cascades through a chat and its subagents — or when **Stop all** or a restore stops a job's sessions together — the Resume banner on each affected chat marks it as a **Cascade stop** (**Family stop** or **Restore stop**) and offers **Cascade resume**. Select **Cascade resume** to inspect every session that will be resumed together in job-tree order, what happens to each one (**Resumes**, **Back to waiting**, or **Back to idle**), and how many cascade-triggered stop notices will be removed so agents continue cleanly without stop noise. By default, **Keep current** continues each session on its own model and worker; choose **Switch all** to switch all sessions in the cascade to another model and effort (chats with queued messages keep the model their queued messages were sent with, and workers stay each chat's own). Select **Resume all** to continue the whole cascade together, or **Only this chat** in the banner to resume just the open conversation.
+A chat can be stopped together with other sessions: when a model provider failure cascades through a chat and its subagents, or when **Stop all** or a restore stops a job's sessions together. The Resume banner then marks it as a **Cascade stop** (**Family stop** or **Restore stop**), and **Resume** asks whether the others continue too. The popover lists every session stopped together in job-tree order, what happens to each one when they all continue (**Resumes**, **Back to waiting**, or **Back to idle**), and how many stop notices that removes, so agents continue cleanly without stop noise. By default, **Keep current** continues each session on its own model and worker; choose **Switch all** to switch all of them to another model and effort (chats with queued messages keep the model their queued messages were sent with, and workers stay each chat's own). Select **Resume all** to continue them together, or **Only this chat** to resume just the open conversation: the others stay stopped, and this chat reads that they did. Anything else that continues such a chat asks the same: **Send** in the chat input, a reply to the agent's questions, sending a draft, **Force now** on a queued message, an edited message.
 
 File transfers that an agent starts in the background (browser downloads and uploads, page exports and file copies between workers) are listed above the chat input while they run, with their progress, the time left and **Cancel**. Select a transfer's file name to jump to the tool call that started it. The call's row in the transcript shows the transfer's progress until it ends, and then its result; when it ends, the transcript notes **Transfer completed** (or failed, or cancelled) with the file's name.
 
@@ -743,10 +750,19 @@ receives the actions as not run, followed by your message.
 When the chat has moved to another branch since that step (the agent's
 `switch_branch`, or an earlier **Continue from here**), **Continue from here**,
 **Edit message** and **Fork conversation from here** first ask whether to go
-back to the branch the chat was on at that step: **Switch to** that branch (for
-a fork, **Fork on** it) or stay on the current one. Files on disk are unchanged
-either way. A branch that has since been archived or deleted can't be chosen,
-and the dialog says so. In a chat one of [your
+back to the branch the chat was on at that step: **Switch back** to that branch
+(for a fork, **Fork on** it) or stay on the current one. Files on disk are
+unchanged either way. A branch that has since been archived or deleted can't be
+chosen, and they say so.
+
+Going back to an earlier point leaves behind the subagents the chat started
+after it: its new branch never started them. When some of them are still
+working, or were stopped, **Continue from here** and **Edit message** ask what
+becomes of them: **Stop them** (the chat isn't told, and what they would have
+reported is dropped) or **Let them continue** (they keep working, or continue
+where they stopped, and report to the chat when they finish). Sending an edited
+message asks these together with whether the sessions stopped with the chat
+continue too, in one popover on its **Send** button. In a chat one of [your
 agents](/platform/your-agents#one-session-per-chat) runs, **Continue from
 here** and **Edit message** aren't available, because the agent's session can't
 go back to an earlier point; **Fork conversation from here** works, and the fork
