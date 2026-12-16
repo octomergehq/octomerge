@@ -16,7 +16,7 @@ Open **Usage** to inspect token consumption and estimated costs across your chat
 - **Token and effort breakdowns**: breaks usage down into cached input, uncached input, cache write and output tokens — with prompt-cache hit rate and estimated cache savings — plus reasoning effort (`low`, `medium`, `high`, `xhigh`, `max`).
 - **Model, Project and Day tabs**: inspect per-model, per-project and daily totals; select a model row to open its detail view and jump straight to its rate settings.
 
-Historical usage survives deleting a chat so past totals remain accurate.
+Steps count every request to a model: the agents' steps, and the requests that write the summary when a chat's context is compacted ([long conversations](/platform/workspace-chats#long-conversations)). Historical usage survives deleting a chat so past totals remain accurate.
 
 ### Model cost parameters and presets
 
@@ -30,7 +30,7 @@ Cost figures are **estimated API-equivalent rates** (USD per 1M input, output, c
 
 Open any conversation's **⋯** / **⋮** menu and select **Usage & cost…** (which previews the tree's estimated cost and token count directly in the menu) to inspect that chat together with its entire descendant sub-agent tree:
 
-- Total estimated cost split between the session itself and its sub-agents, plus processed tokens, cache hit rate and cache savings.
+- Total estimated cost split between the session itself and its sub-agents, plus processed tokens, cache hit rate and cache savings. When the chat or its sub-agents compacted their context, a line under the totals says how many summary requests the totals include and what they cost.
 - A nested tree of the session and its sub-agents with status, model, effort, steps, cache hit rate, tokens and estimated cost — select any sub-agent row to open its chat. Opened on a sub-agent, a banner links back to the root conversation.
 
 On a large screen, your chat's menu leaves **Usage & cost…** out: the **Usage** tab of [the chat's sidebar](/platform/workspace-chats#the-chat’s-sidebar-on-a-large-screen) keeps the totals and the cost by model open beside the chat, under what the agent's context holds, and **Details** opens the tree.
