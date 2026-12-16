@@ -883,6 +883,11 @@ that doesn't fit, the model summarizes a shortened transcript of the
 conversation instead. The fresh-context divider in the chat shows exactly what
 the agent received.
 
+The summary request goes to the conversation's model like any other request:
+your model provider counts its tokens, mostly the conversation it summarizes,
+which the provider reads from its prompt cache, and
+[**Usage & cost…**](/platform/usage#session-and-sub-agent-usage) includes it.
+
 Running commands and child chats keep running while the context is compacted.
 **Stop** still ends the run immediately. A message you steer during compaction
 is not part of the summary; it reaches the fresh context unchanged, and a
@@ -960,6 +965,17 @@ dialog changes it for every part, and your browser remembers your choice.
 Preview only formats the text: HTML, text in angle brackets and backslashes
 show as written, and only web addresses open as links. Counts are estimates;
 their total is the provider's count when it reported one.
+
+Until your model provider has counted a request of the current context, the
+meter shows an estimate marked ≈, such as **≈42k /1M**: while the agent's
+first request in a new chat or after a compaction is under way, and after you
+compact an idle chat, until your next message. After a compaction, the panel
+shows what the fresh context's first request holds before the agent sends it:
+the system prompt, the instructions, the tools, and the summary with the
+messages it keeps, each with an estimated size, and you can read each part.
+These estimates are scaled to how your model counted the conversation's
+earlier requests. After the next request, the meter shows the provider's
+count.
 
 Every part is sent with every request. To keep an MCP server out of a chat,
 turn it off or limit it to the projects that use it in
