@@ -59,11 +59,11 @@ If you reach a host at another address or port than the one your remote URLs nam
 
 ```
 Host gitlab.example.com
-  HostName 192.168.2.19
+  HostName 192.168.123.123
   Port 2222
 ```
 
-add an alias in **Settings → Git → SSH host aliases**: the host as your URLs name it (`gitlab.example.com`, with `:port` only for `ssh://` URLs that name one) and the address Octomerge connects to (`192.168.2.19:2222`, a host name or an IP address). Remote URLs stay as the host shows them, such as `git@gitlab.example.com:group/repo.git`, and so do the host's keys and its pinned host key: a machine at the alias's address must present the host's own key.
+add an alias in **Settings → Git → SSH host aliases**: the host as your URLs name it (`gitlab.example.com`, with `:port` only for `ssh://` URLs that name one) and the address Octomerge connects to (`192.168.123.123:2222`, a host name or an IP address). Remote URLs stay as the host shows them, such as `git@gitlab.example.com:group/repo.git`, and so do the host's keys and its pinned host key: a machine at the alias's address must present the host's own key.
 
 Octomerge then connects to that address everywhere it runs SSH for you: from its server for the host key, Check access, imports and reading the remote, from your workers for Pull and Push, and in your agents' git commands that use Octomerge's keys. Each of these must reach the address, so an address only your office network reaches works only where Octomerge and your workers run inside it. When the address changes, edit the alias. A worker needs a current otti-worker for Pull and Push through an alias.
 
