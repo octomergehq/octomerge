@@ -296,7 +296,26 @@ On an archived branch the header keeps its views: **Git** is read-only, and **Sh
 
 The list of files looks like a code editor's: a folder has an arrow, and an open folder a line down its contents; a folder whose only entry is another folder shares its row, as in `packages/web`, and opens along with it; each file has an icon for its kind, such as TypeScript, JSON, Markdown or a picture.
 
-While the panel is narrow, the files slide in from the left over the file you are reading. Select a file, press Escape, or select the dimmed file to close them. In a wider panel, and on the Code page (**Expand**), the files stay beside the file: drag their edge to resize them, and **☰** hides and shows them. **Refresh** in the files list reads the files again, keeping your unsaved changes.
+While the panel is narrow, the files slide in from the left over the file you are reading. Select a file, press Escape, or select the dimmed file to close them. In a wider panel, and on the Code page (**Expand**), the files stay beside the file: drag their edge to resize them, and **☰** hides and shows them.
+
+The list has two tabs at its top, **Files** and **Search**. Next to them, **Files** has **Go to file**, **Collapse folders** and **Refresh**, which reads the files again, keeping your unsaved changes; **Search** has **Refresh**, **Clear** and **Collapse all**.
+
+When you open a file, the one you were reading stays until the new one is there, with a thin bar along the top while it loads.
+
+#### Go to a file
+
+Press ⌘P (Ctrl+P on Windows and Linux), or select **Go to file**, and type part of a file's name, as in a code editor's quick open: the letters you type, in order, anywhere in the file's path, with matches in its name first. Files you opened lately come first, and show before you type. Add `:12` to open the file at line 12, or type `:12` alone to go to line 12 of the open file. Choose with the arrow keys and press Enter to open, ⌘Enter (Ctrl+Enter) to open it in a new browser tab, or Escape to close. ⌘P works anywhere on the page while Code shows, except in a terminal or a dialog.
+
+#### Search the branch's files
+
+Select **Search**, or press ⌘⇧F (Ctrl+Shift+F on Windows and Linux) while you are in Code: text you selected in the editor becomes the search. It searches as you type, as a code editor's search does:
+
+- **Match Case**, **Match Whole Word** and **Use Regular Expression** are in the search field.
+- **⋯** shows **files to include** and **files to exclude**: patterns separated by commas, such as `src, *.ts` or `*.test.ts`. A pattern matches in any folder; start it with `./` to mean the top of the branch, as in `./docs`.
+- The results list each file with its matches. Select a line to open the file with the match selected; the arrow keys move through the results, and F4 and Shift+F4 go to the next and the previous match.
+- The editor marks the search's matches in any file you open, until you clear or change the search.
+
+Search reads the files Octomerge keeps of the branch, as Code shows them, up to 1 MB each. It shows at most 2,000 matching lines, and says when it stopped or when it didn't search every file.
 
 Text files open in an editor. **Save** writes the file to the branch on Octomerge. The branch's workers take the change in within seconds, so the agent sees it there; until you save, only you see your changes. Saving doesn't commit: the file shows in **Git** as a change until it is committed. Your unsaved changes stay with each file while you open others. Leaving the page with unsaved changes asks first, and so does closing the panel, which offers **Save**, **Discard** or **Keep editing**.
 
