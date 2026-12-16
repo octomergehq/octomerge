@@ -9,12 +9,13 @@ description: "Give agents standing instructions and reusable procedures across y
 | --- | --- | --- |
 | Account | `$OTTI_ROOT/AGENTS.md` | `$OTTI_ROOT/skills/<name>/SKILL.md` |
 | Project | `AGENTS.md` at the checkout root | `.agents/skills/<name>/SKILL.md` |
+| Project, private | `$OTTI_ROOT/project-instructions/<project ID>/AGENTS.md` | — |
 
-Account files apply across your projects and workers. They synchronize with the rest of your account workspace, without a project commit. Project files belong to the project's Git repository: edits are ordinary uncommitted changes on that branch until you commit them. Existing project skills in `.claude/skills/` are also discovered; create new ones in `.agents/skills/`.
+Account files apply across your projects and workers. They synchronize with the rest of your account workspace, without a project commit. Project files belong to the project's Git repository: edits are ordinary uncommitted changes on that branch until you commit them. Existing project skills in `.claude/skills/` are also discovered; create new ones in `.agents/skills/`. A project's private `AGENTS.md` is for what its agents need but its repository must not hold: it is never committed ([Private project instructions](#private-project-instructions)).
 
 ## Write instructions
 
-Use **Settings → Instructions** to view, edit and delete account instructions. For a branch, choose **Settings** in the branch's header (on a phone, in its menu), or **Branch settings** in the menu of one of its sessions in the sidebar, then **Instructions & skills**, to edit its root `AGENTS.md`, view nested instruction files, and see available account and project skills. Viewing and saving work even when no worker is online.
+Use **Settings → Instructions** to view, edit and delete account instructions, and a project's **Settings → Instructions** for its [private instructions](#private-project-instructions). For a branch, choose **Settings** in the branch's header (on a phone, in its menu), or **Branch settings** in the menu of one of its sessions in the sidebar, then **Instructions & skills**, to edit its root `AGENTS.md`, view nested instruction files, and see available account and project skills. Viewing and saving work even when no worker is online.
 
 Keep `AGENTS.md` focused on standing instructions, such as test commands, coding conventions, and project boundaries. More-specific instruction files override broader ones for the paths they cover: nested files override the project root, which overrides account instructions. Your explicit request takes precedence over all of them. Agents are told to read nested `AGENTS.md` files before working in those directories.
 
@@ -33,6 +34,23 @@ otti account instructions delete
 ```
 
 These commands read and update the canonical account file, not a local project file. Empty input to `set` saves an empty file; `delete` removes the file.
+
+## Private project instructions
+
+Some instructions belong to one project but not to its repository. In a public repository, for example, agents should know that a private project of yours holds its deployment details, and that hosting details go there, never into the repository. Give the project a private `AGENTS.md` for this: open the project's **Settings → Instructions** (on the [project's page](/platform/workspace-chats#a-project’s-page), choose **Settings** in its header, then **Instructions**), choose **Create AGENTS.md**, write the instructions and choose **Save**. The page shows the file's first lines, and you edit or delete it there like your account instructions.
+
+- **Who receives it.** Every chat in the project, on every branch, including the agents it starts, receives it in its instructions, next to your account instructions and the repository's root `AGENTS.md`. Neither overrides the other, so keep them from contradicting each other; your explicit request in a chat takes precedence over both. Chats without a project, your other projects, and a teammate's own project of the same repository don't receive it.
+- **Where it lives.** In your account workspace at `$OTTI_ROOT/project-instructions/<project ID>/AGENTS.md`, outside every checkout, so it is never committed or pushed. It synchronizes to your workers like your account instructions, and saving it works with no worker online. Renaming the project keeps it; deleting the project deletes it.
+- **What private means.** Private from the repository, not secret: the file is part of the agent's instructions, which teammates you share a chat with can read. Keep secrets in environment variables and refer to them by name.
+- **Limits and changes.** It holds at most 32 KiB. Edits reach the project's chats on their next model request. Agents change it only when you ask them to.
+
+With the [CLI](/cli/otti#account-instructions-and-credentials):
+
+```bash
+otti -p my-app instructions get
+otti -p my-app instructions set --file private-AGENTS.md
+otti -p my-app instructions delete
+```
 
 ## Create a skill
 

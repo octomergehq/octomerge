@@ -609,6 +609,9 @@ Agents use these too: a browser tool takes `browser`, a label from this list, to
 otti account instructions get
 otti account instructions set --file AGENTS.md
 otti account instructions delete
+otti -p my-app instructions get
+otti -p my-app instructions set --file private-AGENTS.md
+otti -p my-app instructions delete
 otti account env list
 otti account env set REGION --description "Default region" --value eu-north-1 --variable
 otti account env set SERVICE_TOKEN --description "Service access" --file ./token.txt
@@ -620,6 +623,8 @@ otti account env set SERVICE_TOKEN --expires-at 2027-01-31
 ```
 
 Account instructions live in the canonical `$OTTI_ROOT/AGENTS.md` file. `get` writes the exact content without adding a newline, and nothing when there is no file; `--json` returns `{ content, updatedAt, exists }`, where `exists` is false when there is no file. `set --file PATH` and `set --stdin` preserve UTF-8 input, including whitespace; empty input saves an empty file, which gives agents nothing. `delete` deletes the file, so agents receive no account instructions; when there is no file, it succeeds and says so (`--json`: `deleted: false`). The limit is 100,000 characters. These commands work with no worker online, regardless of project, branch, or session flags.
+
+`otti -p PROJECT instructions` does the same for a project's [private instructions](/platform/agent-instructions-and-skills#private-project-instructions), `$OTTI_ROOT/project-instructions/<project ID>/AGENTS.md`, which every chat in the project receives and which is never committed: `get` (the default), `set --file PATH` or `set --stdin`, and `delete`. `--json` adds the project and the file's path to the result. The limit is 32 KiB of UTF-8.
 
 Saving reads the current file's hash and saves over exactly that version, in the request: the command answers once the file is saved. If the file changed in between, the save is refused and nothing is written. `delete` works the same way: it deletes exactly the version it read, and a version saved in between is kept. A lost answer is asked for again with the same request ID, which answers that save's or deletion's outcome and never applies it twice; if the outcome stays unconfirmed, the CLI prints the request ID. Saves affect running agents on their next model request and reach workers within seconds; a worker that edited the file and had not synchronized that edit yet merges the two. See [AGENTS.md and skills](/platform/agent-instructions-and-skills) for scopes, editing, and conflicts.
 
