@@ -126,6 +126,8 @@ Agents look for commands in `/usr/local/bin`, `/usr/bin` and `/bin` only, after 
 
 The worker checks when it starts and again after it reconnects, at most every five minutes; restart it to check again at once, for example after you installed a tool. A worker on a release from before tools were reported shows them as **Unknown**, which says nothing about what the machine has: it reports them once it updates. `otti --json account workers list` returns them too, as `identity.tools`.
 
+The Bun under **Tools** is the one agents' commands run, which need not be the Bun the worker itself runs on. The worker's details show that one under **Runtime**: its version and where it is. It is the Bun that started the worker, normally the first `bun` on the `PATH` it was started with, and the worker keeps running on it when it updates itself; start the worker again to move it to another Bun. A worker on an earlier release shows no **Runtime** until it updates. `otti --json account workers list` returns it as `identity.runtime`.
+
 ### Terminals
 
 Terminals (the **Shell** page and `otti shell`) work on macOS and on Linux with glibc 2.28 or newer (Debian 10, Ubuntu 20.04, RHEL 8 and newer), on x64 and arm64: the worker ships prebuilt binaries for them, so the machine needs no compiler. On musl systems such as Alpine Linux, and on other CPUs, the worker still connects and runs agent commands and file tools, but opens no terminals: it says so when it starts, and the **Shell** page shows the reason when you open one. An automatic update never takes terminals away from a worker that has them.
