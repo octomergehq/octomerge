@@ -1,0 +1,35 @@
+---
+title: "Open source"
+description: "Octomerge's clients, Otti Desktop, the web app and Otti Connect are open source under the MIT License."
+---
+
+Everything Octomerge runs on your computers is open source under the MIT License: the command-line clients, the worker, the browser client, Otti Desktop and Otti Connect. So is the web app you use at octomerge.dev and inside Otti Desktop. You can read what runs on your machines, what it stores, how it keeps your sign-in, what it sends and how it updates, build it yourself, and run your own build.
+
+| Repository | What it holds |
+| --- | --- |
+| [octomergehq/otti](https://github.com/octomergehq/otti) | `otti`, `otti-worker`, `otti-browser`, the TypeScript API client `@octomerge/api`, `otti-macos-vm` with the macOS VM app, the worker's and the browser's container images, and the worker's Helm chart |
+| [octomergehq/otti-desktop](https://github.com/octomergehq/otti-desktop) | Otti Desktop, the desktop app |
+| [octomergehq/otti-ui](https://github.com/octomergehq/otti-ui) | The web app: octomerge.dev's interface and Otti Desktop's |
+| [octomergehq/otti-connect](https://github.com/octomergehq/otti-connect) | [Otti Connect](/platform/your-agents), which connects the coding agents signed in on a computer |
+
+The server, which runs your agents' sessions and keeps your workspace, isn't open source.
+
+## License and names
+
+Each repository is licensed under the MIT License. The license grants no rights to the Octomerge and Otti names or logos, which are trademarks: a build you distribute needs a name and logos of its own.
+
+## Build from source
+
+Each repository's README says how to build and run it. The worker and the browser client you build report the version `development`, which keeps their automatic updates off, so a release of your server doesn't replace them.
+
+The packages you install come from the same source: Octomerge builds each release from it and publishes it to its npm registry, `npm.octomerge.dev`.
+
+## Your own interface in Otti Desktop
+
+The web app in Otti Desktop is your server's own, so it always matches the server. A build of Otti Desktop from source can show another interface instead, such as your own build of otti-ui: in **Settings → This computer → UI source**, choose **A local UI** and give its folder (with `index.html`) or a development server on `http://localhost`. The API stays your server's, and your interface doesn't update itself: build it from the commit that matches your server's release.
+
+## Contributing
+
+The repositories mirror the folders of Octomerge's main repository that make up each component. Issues are welcome, and so are pull requests: a maintainer brings the change into the main repository, and it arrives in the public repository with the next mirrored commit, so the pull request itself is closed rather than merged.
+
+Report a security vulnerability privately, by email to [contact@octomerge.dev](mailto:contact@octomerge.dev), not in a public issue.
