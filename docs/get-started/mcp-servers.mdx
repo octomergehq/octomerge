@@ -78,7 +78,7 @@ Some servers exchange files through MCP's draft file transfer extension (SEP-263
 
 Some MCP tools come with an interactive view, such as a chart, a form, or a dashboard. Octomerge shows these views in the chat, below the tool call. With the buttons above a view, you can open it in full screen, or dock it as a picture-in-picture panel that stays visible while you scroll; for a view that says it supports only some of these modes, Octomerge offers just those. A view can also open itself in full screen, for example when you select its own **Edit** or expand button.
 
-Views require an enabled sandbox host and run in isolated frames on a site separate from octomerge.dev. Per-server origins separate different servers' DOM and storage. Network requests are restricted by the view's content security policy; this is not a guarantee against all browser side channels. Where r5d.app hosting is enabled, it is a shared untrusted-app domain, not a dedicated private domain. A view can:
+Views require an enabled sandbox host and run in isolated frames on a site separate from octomerge.dev (octomerge.app, a domain that hosts nothing but views). Per-server origins separate different servers' DOM and storage. Network requests are restricted by the view's content security policy; this is not a guarantee against all browser side channels. A view can:
 
 - call its own server's tools that are meant for views, and read its server's resources;
 - ask to open a link, which Octomerge shows to you for confirmation;

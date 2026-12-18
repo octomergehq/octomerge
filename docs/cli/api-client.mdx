@@ -142,9 +142,9 @@ A team admin creates keys on the team's **Integrations** page (`https://octomerg
 ```ts
 import { R5dctlClient } from "@octomerge/api";
 
-const r5d = new R5dctlClient({ baseUrl: "https://octomerge.dev", apiKey: process.env.OCTOMERGE_TEAM_KEY });
+const octomerge = new R5dctlClient({ baseUrl: "https://octomerge.dev", apiKey: process.env.OCTOMERGE_TEAM_KEY });
 
-const { sessions } = await r5d.teams.sessions.list("acme", {
+const { sessions } = await octomerge.teams.sessions.list("acme", {
   remote: "https://github.com/acme/api",
   workItem: "https://github.com/acme/api/issues/42",
 });
@@ -243,9 +243,9 @@ curl -H "Authorization: Bearer $OCTOMERGE_TEAM_KEY" \
 Store `cursor` once you have handled the events and pass it as the next `after`. With `hasMore`, ask again at once. Without `after`, the feed starts at the oldest event Octomerge keeps. Events are kept for 30 days. `truncated: true` means some events after your cursor are gone, because they were older than that or because Octomerge was [recovered from a backup](/platform/persistence): list the sessions again. A recovery never reuses an event number you received, and a status it tells again has a higher `version`. To start without the history, list first and follow from the list's `cursor`:
 
 ```ts
-const { sessions, cursor } = await r5d.teams.sessions.list("acme");
+const { sessions, cursor } = await octomerge.teams.sessions.list("acme");
 const controller = new AbortController();
-for await (const event of r5d.teams.events.follow("acme", { after: cursor, signal: controller.signal })) {
+for await (const event of octomerge.teams.events.follow("acme", { after: cursor, signal: controller.signal })) {
   if (event.type === "session.status") console.log(event.data.sessionId, event.data.status);
   if (event.type === "branch.review_request") console.log(event.data.action, event.data.reviewRequest.url);
   await saveCursor(String(event.sequence));
@@ -273,7 +273,7 @@ Verify the signature on the raw body before you parse it:
 ```ts
 import { verifyTeamWebhookSignature } from "@octomerge/api";
 
-export async function handleR5dWebhook(request: Request) {
+export async function handleOctomergeWebhook(request: Request) {
   const body = await request.text();
   if (!verifyTeamWebhookSignature(body, request.headers.get("x-r5d-signature-256"), process.env.OCTOMERGE_WEBHOOK_SECRET!)) {
     return new Response("Invalid signature", { status: 401 });
