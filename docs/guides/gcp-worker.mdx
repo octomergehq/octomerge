@@ -80,7 +80,7 @@ gcloud compute ssh "$VM_NAME" --zone="$ZONE" --command='
 ```
 
 - If `status` is `"current"`, the VM already has a valid Full-access sign-in — skip to step 4.
-- Otherwise, `auth start` stores the secret `deviceCode` strictly on the VM in a `0600` pending-auth file (`/home/otti/.config/r5d/r5dctl/pending-auth.json`) and prints `verificationUriComplete` and `userCode` without exposing `deviceCode`.
+- Otherwise, `auth start` stores the secret `deviceCode` strictly on the VM in a `0600` pending-auth file (`/home/otti/.config/otti/pending-auth.json`) and prints `verificationUriComplete` and `userCode` without exposing `deviceCode`.
 
 Open `verificationUriComplete` in your browser and click **Approve**, then finish authorization:
 

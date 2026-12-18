@@ -107,7 +107,7 @@ ssh "$SSH_HOST" 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth start --no
 ```
 
 - If `status` is `"current"`, the host already has a valid Full-access sign-in — skip to step 3.
-- Otherwise, `auth start` keeps the secret `deviceCode` strictly on the remote host in a `0600` pending-auth file (`~/.config/r5d/r5dctl/pending-auth.json`) and prints `verificationUriComplete` and `userCode` without exposing `deviceCode`.
+- Otherwise, `auth start` keeps the secret `deviceCode` strictly on the remote host in a `0600` pending-auth file (`~/.config/otti/pending-auth.json`) and prints `verificationUriComplete` and `userCode` without exposing `deviceCode`.
 
 Open `verificationUriComplete` in your browser and click **Approve**, then finish authorization over SSH:
 
