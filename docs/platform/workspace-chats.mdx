@@ -796,6 +796,11 @@ and commits as they are at that moment.
 Commits that are only on the remote need a fetch and pull in the source
 checkout first, unless you start the new branch from the remote: choose
 **Repository branch** as the source (`--source remote:BRANCH` with `otti`).
+This needs the project's remote to be connected. For a project without a
+remote, or while its remote is still being set up or after its import failed,
+**Repository branch** is greyed out, and choosing it says why instead, with a
+link to the project's **Repository** settings, where you add the remote, finish
+setting it up or retry its import.
 
 If the source has no uncommitted changes, both choices give the same files.
 **Create and start a session** creates the branch and then opens New Chat with
