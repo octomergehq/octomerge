@@ -84,7 +84,7 @@ ssh otti@<server-ip> 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth finis
 In **Settings → Workers → Enrollment tokens**, create a one-time token for your worker label (valid for 1 hour), then enroll over SSH:
 
 ```bash
-ssh otti@<server-ip> 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth --enroll r5de_… --base-url https://octomerge.dev'
+ssh otti@<server-ip> 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth --enroll otti_enroll_… --base-url https://octomerge.dev'
 ```
 
 See [Enroll a machine with a token](/get-started/add-worker#enroll-a-machine-with-a-token) for details.
