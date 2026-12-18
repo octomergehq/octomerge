@@ -107,7 +107,7 @@ Your browser's tab shows the chat's name, such as **Fix login redirect loop · O
 
 ### The chat menu
 
-Every session in the list has a menu (**⋯**); the chat's top bar has the same menu. On a phone it is always shown; on desktop it appears when you point at the row or reach it with the keyboard. A choice that can't be made now says why under it, such as **Delete branch…**: "The session is working. Stop it first." On a large screen, the top bar's menu leaves out **Compact context…**, **New session in same branch**, **Commands…**, **Usage & cost…** and **Files…**, which [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen) and the top bar have. Below a large screen, the menu has what the sidebar shows there. The menu has:
+Every session in the list has a menu (**⋯**); the chat's top bar has the same menu. On a phone it is always shown; on desktop it appears when you point at the row or reach it with the keyboard. A choice that can't be made now says why under it, such as **Delete branch…**: "The session is working. Stop it first." On a large screen, the top bar's menu leaves out **New session in same branch**, **Commands…**, **Usage & cost…** and **Files…**, which [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen) and the top bar have; it keeps **Compact context…**, which the sidebar's **Usage** tab also has as **Compact now…**. Below a large screen, the menu has what the sidebar shows there. The menu has:
 
 - **Rename**: edit the name in place (in the top bar, in a dialog);
 - **Pin** or **Unpin**: keep the chat at the top of the list (project chats);
@@ -270,7 +270,7 @@ The tabs say what they hold while another tab is open or the sidebar is folded. 
 
 The sidebar has one width for all its tabs: 40% of the page to start with, at least 360 pixels, leaving the chat at least 480. Drag its left edge, or focus the edge and use the arrow keys; double-click it for the default width. Fold the sidebar to its strip, and open it again, with the button at its top, by selecting the open tab again, or with **⌘⌥B** (**Ctrl+Alt+B** on Windows and Linux). Your browser remembers the width, whether the sidebar is folded, and the tab you used last, which another chat opens with. The chat's address keeps the tab open, so Back and reloading the chat show it again.
 
-On a large screen, a project chat's top bar has **New chat**, which opens New Chat with the chat's branch selected, and neither the views nor the subagents, which are tabs. Its menu leaves out **Compact context…**, **New session in same branch**, **Usage & cost…** and **Files…**, which the sidebar and the top bar have; **Notify me on completion** stays in it. Neither the plan nor the running commands show above the chat input. A file link in a message or in an opened tool call ([below](#files-in-tool-calls)) opens the file in the **File** tab, and a link to a text file of the chat's branch opens it in the **Code** tab, both unfolding a folded sidebar; Cmd-click (Ctrl-click) still opens the file in a browser tab of its own.
+On a large screen, a project chat's top bar has **New chat**, which opens New Chat with the chat's branch selected, and neither the views nor the subagents, which are tabs. Its menu leaves out **New session in same branch**, **Commands…**, **Usage & cost…** and **Files…**, which the sidebar and the top bar have, and keeps **Compact context…** and **Notify me on completion**. Neither the plan nor the running commands show above the chat input. A file link in a message or in an opened tool call ([below](#files-in-tool-calls)) opens the file in the **File** tab, and a link to a text file of the chat's branch opens it in the **Code** tab, both unfolding a folded sidebar; Cmd-click (Ctrl-click) still opens the file in a browser tab of its own.
 
 A teammate's session you read has the same sidebar, read-only, with the branch's **Git** and **Code** only ([Reading a shared session](/platform/teams#reading-a-shared-session)).
 
@@ -903,8 +903,9 @@ again.
 
 You can also compact a conversation's context before it fills up, for example
 when its work moved on to something new: choose **Compact context…** in the
-chat's menu, in its top bar or on its row in the list (on a large screen, **Compact now…** in the **Usage** tab of
-[the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen)). The dialog takes
+chat's menu, in its top bar or on its row in the list, or, on a large screen,
+**Compact now…** in the **Usage** tab of
+[the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen). The dialog takes
 optional additional instructions, such as what the summary must keep or may
 drop ("The naming is done. Keep the decisions and the launch work."). They are
 added to the usual summary request as your words, not used instead of it: the
