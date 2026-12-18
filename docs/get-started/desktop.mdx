@@ -37,7 +37,7 @@ The app connects to octomerge.dev. To use another Octomerge server, such as your
 
 The first time you start the worker or the browser, the app asks before it installs them, and names the server they serve. It installs them, and the Bun and Node.js they run on if your computer lacks them, into its own folder, at the version your server expects. Their output is in **Settings → This computer**.
 
-- **One worker per computer.** If a worker already runs on this computer, started by you, a service or another app, the app shows it as this computer's worker ("started outside the app") and doesn't start a second one.
+- **The app's own worker.** The app runs one worker of its own, labelled with your computer's name followed by `-desktop`, with its state in `~/.local/share/otti-desktop/worker`. Workers you start yourself with `otti-worker`, on this computer or in WSL on Windows, are separate workers: they never stop the app from starting its own, and the worker menu marks the ones that run on this computer "this computer". If you used an earlier version of the app, its worker, labelled with your computer's name, stays in your list of workers, disconnected, until you remove it in **Settings → Workers**.
 - The worker needs Git 2.42 or newer, and the browser needs Google Chrome.
 - On Windows, the computer connects as a [remote](/get-started/add-remote).
 
