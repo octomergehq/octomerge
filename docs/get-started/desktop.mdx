@@ -3,7 +3,7 @@ title: "Otti Desktop"
 description: "The desktop app for macOS, Windows and Linux: your chats in a window of their own, and this computer's worker and browser in one app."
 ---
 
-Otti Desktop is Octomerge in a window of its own: the same chats, projects and settings as octomerge.dev, with a tray, notifications and a dock or taskbar badge for the chats that need you. It also runs this computer's worker and browser for you: **Start worker on this computer** and **Start browser on this computer** in the worker and browser menus install and start them, and the app keeps them running.
+Otti Desktop is Octomerge in a window of its own: the same chats, projects and settings as octomerge.dev, with a tray, notifications and a dock or taskbar badge for the chats that need you. It also runs this computer's worker and browser for you: **Start worker on this computer** and **Start browser on this computer** in the worker and browser menus install and start them, and the app keeps them running. And it opens your agents' work in your own editor: [your branches in your editor](#your-branches-in-your-editor).
 
 It is [open source](/platform/open-source) under the MIT License.
 
@@ -42,6 +42,18 @@ The first time you start the worker or the browser, the app asks before it insta
 - **The app's own worker.** The app runs one worker of its own, labelled with your computer's name followed by `-desktop`, with its state in `~/.local/share/otti-desktop/worker`. Workers you start yourself with `otti-worker`, on this computer or in WSL on Windows, are separate workers: they never stop the app from starting its own, and the worker menu marks the ones that run on this computer "this computer". If you used an earlier version of the app, its worker, labelled with your computer's name, stays in your list of workers, disconnected, until you remove it in **Settings → Workers**.
 - The worker needs Git 2.42 or newer, and the browser needs Google Chrome.
 - On Windows, the computer connects as a [remote](/get-started/add-remote).
+
+## Your branches in your editor
+
+Every worker keeps a copy of every branch of your projects, and a change on any worker reaches the others within seconds. So the worker on this computer has your agents' work, also while they run on another machine, and you can open it in your own editor:
+
+- **A branch's menu**, in a chat's menu, a branch's heading and the Branches page, has **Open in VS Code**, **Reveal in Finder** (**Reveal in File Explorer** on Windows, **Open containing folder** on Linux) and **Copy path**. The first time, VS Code asks before it opens a folder that another app sends it.
+- **A project's menu** has **Reveal in Finder** and **Copy path** for the project's folder, which holds a folder for each of its branches.
+- **Another editor**, such as PyCharm: in **Settings → This computer → Branches on this computer**, choose **Another application** and pick it in the dialog that opens (on macOS the app, on Windows its `.exe`, such as `bin\pycharm64.exe` in PyCharm's folder, on Linux its program, such as `bin/pycharm.sh`). The menus then say **Open in** and its name, which you can change there.
+
+The copy is the app's own worker's while it runs, else that of another worker of yours on this computer. On Windows, where the app connects as a remote, a worker you run in WSL keeps your projects: the app finds it while it runs, File Explorer shows its folders, and VS Code opens them with its WSL extension. Settings → This computer shows where your projects are.
+
+The folder is the branch itself, kept in step with every worker in both directions: what you change there reaches the branch everywhere, also where an agent works on it, and so do files your editor writes into it (such as `.idea/`, unless the project's `.gitignore` leaves it out). Don't switch branches in it (`git switch`, or your editor's branch picker): each branch has a folder of its own.
 
 ## Updates
 
