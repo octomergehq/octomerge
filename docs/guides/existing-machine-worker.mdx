@@ -67,7 +67,7 @@ otti account workers list
 
 Stop the foreground test with **Ctrl+C**, then install a persistent background service so the worker starts automatically on login or boot:
 
-- **macOS (`launchd`):** create `~/Library/LaunchAgents/dev.r5d.worker.plist` and load it with `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.r5d.worker.plist` — copy the full plist from [Run the worker as a service (macOS)](/get-started/worker-service#macos-launchd).
+- **macOS (`launchd`):** create `~/Library/LaunchAgents/dev.octomerge.worker.plist` and load it with `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.octomerge.worker.plist` — copy the full plist from [Run the worker as a service (macOS)](/get-started/worker-service#macos-launchd).
 - **Linux (`systemd`):** install a system unit or rootless user unit with `RestartPreventExitStatus=78` and `loginctl enable-linger "$USER"` — see [Run the worker as a service (Linux)](/get-started/worker-service#linux-systemd).
 
 ---
@@ -169,4 +169,4 @@ To inspect logs on the remote host, run `ssh "$SSH_HOST" 'journalctl -u otti-wor
 
 ## Disconnect or retire a machine
 
-While the worker is still connected, remove it with **Remove…** in its settings (or its **⋯** menu in **Settings → Workers**), or `otti account workers remove <label>`: it publishes its changes, stops for good and deletes its files on the machine (keep them with the dialog's checkbox, or `--keep-files`). Then stop and disable the service (`sudo systemctl disable --now otti-worker` on Linux, or `launchctl bootout gui/$(id -u)/dev.r5d.worker` on macOS), which would otherwise keep trying to start it. To only sign it out and keep it listed, use **Disconnect** instead.
+While the worker is still connected, remove it with **Remove…** in its settings (or its **⋯** menu in **Settings → Workers**), or `otti account workers remove <label>`: it publishes its changes, stops for good and deletes its files on the machine (keep them with the dialog's checkbox, or `--keep-files`). Then stop and disable the service (`sudo systemctl disable --now otti-worker` on Linux, or `launchctl bootout gui/$(id -u)/dev.octomerge.worker` on macOS, with your LaunchAgent's label if you gave it another), which would otherwise keep trying to start it. To only sign it out and keep it listed, use **Disconnect** instead.
