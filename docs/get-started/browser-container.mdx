@@ -13,10 +13,6 @@ The image is `ghcr.io/octomergehq/otti-browser`, for **linux/amd64** (x86-64 ser
 | `ghcr.io/octomergehq/otti-browser:<version>` | The newest Chrome for that version. When Google releases a new Chrome stable, Octomerge publishes the image with it within a day, under this tag and, for the current release, under `latest`. |
 | `ghcr.io/octomergehq/otti-browser:<version>-chrome<chrome version>` | One image with one Chrome, such as `…-chrome158.0.8127.36`, which never changes. |
 
-<Note>
-The image moved to a new name. Earlier images are `ghcr.io/ricsam/otti-browser`: they stay available, but their tags get no newer Chrome, and newer versions are published only under the new name. To update a browser set up with the earlier name, change the image's name along with its tag ([Updates](#updates)).
-</Note>
-
 `otti-browser` updates itself from the image's version to your environment's ([Updates](#updates)). To stay on one version, use its tag instead of `latest`: **Settings → Browser** shows your environment's in its install command, `@octomerge/otti-browser@<version>`.
 
 A browser holds the sign-ins of the sites you use in it, and agents act there with them: run it only on a server you trust, administered by people you trust.
@@ -72,8 +68,6 @@ The container reads its settings from its environment:
 | `OTTI_BROWSER_AUTO_UPDATE` | `0` keeps the image's `otti-browser`; `1` updates it. Unset: the choice saved on the volume, else on. |
 | `OTTI_BROWSER_SCREEN` | The virtual display's size, `1600x1000x24` by default. Chrome's windows open 1050 pixels wide on it, as on a laptop's screen. |
 
-Images of earlier releases read these settings as `R5D_BASE_URL`, `R5D_BROWSER_AUTO_UPDATE` and `R5D_BROWSER_SCREEN`, and a container of one keeps working: its otti-browser updates itself and connects to the server its volume's sign-in is for. One that gives its credential as `R5D_TOKEN` or `R5D_API_KEY` instead of a saved sign-in stops signing in once it updates: move it to a newer image, with `OTTI_TOKEN` or `OTTI_API_KEY`. Newer images read only the `OTTI_` names: rename the settings when you change its image.
-
 `docker restart my-browser`, or `docker stop` then `docker start`, keeps everything, and so does a new container of the same or a newer image on the same volume:
 
 ```bash
@@ -112,7 +106,7 @@ volumes:
   home: {}
 ```
 
-Keep `chrome-seccomp.json` beside the file. Sign the volume in once with `docker compose run --rm --no-deps browser otti-browser auth --base-url https://octomerge.dev --pair <token>`, then `docker compose up -d`, and `docker compose logs -f browser` for its log. `docker compose pull` and `docker compose up -d` bring a newer Chrome; in a file with the earlier image name, `ghcr.io/ricsam/otti-browser`, change the name first ([Updates](#updates)). `docker compose down -v` deletes the volume, and with it the browser's sign-in and every site's sign-in in Chrome.
+Keep `chrome-seccomp.json` beside the file. Sign the volume in once with `docker compose run --rm --no-deps browser otti-browser auth --base-url https://octomerge.dev --pair <token>`, then `docker compose up -d`, and `docker compose logs -f browser` for its log. `docker compose pull` and `docker compose up -d` bring a newer Chrome. `docker compose down -v` deletes the volume, and with it the browser's sign-in and every site's sign-in in Chrome.
 
 ## Using it
 
@@ -141,8 +135,6 @@ Without the profile, Chrome stops at its start, and the log says to run the cont
 ```
 
 Octomerge publishes the image with the new Chrome within a day, under your version's tag and, for the current release, under `latest`. Pull the tag again and start a new container on the same volume, as above; the sign-ins and the browser's state stay.
-
-**A browser set up with the earlier image name**, `ghcr.io/ricsam/otti-browser`, keeps running and updating `otti-browser`, but its tags get no newer Chrome and no newer versions: those are published only as `ghcr.io/octomergehq/otti-browser`. Start its new container from the new name with the same volume and the same options: `docker stop my-browser && docker rm my-browser`, then the `docker run` of [Start it](#start-it) with `ghcr.io/octomergehq/otti-browser:latest`; with Compose, set `image: ghcr.io/octomergehq/otti-browser:latest` in `compose.yaml` and run `docker compose up -d`. The sign-ins and the browser's state stay.
 
 ## Stopping and removing it
 

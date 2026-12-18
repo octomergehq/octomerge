@@ -112,5 +112,3 @@ import { deflateSync } from "node:zlib";
 const payload = { v: 1, workItems: [{ url: "https://github.com/acme/api/issues/42", label: "acme/api#42", shortLabel: "#42", title: "Fix login", icon: "issue" }] };
 const link = `https://octomerge.dev/launch#${deflateSync(JSON.stringify(payload)).toString("base64url")}`;
 ```
-
-A link made for `https://r5d.dev/launch`, Octomerge's address before octomerge.dev, keeps working: r5d.dev redirects it to the same page on octomerge.dev.

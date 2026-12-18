@@ -27,7 +27,7 @@ const remoteSync = await client.projects.remote.sync(project.id);
 const sessions = await client.projects.sessions.list(project.id, { branch: "main" });
 ```
 
-The client also accepts a device credential as `token`. Credentials belong to one installation; use the matching `baseUrl` for production, stage, or your own server. Without `baseUrl`, the client connects to `https://octomerge.dev`. A client that names `https://r5d.dev`, Octomerge's address before octomerge.dev, keeps working.
+The client also accepts a device credential as `token`. Credentials belong to one installation; use the matching `baseUrl` for production, stage, or your own server. Without `baseUrl`, the client connects to `https://octomerge.dev`.
 
 ## Browse session trees
 
