@@ -109,7 +109,7 @@ ssh "otti@${SERVER_IP}" 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth fi
 ```
 
 <Tip>
-Prefer an unattended one-time token instead? Create one in **Settings → Workers → Enrollment tokens** and run `ssh "otti@${SERVER_IP}" 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth --enroll r5de_… --base-url https://octomerge.dev'` ([Enroll a machine with a token](/get-started/add-worker#enroll-a-machine-with-a-token)).
+Prefer an unattended one-time token instead? Create one in **Settings → Workers → Enrollment tokens** and run `ssh "otti@${SERVER_IP}" 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth --enroll otti_enroll_… --base-url https://octomerge.dev'` ([Enroll a machine with a token](/get-started/add-worker#enroll-a-machine-with-a-token)).
 </Tip>
 
 ## 4. Install and enable the systemd service

@@ -96,7 +96,7 @@ A headless server, provisioning script, or container that nobody signs in on int
 The page shows the token once, in the compact two-line `auth --enroll` and `start` commands that use it: copy them before you leave the page. On the machine, install the CLIs as above, then run:
 
 ```bash
-otti-worker auth --enroll r5de_… --base-url https://octomerge.dev
+otti-worker auth --enroll otti_enroll_… --base-url https://octomerge.dev
 otti-worker start --label gpu-server --base-url https://octomerge.dev
 ```
 
@@ -216,7 +216,7 @@ If a reset stops part way, for example because the server could not be reached o
 
 ```text
 2026-11-07T17:00:02.413Z [otti-worker] workspace snapshots: the workspace synchronizes as snapshots now (snapshot 67; case-insensitive file system)
-2026-11-07T17:00:02.968Z [r5d-keeper 55529] ready (release 0.0.196)
+2026-11-07T17:00:02.968Z [otti-keeper 55529] ready (release 0.0.196)
 ```
 
 A log that records the time of each line itself gets the lines without it, so that no line shows two: systemd's journal (`journalctl` shows the times) and a container's log (`docker logs -t`, `kubectl logs --timestamps`). To decide yourself, set `OTTI_LOG_TIMESTAMPS` in the worker's environment: `on` adds the time to every line, wherever the log goes, and `off` to none. A keeper an earlier release started writes its lines without the time until the worker replaces it ([Automatic updates](#automatic-updates)).
