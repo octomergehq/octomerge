@@ -65,7 +65,7 @@ Threadline also has an MCP endpoint for agents, so they can read an issue and it
 A session you didn't start from Threadline can show on an issue too. Ask its agent to work on the issue; with Threadline's MCP server it links its own session:
 
 1. It shares its session with the team the plugin follows: `otti share session --team <team>`.
-2. It calls Threadline's MCP tool `r5d_link_add` with the issue's number and its session's ID.
-3. It shows the issue on its session with the work item `r5d_link_add` returns: `otti session work-items add --url <url> --label <label> --short-label <short label> --title <title> --icon <icon>`.
+2. It calls Threadline's MCP tool `otti_link_add` with the issue's number and its session's ID.
+3. It shows the issue on its session with the work item `otti_link_add` returns: `otti session work-items add --url <url> --label <label> --short-label <short label> --title <title> --icon <icon>`.
 
 The issue then shows a badge for the session and its subagents, and the session shows the issue, for example `!358`. Your [account instructions](/platform/agent-instructions-and-skills) can tell agents to do this whenever you ask them to work on a Threadline issue.
