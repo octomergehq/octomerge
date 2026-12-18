@@ -47,6 +47,8 @@ Octomerge reads the host's SSH key and shows its SHA-256 fingerprint. Compare it
 
 If a host later presents a different key, Pull, Push and imports fail with a **host key changed** error, and the project's settings show the new fingerprint. Confirm it only if you know why the key changed.
 
+**Settings → Git → SSH host keys** lists the host keys you confirmed, with the projects whose remotes use each host. To make Octomerge forget one, for example a key you confirmed for a host you no longer use, choose **Remove**; the confirmation lists those projects. Until you confirm the host's key again, Pull, Push, imports, reading the remote and your agents' git commands with Octomerge's keys can't reach that host. Those projects' last Check access is cleared, and their next one reads the key the host presents and asks you to confirm it. The keys github.com, gitlab.com and bitbucket.org publish aren't listed and can't be removed.
+
 ### Check access
 
 **Check access** tests read access, and write access with a dry run that changes nothing on the host. It names whatever is missing, for example a deploy key without write access, and imports nothing.
