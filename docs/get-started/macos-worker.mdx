@@ -41,11 +41,11 @@ You do not need Xcode, an Apple Developer account, or a prebuilt macOS image on 
   </Step>
   <Step title="Create the VM">
 
-    The default VM is named `r5d-macos`. This example also assigns the worker label `macos-vm`:
+    The default VM is named `otti-macos`. This example also assigns the worker label `macos-vm`:
 
     ```bash
     otti-macos-vm create \
-      --name r5d-macos \
+      --name otti-macos \
       --worker-label macos-vm
     ```
 
@@ -63,11 +63,11 @@ You do not need Xcode, an Apple Developer account, or a prebuilt macOS image on 
   </Step>
   <Step title="Complete macOS Setup Assistant">
 
-    The VM opens in its own window. Finish Apple's Setup Assistant and sign in to the local VM account.
+    The VM opens in its own window, **Otti macOS VM — otti-macos**. Finish Apple's Setup Assistant and sign in to the local VM account.
 
   </Step>
   <Step title="Install tools and connect the worker">
-    In the VM, open **My Shared Files → r5d Setup** and double-click **Install r5d.command**. The installer adds the development tools and the Octomerge CLIs, then opens a Terminal window that authorizes the VM and starts its worker.
+    In the VM, open **My Shared Files → Octomerge Setup** and double-click **Install Octomerge.command**. The installer adds the development tools and the Octomerge CLIs, then opens a Terminal window that authorizes the VM and starts its worker.
 
     The installer also asks whether to [give agents full access](#give-agents-full-access) to the VM. If you answer yes, quit Terminal when the installer tells you to; the worker window then opens in a new Terminal that has the new permissions.
 
@@ -96,7 +96,7 @@ Only a person can switch those permissions on, so the installer opens each pane 
 To set this up later, or again, run the same step from a Terminal in the VM, then quit and reopen Terminal:
 
 ```bash
-"/Volumes/My Shared Files/r5d Setup/grant-agent-access.sh"
+"/Volumes/My Shared Files/Octomerge Setup/grant-agent-access.sh"
 ```
 
 <Warning>
@@ -107,9 +107,9 @@ To set this up later, or again, run the same step from a Terminal in the VM, the
 
 ```bash
 otti-macos-vm list
-otti-macos-vm status r5d-macos
-otti-macos-vm start r5d-macos
-otti-macos-vm stop r5d-macos
+otti-macos-vm status otti-macos
+otti-macos-vm start otti-macos
+otti-macos-vm stop otti-macos
 ```
 
 `run` is an alias for `start`.
@@ -124,6 +124,8 @@ npm install -g @octomerge/otti-macos-vm@latest --registry https://npm.octomerge.
 
 This installs a new versioned native runner without modifying existing VM bundles.
 
+A VM created by an earlier version keeps the names it was created with. Its default name was `r5d-macos`, so give that name in commands, such as `otti-macos-vm start r5d-macos`. In the VM, its setup folder is **My Shared Files → r5d Setup**, with **Install r5d.command** and `grant-agent-access.sh`.
+
 Inside the guest, the worker updates itself: it downloads each Octomerge release in the background and switches to it without closing the window. The worker window of a VM set up with a current `otti-macos-vm` also passes `--auto-update`, which turns updates back on at each login if they were turned off from another terminal.
 
 ## Credential rotation and rebooting
@@ -133,7 +135,7 @@ Updated account credentials apply to newly started commands. Existing commands r
 ## Remove a VM
 
 ```bash
-otti-macos-vm delete r5d-macos --yes
+otti-macos-vm delete otti-macos --yes
 otti-macos-vm cache prune
 npm uninstall -g @octomerge/otti-macos-vm
 ```
@@ -141,7 +143,7 @@ npm uninstall -g @octomerge/otti-macos-vm
 The default delete operation moves the VM to Trash. Add `--purge` only when you intend to delete it permanently:
 
 ```bash
-otti-macos-vm delete r5d-macos --yes --purge
+otti-macos-vm delete otti-macos --yes --purge
 ```
 
 Before removing a VM, revoke its worker credential under **Settings → CLI & API → Authorized devices**.
