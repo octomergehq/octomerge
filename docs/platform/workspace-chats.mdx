@@ -913,12 +913,16 @@ summary still covers the task, decisions, progress and next steps. Choose
 **Compact**, and the chat shows who asked and the instructions, then
 **Compacting context**. A working agent compacts after its current tool round
 and works on; an idle chat compacts right away and stays idle, and your next
-message continues from the fresh context; a stopped chat compacts when you
-continue it. A message at the bottom of the screen says which. A chat that is
-compacting already isn't compacted again, and one whose context has nothing new
-since it started or was last compacted says so. Compacting an idle chat doesn't
-count as a finished run: a subagent doesn't report it to the agent that started
-it, and **Notify me on completion** doesn't email you about it.
+message continues from the fresh context; a chat stopped with **Stop** compacts
+right away too and stays stopped, and **Resume** or your next message continues
+it from the fresh context. A chat stopped by a model failure, one waiting for
+you to confirm running interrupted tool calls again, and one whose worker isn't
+connected compact when you continue them. A message at the bottom of the screen
+says which. A chat that is compacting already isn't compacted again, and one
+whose context has nothing new since it started or was last compacted says so.
+Compacting an idle or stopped chat doesn't count as a finished run: a subagent
+doesn't report it to the agent that started it, and **Notify me on completion**
+doesn't email you about it.
 `otti session compact` does the same from a terminal or an agent's shell
 ([otti](/cli/otti#compact-a-conversation’s-context)).
 
