@@ -1,0 +1,46 @@
+---
+title: "Otti Desktop"
+description: "The desktop app for macOS, Windows and Linux: your chats in a window of their own, and this computer's worker and browser in one app."
+---
+
+Otti Desktop is Octomerge in a window of its own: the same chats, projects and settings as octomerge.dev, with a tray, notifications and a dock or taskbar badge for the chats that need you. It also runs this computer's worker and browser for you: **Start worker on this computer** and **Start browser on this computer** in the worker and browser menus install and start them, and the app keeps them running.
+
+It is [open source](/platform/open-source) under the MIT License.
+
+## Download
+
+The current release is **0.1.1**. Download the file for your computer:
+
+| Platform | Download |
+| --- | --- |
+| macOS 13 or later, Apple silicon | [otti-desktop-0.1.1-mac-arm64.dmg](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-mac-arm64.dmg) |
+| macOS 13 or later, Intel | [otti-desktop-0.1.1-mac-x64.dmg](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-mac-x64.dmg) |
+| Windows 10 or later (x64) | [otti-desktop-0.1.1-setup-x64.exe](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-setup-x64.exe) |
+| Linux (x64) | [AppImage](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-x86_64.AppImage), [.deb](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-amd64.deb) or [.tar.gz](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-x64.tar.gz) |
+| Linux (arm64) | [AppImage](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-arm64.AppImage), [.deb](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-arm64.deb) or [.tar.gz](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-arm64.tar.gz) |
+
+Every file of a release, a `.zip` for macOS and Windows too, is listed in its [`release.json`](https://downloads.octomerge.dev/otti-desktop/0.1.1/release.json), with [`SHA256SUMS`](https://downloads.octomerge.dev/otti-desktop/0.1.1/SHA256SUMS) to check your download: `shasum -a 256 -c SHA256SUMS --ignore-missing` on macOS, `sha256sum -c SHA256SUMS --ignore-missing` on Linux, or compare `Get-FileHash <file>` with its line on Windows. A newer release may be out by the time you read this: the app updates itself to it.
+
+- **macOS:** the app is signed and notarized by Apple, so it opens without a warning. Open the `.dmg` and drag Otti Desktop to Applications.
+- **Windows:** the installer isn't code-signed yet, so SmartScreen says "Windows protected your PC" when you open it: choose **More info**, then **Run anyway**. It installs for your user, without asking for an administrator.
+- **Linux:** make the AppImage executable (`chmod +x`) and run it, or install the `.deb`. On distributions that restrict unprivileged user namespaces, such as Ubuntu 24.04 and later, prefer the `.deb`, which installs what Chromium's sandbox needs.
+
+## Sign in
+
+Open the app and choose **Sign in with your browser**. Your browser opens Octomerge's approval page, where you approve the sign-in; the app never asks for your password. The sign-in is the computer's shared otti sign-in, which `otti`, `otti-worker` and `otti-browser` on the same computer use too: if one of them is signed in already, the app uses that sign-in.
+
+Signing out (**Settings → This computer**) signs out `otti`, `otti-worker` and `otti-browser` on that computer as well, and stops the worker and browser the app started.
+
+The app connects to octomerge.dev. To use another Octomerge server, such as your own installation, hold the Otti logo on the sign-in screen for a moment, or choose **Change Server…** in the app menu on macOS or the File menu on Windows and Linux.
+
+## This computer's worker and browser
+
+The first time you start the worker or the browser, the app asks before it installs them, and names the server they serve. It installs them, and the Bun and Node.js they run on if your computer lacks them, into its own folder, at the version your server expects. Their output is in **Settings → This computer**.
+
+- **One worker per computer.** If a worker already runs on this computer, started by you, a service or another app, the app shows it as this computer's worker ("started outside the app") and doesn't start a second one.
+- The worker needs Git 2.42 or newer, and the browser needs Google Chrome.
+- On Windows, the computer connects as a [remote](/get-started/add-remote).
+
+## Updates
+
+The app checks for a new version when it starts and every four hours (**Settings → This computer → Check now** checks at once). Installed from the `.dmg` or `.zip` on macOS, the Windows installer or an AppImage, it downloads the new version in the background and offers **Restart to update** in the tray's menu and in **Settings → This computer**; on macOS a downloaded update also installs when you quit the app. Installed from a `.deb`, a `.tar.gz` or the Windows `.zip`, it tells you a new version is available and links its download.
