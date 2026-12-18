@@ -14,7 +14,7 @@ Everything Octomerge runs on your computers is open source under the MIT License
 
 The server, which runs your agents' sessions and keeps your workspace, isn't open source.
 
-The repositories follow octomerge.dev's releases: each release of octomerge.dev adds its changes to them.
+The repositories follow octomerge.dev's releases: each release of octomerge.dev adds its changes to them. A tag `v<version>` marks the commit a published release was built from: in octomergehq/otti, each release of the clients; in octomergehq/otti-desktop, each release of Otti Desktop, once octomerge.dev's releases include its source.
 
 ## License and names
 
@@ -22,7 +22,7 @@ Each repository is licensed under the MIT License. The license grants no rights 
 
 ## Build from source
 
-Each repository's README says how to build and run it. The worker and the browser client you build report the version `development`, which keeps their automatic updates off, so a release of your server doesn't replace them.
+Each repository's README says how to build and run it. The worker and the browser client you build report the version `development`, which keeps their automatic updates off, so a release of your server doesn't replace them. The CLI you build reports the version in its `package.json`, because a server accepts changes only from a CLI whose version names a release it supports.
 
 The packages you install come from the same source: Octomerge builds each release from it and publishes it to its npm registry, `npm.octomerge.dev`.
 
