@@ -9,17 +9,17 @@ It is [open source](/platform/open-source) under the MIT License.
 
 ## Download
 
-The current release is **0.1.1**. Download the file for your computer:
+Download the file for your computer. These links always give the newest release:
 
 | Platform | Download |
 | --- | --- |
-| macOS 13 or later, Apple silicon | [otti-desktop-0.1.1-mac-arm64.dmg](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-mac-arm64.dmg) |
-| macOS 13 or later, Intel | [otti-desktop-0.1.1-mac-x64.dmg](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-mac-x64.dmg) |
-| Windows 10 or later (x64) | [otti-desktop-0.1.1-setup-x64.exe](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-setup-x64.exe) |
-| Linux (x64) | [AppImage](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-x86_64.AppImage), [.deb](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-amd64.deb) or [.tar.gz](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-x64.tar.gz) |
-| Linux (arm64) | [AppImage](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-arm64.AppImage), [.deb](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-arm64.deb) or [.tar.gz](https://downloads.octomerge.dev/otti-desktop/0.1.1/otti-desktop-0.1.1-linux-arm64.tar.gz) |
+| macOS 13 or later, Apple silicon | [Otti Desktop for Apple silicon (.dmg)](https://octomerge.dev/download/otti-desktop/mac-arm64.dmg) |
+| macOS 13 or later, Intel | [Otti Desktop for Intel (.dmg)](https://octomerge.dev/download/otti-desktop/mac-x64.dmg) |
+| Windows 10 or later (x64) | [Otti Desktop installer (.exe)](https://octomerge.dev/download/otti-desktop/setup-x64.exe) |
+| Linux (x64) | [AppImage](https://octomerge.dev/download/otti-desktop/linux-x86_64.AppImage), [.deb](https://octomerge.dev/download/otti-desktop/linux-amd64.deb) or [.tar.gz](https://octomerge.dev/download/otti-desktop/linux-x64.tar.gz) |
+| Linux (arm64) | [AppImage](https://octomerge.dev/download/otti-desktop/linux-arm64.AppImage), [.deb](https://octomerge.dev/download/otti-desktop/linux-arm64.deb) or [.tar.gz](https://octomerge.dev/download/otti-desktop/linux-arm64.tar.gz) |
 
-Every file of a release, a `.zip` for macOS and Windows too, is listed in its [`release.json`](https://downloads.octomerge.dev/otti-desktop/0.1.1/release.json), with [`SHA256SUMS`](https://downloads.octomerge.dev/otti-desktop/0.1.1/SHA256SUMS) to check your download: `shasum -a 256 -c SHA256SUMS --ignore-missing` on macOS, `sha256sum -c SHA256SUMS --ignore-missing` on Linux, or compare `Get-FileHash <file>` with its line on Windows. A newer release may be out by the time you read this: the app updates itself to it.
+The file you get is named for its version, as in `otti-desktop-<version>-mac-arm64.dmg`. A `.zip` is there too, for macOS ([Apple silicon](https://octomerge.dev/download/otti-desktop/mac-arm64.zip), [Intel](https://octomerge.dev/download/otti-desktop/mac-x64.zip)) and [Windows](https://octomerge.dev/download/otti-desktop/win-x64.zip). The release's [`release.json`](https://octomerge.dev/download/otti-desktop/release.json) lists every file, with [`SHA256SUMS`](https://octomerge.dev/download/otti-desktop/SHA256SUMS) to check your download: `shasum -a 256 -c SHA256SUMS --ignore-missing` on macOS, `sha256sum -c SHA256SUMS --ignore-missing` on Linux, or compare `Get-FileHash <file>` with its line on Windows. Every release stays available at `https://downloads.octomerge.dev/otti-desktop/<version>/`. Once installed, the app updates itself to each new release.
 
 - **macOS:** the app is signed and notarized by Apple, so it opens without a warning. Open the `.dmg` and drag Otti Desktop to Applications.
 - **Windows:** the installer isn't code-signed yet, so SmartScreen says "Windows protected your PC" when you open it: choose **More info**, then **Run anyway**. It installs for your user, without asking for an administrator.
