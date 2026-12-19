@@ -419,9 +419,9 @@ An archived project's pages say under the header when it was archived, with **Un
 
 Everything you send the agent runs on a worker you choose: the chat input's worker chip, and the model and worker chips of your answers to the agent's requests, of **Resume** and of a message an MCP App view sends for you. Each starts as the chat input's choice. Sending to a worker other than the chat's moves the chat there:
 
-- **The agent isn't running** (it finished its turn, asked you something, or was stopped): choosing another worker in the chat input asks **Move this chat to …?**, and your next message, answer or **Resume** moves the chat before the agent continues. This also works when the chat's worker is offline or no longer one of your workers: the new worker starts from what the old one last published, and changes the old one hasn't published stay on it. Your message shows **Moved this chat from … to …**, and the agent is told it moved.
+- **The agent isn't running** (it finished its turn, asked you something, or was stopped): choosing another worker in the chat input asks **Move this chat to …?**, and your next message, answer or **Resume** moves the chat before the agent continues. This also works when the chat's worker is offline, takes no work, or is no longer one of your workers: the new worker starts from what the old one last published, and changes the old one hasn't published stay on it. Your message shows **Moved this chat from … to …**, and the agent is told it moved.
 - **The agent is running**: it confirms **Use … for the next message?**, and the chat moves when the agent reads your message; until then it works on its worker.
-- **The chat waits for its disconnected worker** (it shows **Paused until worker … reconnects**): it continues by itself once the worker is back. To continue elsewhere now, **Stop** it first; then your next message, or **Resume**, moves it.
+- **The chat waits for its disconnected worker** (it shows **Paused until worker … reconnects**), or for one that takes no work (**Paused until worker … takes work again**): it continues by itself once the worker is back. To continue elsewhere now, **Stop** it first; then your next message, or **Resume**, moves it.
 
 The workspace is synchronized to the new worker, and commands and processes the agent started stay on their worker: the agent can still read, answer and stop them there, and the chat's running processes list them with that worker, while it is connected. A move that can't go ahead (the worker isn't connected, messages are queued in the chat, subagents that share its checkout still run) refuses what you sent and says why; nothing moved, and your text stays where you wrote it. Next to each worker chip the chat says what sending there does.
 
@@ -595,6 +595,17 @@ transcript, and the agent reads it when it next runs.
   choose the worker in the chat input and select **Resume** (or select the
   worker with `otti session set-worker SESSION_ID --worker WORKER` and resume
   it).
+- **Worker not taking work.** A worker can stay connected and still take no
+  work, when its keeper, the process that runs its commands, stops answering
+  it ([A worker that takes no work](/get-started/add-worker#a-worker-that-takes-no-work)).
+  Whatever the agent asks of it is refused at once with the reason, so the
+  agent learns why instead of waiting. The chat then pauses with a notice
+  naming the worker, and its status reads **Paused until worker '…' takes work
+  again**, with since when and why. It continues by itself once the worker
+  takes work again. A message you send meanwhile waits in the chat. To move it
+  to another worker instead, stop it, choose the worker in the chat input and
+  select **Resume**: the new worker starts from what the old one last
+  published, as from an offline one.
 - **No worker.** When the chat has no worker, or its worker is no longer
   connected to your account, the chat stops with a notice that says so, and
   waits for you. Choose a worker in the chat input and select **Resume**, or
