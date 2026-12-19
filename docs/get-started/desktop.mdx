@@ -31,9 +31,20 @@ Open the app and choose **Sign in with your browser**. Your browser opens Octome
 
 If that sign-in can't show your chats, as on a computer you connected as a [remote](/get-started/add-remote) or where only `otti-browser` signed in, the app says so and asks you to sign in, which adds access to that same sign-in. Your browser asks for **Full access**, which also lets the app run this computer's worker and gives a remote on this computer what a worker gets, your secrets included. To keep the remote as it is, choose **otti** on the approval page instead.
 
-Signing out (**Settings → This computer**) signs out `otti`, `otti-worker` and `otti-browser` on that computer as well, and stops the worker and browser the app started.
+Signing out (**Settings → This computer**) signs out `otti`, `otti-worker` and `otti-browser` on that computer as well, and stops the worker and browser the app started for that server.
 
-The app connects to octomerge.dev. To use another Octomerge server, such as your own installation, hold the Otti logo on the sign-in screen for a moment, or choose **Change Server…** in the app menu on macOS or the File menu on Windows and Linux.
+## Several servers
+
+The app connects to octomerge.dev. To use another Octomerge server, such as your own installation, choose **Server → Other Server…** in the app menu on macOS, in the File menu on Windows and Linux, or in the tray's menu, or hold the Otti logo on the sign-in screen for a moment.
+
+You can stay signed in to several servers, such as octomerge.dev and your company's installation, and switch between them. The **Server** menu, in the app menu (the File menu on Windows and Linux) and in the tray's menu, lists the servers you're signed in to and who you are on each, with the one the window shows checked: choose another to show it. The others stay active while you look at one:
+
+- Their notifications still reach you, and the chats that need you there count in the badge. The tray's menu has a submenu for each other server, with the chats that need you there and its worker and browser.
+- The worker, browser and Otti Connect the app started for each server keep running. Each server's worker and browser have their own state, so a second server's worker keeps a second copy of your workspace.
+
+When you use several servers, notifications and the window's title name the server, and clicking a notification shows its server and the chat.
+
+To stop using a server in the app, choose **Server → Remove Server**. The app stops the worker, browser and Otti Connect it runs for that server, and its notifications, and asks again before it installs them for that server later. You stay signed in there for `otti`, `otti-worker` and `otti-browser` on the computer; choose the server with **Other Server…** to use it in the app again.
 
 ## This computer's worker and browser
 
