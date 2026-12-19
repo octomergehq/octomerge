@@ -344,6 +344,27 @@ otti session detach SESSION_ID
 
 `session detach` detaches a subagent from the conversation that started it, for example when you take a side task over and talk to the subagent directly. It becomes a conversation of its own: its turns and questions no longer wake or reach the conversation that started it, its questions go only to you, and session lists show it as a top-level session. The conversation that started it is told once if it is working at that moment, so it stops waiting for the subagent; one that is idle isn't woken, and one that detaches its own subagent isn't told. The subagent keeps its conversation, branch, worker and its own subagents, and its agent is told that it works with you directly now. A team that could read it only as part of the conversation that started it keeps reading it, through a share of its own. An agent can detach its own subagents the same way. A detached subagent can't be attached again; detaching it again changes nothing, and a session that was never a subagent is refused. The chat menu's **Detach from parent…** does the same ([subagents](/platform/workspace-chats#order-paging-and-subagents)).
 
+### Drafts
+
+A draft is a message saved in a chat instead of sent: you see it as a chip above the chat input, where you read it, edit it, send it or discard it ([Drafts](/platform/workspace-chats#drafts)). Agents save drafts for you with these commands, and so can you. Nothing runs until you send a draft from the chat, and only you send one: once sent, it is your message.
+
+```bash
+otti session draft --prompt-file - SESSION_ID <<'EOF'
+Add the retry to the importer, then run the import tests.
+EOF
+otti session drafts SESSION_ID
+otti session draft --replace DRAFT_ID SESSION_ID "Add the retry to the importer only"
+otti session draft --discard DRAFT_ID SESSION_ID
+otti -p my-app session start --worker laptop --worktree main --draft "Look into the flaky login test"
+```
+
+- `session draft` saves a new draft and prints its ID. Its text is read as `session prompt` reads a prompt: its words, `-` for stdin, or `--prompt-file`; put text with code, `$` or backticks on stdin from a heredoc with a quoted delimiter, as above. `--model`, `--effort` and `--provider` choose the model it is sent with, as for `session prompt` (an effort alone: the model the chat runs on now, at that effort), and `--worker` the worker it is sent to; without them it is sent with the chat's model and worker. A draft from `otti` carries text only: file references in its text work as in a prompt.
+- `--replace DRAFT_ID` saves a new version of a draft over the one it reads first, keeping its model, worker and files unless you name others; a change made meanwhile is refused, never overwritten. `--discard DRAFT_ID` withdraws a draft.
+- `session drafts` lists a chat's drafts, newest first: each one's ID, who saved it and when, the model and worker it names and its first line.
+- `session start --draft`, with a project or with `--workspace`, creates the session with its prompt as its draft instead of sending it, so the new chat waits for you; it is named after the draft. It can't be combined with `--follow`, `--tools` or a schedule, and an `--effort` needs its `--model`.
+
+An agent replaces or withdraws only the drafts it saved, and only until you change them: your change makes a draft yours. A chat holds up to 50 drafts of at most 256,000 characters each. A call whose outcome is unknown prints the draft's request ID: check `session drafts`, then repeat the identical command with `--request-id`, which saves the draft once. In `@octomerge/api`, `client.sessions.drafts`, `saveDraft` and `discardDraft` do the same ([API client](/cli/api-client)).
+
 ### Stop and continue choices
 
 Where stopping or continuing a session can mean more than one thing, the command says which with a flag, as the chat's popovers ask it ([stopping a chat](/platform/workspace-chats)). Nothing is chosen by default: a command that leaves a choice open is refused, nothing stops, moves or is sent, and the refusal names the flags and the sessions they concern. `otti session status SESSION_ID` says which flags a Stop and a continuation of the session need (`choices` with `--json`), and that you paused it quietly when you did. A session stopped while it asks you something reads `stopped`, its question or environment request still open: answering it, or dismissing it without `--quiet`, continues it, so its status lists `--group` there too when it was stopped together with others.
@@ -692,4 +713,4 @@ The credential has no expiry of its own. It works for as long as its chat exists
 
 What an agent does stays marked as the agent's: a chat it messages sees its chat and worker as the sender, and when it answers another agent's questions or environment request, the asking agent and the chat say which agent answered ([when the agent asks you something](/platform/workspace-chats#when-the-agent-asks-you-something)).
 
-A few things only the chat page does, and no `otti` command: drafts, queued messages, a chat's context and notification setting, the files you attach or delete in the composer, and your chat tags and which chats you have seen. Agents can't change them. An MCP server's request for your input is answered only in the chat, and revealing a provider's saved header and signing in to an MCP server need your browser.
+A few things only the chat page does, and no `otti` command: sending a draft, queued messages, a chat's context and notification setting, the files you attach or delete in the composer, and your chat tags and which chats you have seen. Agents can't change them. An MCP server's request for your input is answered only in the chat, and revealing a provider's saved header and signing in to an MCP server need your browser.
