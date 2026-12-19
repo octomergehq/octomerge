@@ -167,6 +167,6 @@ otti account workers list
 
 To inspect logs on the remote host, run `ssh "$SSH_HOST" 'journalctl -u otti-worker -n 50 --no-pager'` (or add `--user` for a user service).
 
-## Disconnect or retire a machine
+## Shut down or retire a machine
 
-While the worker is still connected, remove it with **Remove…** in its settings (or its **⋯** menu in **Settings → Workers**), or `otti account workers remove <label>`: it publishes its changes, stops for good and deletes its files on the machine (keep them with the dialog's checkbox, or `--keep-files`). Then stop and disable the service (`sudo systemctl disable --now otti-worker` on Linux, or `launchctl bootout gui/$(id -u)/dev.octomerge.worker` on macOS, with your LaunchAgent's label if you gave it another), which would otherwise keep trying to start it. To only sign it out and keep it listed, use **Disconnect** instead.
+While the worker is still connected, open **Shut down or remove…** in its settings (or its **⋯** menu in **Settings → Workers**). **Remove it**, or `otti account workers remove <label>`, publishes its changes, stops it for good and deletes its files on the machine (keep them with the form's checkbox, or `--keep-files`). Then stop and disable the service (`sudo systemctl disable --now otti-worker` on Linux, or `launchctl bootout gui/$(id -u)/dev.octomerge.worker` on macOS, with your LaunchAgent's label if you gave it another): a systemd unit set up as above leaves the worker stopped, but launchd starts it again, and it connects again if you kept its sign-in. To only stop it and keep it listed, choose **Shut it down** instead (`otti account workers shutdown <label>`); to sign the machine out as well, choose that in the form's sign-in section.
