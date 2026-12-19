@@ -138,4 +138,4 @@ ssh otti@<server-ip> 'journalctl -u otti-worker -n 50 --no-pager'
 
 ## Delete the server
 
-Let agents finish, then remove the worker while it is still connected (**Remove…** in its settings, or `otti account workers remove <label> --keep-files`): it publishes its local changes, stops, leaves your lists and loses its sign-in. Then delete the VM in your cloud provider's CLI or console.
+Let agents finish, then remove the worker while it is still connected (**Shut down or remove…** in its settings, then **Remove it**, or `otti account workers remove <label> --keep-files`): it publishes its local changes, stops, leaves your lists and loses its sign-in. Then delete the VM in your cloud provider's CLI or console.
