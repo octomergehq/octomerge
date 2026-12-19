@@ -235,7 +235,7 @@ When the worker stops, its log says who asked, as far as the worker can tell. A 
 
 ## Where the worker keeps its state
 
-A worker keeps its state, your checkouts among it, in its root: `--root`, else `OTTI_WORKER_ROOT`, else `~/.local/share/otti`. Each worker that uses a root has a directory of its own there, under `personal/`, and its workspace, the directory agents know as `OTTI_ROOT`, is in that directory's `workspace/`, named after the server's installation. A root that is a symbolic link is used where the link leads.
+A worker keeps its state, your checkouts among it, in its root: `--root`, else `OTTI_WORKER_ROOT`, else `~/.local/share/otti`. It keeps the output of the commands it runs only until Octomerge has it: it copies an agent's command's output to Octomerge when the command ends and deletes its own copy a day later, and deletes a terminal's output seven days after the terminal ended ([Command output](/platform/persistence#command-output)). Each worker that uses a root has a directory of its own there, under `personal/`, and its workspace, the directory agents know as `OTTI_ROOT`, is in that directory's `workspace/`, named after the server's installation. A root that is a symbolic link is used where the link leads.
 
 ### Moving the worker root
 
