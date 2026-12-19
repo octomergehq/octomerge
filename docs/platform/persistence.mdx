@@ -10,7 +10,8 @@ Conversations, accepted input, and tool results live in the installation databas
 | Conversations and accepted input | Installation database; the history of conversations idle for a while, in installation asset storage |
 | Conversation search index: messages, tool calls and errors, secrets redacted ([`otti search`](/cli/otti#search-conversations) and the [Search](/platform/workspace-chats#search-your-sessions) page) | Installation database, erased with its conversation |
 | Published project content | Canonical storage service |
-| Current working files and command output | Conversation workspace and keeper |
+| Current working files, and the output of commands that still run | Conversation workspace and keeper, on your worker |
+| Output of agents' commands that ended | Installation database, erased with its conversation ([Command output](#command-output)) |
 | Saved attachments | Installation asset storage |
 | Private command credential files | Keeper-managed temporary files |
 | Application databases and external volumes | Your deployment destination |
@@ -26,6 +27,12 @@ If Octomerge is recovered from a backup, it goes back to an earlier point, and w
 Work your workers hold isn't lost: a worker that had newer files or commits than that point publishes them again on top of the recovered workspace, and a branch made after that point, which the recovery lost, stays on that worker as it is, with a note in `otti workspace status` that says how to bring it back ([Workspace status](/cli/otti#workspace-status-and-synchronization)).
 
 Workspace synchronization keeps the workspace's current files, not earlier versions of them, and is not a backup of every external database or arbitrary host file. Commit what you want to keep to a project's history. Installation operators must retain independent database and storage backups and account for new writes before restoring an earlier snapshot.
+
+## Command output
+
+When an agent's command ends, its worker copies the command's output to Octomerge, with how it ended. From then on Octomerge shows that output wherever you read it: the chat's **Commands**, `otti ps inspect` and `otti ps log`, the agent's own reads, and teammates reading a shared session. It shows even when the worker is offline, and a chat lists its finished commands however long ago they ended. Octomerge keeps it, compressed and encrypted, until you delete the conversation, and it counts toward your [storage](/platform/usage#conversations) as part of the conversation, at the size the command wrote it. Octomerge keeps at most the last 64 MiB of each command's output, as a worker does.
+
+The worker deletes its own copy of the output, and its records of the command, a day after Octomerge has it. The output of your own terminals (the **Shell** page and `otti shell`) isn't copied: the worker deletes it seven days after the terminal ended. While your storage is full, the output of commands that end waits on the worker, which deletes none of it, and is copied once there is room again. A worker that was offline copies what it holds when it reconnects, and deletes what belonged to conversations you deleted in the meantime. Output your workers kept from before Octomerge kept command output is copied too, newest first, but only while your storage stays below 80% of its limit; what doesn't fit stays on the worker.
 
 ## Deleted data and backups
 
