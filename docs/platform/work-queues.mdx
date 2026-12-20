@@ -7,6 +7,12 @@ When several sessions need the same thing one at a time, such as a deployment, a
 
 Nothing moves a queue by itself: no timer, lease or outcome ends a job. Agents drive it with `otti` in their shell, and you can use it from your terminal and see it in the web app.
 
+## When to use a queue
+
+A queue is for orchestrating several big tasks, across sessions, that compete for one shared thing or must follow each other: for example a series of changes that each deploy to the same environment, or work that needs the same machine.
+
+It isn't a tool for ordinary sequencing within one task. There, the agent does the next step itself, waits for its own command or subagent, or messages the other session directly with `otti session prompt`. Nothing uses a queue by itself: a queue is used only when you or an agent add a job to it, and agents aren't told to reach for one by default.
+
 ## Create a queue
 
 ```bash
