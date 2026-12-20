@@ -114,6 +114,12 @@ otti-macos-vm stop otti-macos
 
 `run` is an alias for `start`.
 
+Closing the VM's window, or quitting the app, pauses the VM and saves its state, and the next `start` resumes macOS in the VM where it was. `otti-macos-vm stop` shuts down macOS in the VM instead, and the next `start` starts it up again.
+
+- macOS can read a VM's saved state only while the Mac is unlocked. A VM started on a locked Mac waits, and resumes once you unlock the Mac; meanwhile `otti-macos-vm status` shows it as `waiting for unlock`. Closing its window or running `otti-macos-vm stop` while it waits keeps its saved state.
+- If the saved state can't be restored, for example after a macOS update, the window says why, and macOS in the VM starts up again, as after a power cut.
+- If the state can't be saved when you close the window, for example because the disk is full, the window says why and offers to shut down macOS in the VM instead.
+
 ## Update
 
 Update the host-side VM CLI with npm:
@@ -123,6 +129,8 @@ npm install -g @octomerge/otti-macos-vm@latest --registry https://npm.octomerge.
 ```
 
 This installs a new versioned native runner. Your VMs keep their disks and settings; VMs created by earlier versions move to the current folder the first time you run the new version ([below](#vms-from-earlier-versions)).
+
+Versions of `otti-macos-vm` before 0.0.199 couldn't resume a VM from its saved state. After the update, a VM whose window such a version closed starts up again once, as after a power cut, and resumes from then on. To avoid that, shut down macOS in your VMs before you update.
 
 Inside the guest, the worker updates itself: it downloads each Octomerge release in the background and switches to it without closing the window. The worker window of a VM set up with a current `otti-macos-vm` also passes `--auto-update`, which turns updates back on at each login if they were turned off from another terminal.
 
