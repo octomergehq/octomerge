@@ -122,15 +122,29 @@ Update the host-side VM CLI with npm:
 npm install -g @octomerge/otti-macos-vm@latest --registry https://npm.octomerge.dev
 ```
 
-This installs a new versioned native runner without modifying existing VM bundles.
-
-A VM created by an earlier version keeps the names it was created with. Its default name was `r5d-macos`, so give that name in commands, such as `otti-macos-vm start r5d-macos`. In the VM, its setup folder is **My Shared Files → r5d Setup**, with **Install r5d.command** and `grant-agent-access.sh`.
+This installs a new versioned native runner. Your VMs keep their disks and settings; VMs created by earlier versions move to the current folder the first time you run the new version ([below](#vms-from-earlier-versions)).
 
 Inside the guest, the worker updates itself: it downloads each Octomerge release in the background and switches to it without closing the window. The worker window of a VM set up with a current `otti-macos-vm` also passes `--auto-update`, which turns updates back on at each login if they were turned off from another terminal.
+
+### VMs from earlier versions
+
+Earlier versions of `otti-macos-vm` kept VMs in another folder and gave them the setup folder **r5d Setup**. The first command of the current version moves every VM to `~/Library/Application Support/Octomerge/macos-vms`. It renames each VM rather than copying it, so the move takes no time or extra space.
+
+- A VM that an earlier version still runs stays where it is: close its window, then run any `otti-macos-vm` command to move it. Until then, commands that name the VM say why it hasn't moved, and `otti-macos-vm list` shows it as `not moved`.
+- A moved VM keeps its name. The default name of earlier versions was `r5d-macos`, so give that name in commands, such as `otti-macos-vm start r5d-macos`.
+
+A moved VM's setup folder becomes **My Shared Files → Octomerge Setup**:
+
+- If you never ran the earlier installer in that VM, open **Install Octomerge.command** there, as in a new VM.
+- If you did, open **Update Earlier Setup.command** there once instead. It renames what the earlier installer set up in the VM: its folders in `~/Library`, the login item that opens the worker's window, and the `sudo` rule of [full access](#give-agents-full-access). Then it asks you to stop the worker: press Control-C in the worker's window and close that window. It installs the CLIs again, moves the worker's state to its current folder, and opens the worker's window again. If it stops part way, run it again; the VM keeps working in the meantime.
 
 ## Credential rotation and rebooting
 
 Updated account credentials apply to newly started commands. Existing commands retain their original environment. Before shutting down the VM, stop its active conversations and commands; a server deployment alone does not require restarting it.
+
+## Where VMs are stored
+
+Each VM is a folder, `~/Library/Application Support/Octomerge/macos-vms/<name>.ottivm`, with its disk. Restore images that an installation downloads from Apple are cached in `~/Library/Caches/dev.octomerge.macos-vm` while it needs them, or longer with `create --keep-ipsw`; `otti-macos-vm cache prune` removes them.
 
 ## Remove a VM
 
