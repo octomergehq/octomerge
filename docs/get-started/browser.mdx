@@ -94,15 +94,16 @@ Each browser in the menu, the chat's own included, has a cog. It appears when yo
 
   Nothing blocks a browser you shut down or removed from connecting again: a service that restarts it whatever its exit code (launchd's `KeepAlive`, the [browser container](/get-started/browser-container)'s restart policy) starts it again, and with its sign-in kept it connects. Stop that service too.
 
-You can also list browsers, choose the default and remove an offline browser from the CLI (`forget`):
+You can also list browsers, choose the default, and shut down or remove a browser from the CLI:
 
 ```bash
 otti account browsers list
 otti account browsers default <label-or-id>
-otti account browsers forget <label-or-id> [--default <label-or-id>] [--sign-out-machine | --keep-sign-in]
+otti account browsers shutdown <label-or-id> [--sign-out | --sign-out-machine]
+otti account browsers remove <label-or-id> [--default <label-or-id>] [--sign-out-machine | --keep-sign-in]
 ```
 
-Each line shows the browser's resource ID, whether it is your default (and, when an agent runs the command, whether its chat uses it), its connection state, the `otti-browser` version and source revision it runs, its automatic update setting, its label and its host. `--json` includes connection and host details and the Chrome version. `forget` works once the browser is offline (at most 45 seconds after its last check-in). Forgetting your default browser needs `--default`, naming the browser that becomes the default, unless it is your only one. Like **Forget** in the browser's settings, it also takes Browser access away from the browser's sign-in, so `otti` and anything else on that computer stay signed in; a sign-in nothing else uses is revoked. `--sign-out-machine` revokes the sign-in instead, and `--keep-sign-in` leaves it as it is.
+Each line shows the browser's resource ID, whether it is your default (and, when an agent runs the command, whether its chat uses it), its connection state, the `otti-browser` version and source revision it runs, its automatic update setting, its label and its host. `--json` includes connection and host details and the Chrome version. `shutdown` and `remove` do what **Shut it down** and **Remove it** in the browser's settings do, and wait until a connected browser has stopped. `shutdown` keeps the browser's sign-in unless you add `--sign-out`, which takes away only Browser access once it stopped, or `--sign-out-machine`, which revokes the sign-in. `remove` takes an offline browser too. Removing your default browser needs `--default`, naming the browser that becomes the default, unless it is your only one. It takes Browser access away from the browser's sign-in, so `otti` and anything else on that computer stay signed in; a sign-in nothing else uses is revoked. `--sign-out-machine` revokes the sign-in instead, and `--keep-sign-in` leaves it as it is. See [Account browsers](/cli/otti#account-browsers).
 
 There is **no automatic failover**: if a chat's browser disconnects, reconnect it or switch the chat to another browser. Switching affects the chat's new browser actions only. Already-started actions remain on their original browser; switching does not cancel or replay them, and other chats keep their browsers. After switching, have the agent list tabs and read the page again before continuing. Port forwards remain attached to the browser they were made on and are listed together in **Settings → Browser**.
 
