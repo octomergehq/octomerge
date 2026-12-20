@@ -48,7 +48,7 @@ A job added to a free queue is in progress at once. An agent that adds its own j
 Otherwise the job waits. When the job in progress is marked done, the queue goes to the first waiting job whose session can take work:
 
 - **A job that wakes a session:** the session gets a notice with the wake reason `queue_turn`. It names the job, its note and the message, says that the session holds the queue until the job is marked done, and gives the commands to mark the job done and to renew its lease. It ends the agent's `wait`, starts a run if the session is idle, or is read at the agent's next step.
-- **A job that starts a session:** the session starts from the job's prompt and then gets the same notice.
+- **A job that starts a session:** the session starts with the job's prompt, followed in the same first message by the same note, so its first turn knows which job it holds.
 
 A job whose session is stopped or archived, or whose worker is offline, keeps its place, and the jobs behind it go first meanwhile. It goes once it can, when the queue is free again. A job that can never go is removed, and whoever added it is told: its session was deleted, or the project, worktree or worker it starts a session on is gone.
 
