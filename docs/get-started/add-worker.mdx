@@ -254,18 +254,36 @@ A worker keeps its state, your checkouts among it, in its root: `--root`, else `
    otti-worker move --to /var/lib/otti
    ```
 
-   For a worker started with `--root`, add the same `--root`; the move reads `OTTI_WORKER_ROOT` too. The directory you move to must not exist yet, or be an empty directory of yours. One you may not create, such as `/var/lib/otti`, has to be made first, empty and owned by the worker's user, for example with `sudo install -d -o $USER -m 700 /var/lib/otti`. If the move stops part way, run the command it prints until the move finishes.
+   For a worker started with `--root`, add the same `--root`; the move reads `OTTI_WORKER_ROOT` too. The directory you move to must not exist yet, or be an empty directory of yours, or another worker root of yours: then the state of each worker moves into it, beside the workers already there, and the move refuses a worker that has state in both. One you may not create, such as `/var/lib/otti`, has to be made first, empty and owned by the worker's user, for example with `sudo install -d -o $USER -m 700 /var/lib/otti`. If the move stops part way, run the command it prints until the move finishes.
 4. Change what the move printed in the worker's service, if anything, then enable and start the service again, or start the worker. It connects as the same worker.
 
 The move renames, so every file stays as it was, and it leaves a link at every old name. Through them, a service that still names the old path and absolute paths in agents' notes and in history keep working, so keep the links. It updates the paths the worker recorded, such as each checkout's Git files, and checks them.
 
-It refuses, changing nothing, while the worker, its life vest, its keeper or another move of the same root still runs, and says what else is in the way, such as a directory on another file system or mount, or a root that is itself a mount point. A root that also holds the state of another worker whose automatic updates chose a release that can't start on a moved root, such as one you no longer use, is refused too: the message names that state, and says to let that worker update first or, for a leftover, gives the `mv` that moves it out of the root.
+It refuses, changing nothing, while the worker, its life vest, its keeper or another move of the same root still runs, and says what else is in the way, such as a directory on another file system or mount, or a root that is itself a mount point. On a machine set up by an earlier release, the same command also moves the sign-in and the browser's state ([Moving a machine to the current paths](#moving-a-machine-to-the-current-paths)). A root that also holds the state of another worker whose automatic updates chose a release that can't start on a moved root, such as one you no longer use, is refused too: the message names that state, and says to let that worker update first or, for a leftover, gives the `mv` that moves it out of the root.
 
 Last, the move prints every line that names the old path in the machine's systemd units, their `*.conf` drop-ins and its LaunchAgents, with what the line becomes: in a unit, such as `--root`, `--config` or `WorkingDirectory=`; in a LaunchAgent, those of its `ProgramArguments` and `WorkingDirectory`. A worker that starts without `--root` still finds its moved state through the link at its default root; the move says to add `--root` with the new directory, so that it no longer depends on the link.
 
 `otti-worker move --help` shows its options and its exit codes: 0 when it moved, 1 when it refused and changed nothing, 2 when its options are wrong, and 3 when it stopped part way, or moved but left records the worker refuses, which it names. A move that stopped part way prints the command that finishes it, and when nothing of the worker's state is left at the old path, it says not to start the worker, and to keep its service from starting, until then. A worker doesn't start on a root whose move didn't finish (exit code 78), and names the same command. If the move left records the worker refuses, move it back to start the worker as it was before.
 
 To move back, stop the worker and keep it from starting, as for the move, then move it to the old path, where the link is, such as `otti-worker move --to ~/.local/share/otti --root /var/lib/otti`. The links go, and a directory that was made for the worker, such as `/var/lib/otti`, is left empty. Then put back what you changed in the service, and enable and start it again.
+
+### Moving a machine to the current paths
+
+A machine whose clients an earlier release set up keeps their state where that release put it: the worker root, the sign-in that `otti`, `otti-worker` and `otti-browser` share, and the browser's state. A worker's or a browser's details in **Settings → Workers** and **Settings → Browser** show, under **Paths**, which of its paths still have earlier names, and whether the command that started it is from an earlier release. One command moves all of it to the current paths, `~/.local/share/otti`, `~/.config/otti/config.json` and `~/.local/share/otti-browser`, and every worker and browser keeps its identity, its chats, its checkouts and its Chrome sign-ins:
+
+1. Install the CLIs again, with the install command **Settings → Workers** shows (and **Settings → Browser** for a machine that runs a browser), so that every command on the machine knows the current paths. A service that starts the CLIs from another install must start the new one.
+2. Pick a quiet moment, then stop every client of the machine: its workers and remotes, its browser with the Chrome it opened, any `otti` command that still runs, and Otti Desktop. Keep their services from starting until the move is done ([Run the worker as a service](/get-started/worker-service#moving-the-worker-root)).
+3. As the user the clients run as, see what the move would do, then move:
+
+   ```bash
+   otti-worker move --to ~/.local/share/otti --dry-run
+   otti-worker move --to ~/.local/share/otti
+   ```
+
+   For a worker started with `--root`, add the same `--root`, and name the directory it moves to. When `~/.local/share/otti` already holds another worker, the state of the earlier root's workers moves in beside it.
+4. Change what the move printed in the services, if anything, then start the clients again. Each connects as before, and its **Paths** show the current names.
+
+The move refuses, changing nothing, while a client of the machine still runs, and while a command installed on the machine is from a release that doesn't know the current paths: it names each one, with the command that installs the current CLIs. The sign-in moves without a link, so every client reads it at its new path; the worker root and the browser's state leave a link at their old paths, through which old paths keep working. To move back, stop the clients again and move to the worker root's old path, which the move printed: the sign-in and the browser's state go back with it.
 
 ## The life vest
 
