@@ -115,7 +115,7 @@ otti schedule remove SCHEDULE_ID
 
 Choose exactly one of `--delay`, `--schedule`, or `--cron`. Delays are positive integers with `s`, `m`, `h`, or `d` units (1 second–365 days). One-off timestamps must include `Z` or an explicit UTC offset; the server validates the absolute timestamp and requires it to be in the future. Cron uses five numeric fields (minute, hour, day, month, weekday), with wildcards, lists, ranges and steps; names, macros and seconds fields are unsupported. When both day-of-month and weekday are restricted, either matching day satisfies the schedule (OR); a wildcard-bearing day field uses AND. `--timezone` is only for cron and accepts an IANA zone; the default is UTC. A spring-forward missing local minute is skipped; a fall-back repeated minute runs only once.
 
-Scheduling requires an existing `--worktree`; `--new-worktree`, `--follow`/`--watch`/`-f`, and `--tools` are rejected. Explicit `--parent-session` is supported. Use `--request-id <UUID>` on session start to retain a creation identity. After an uncertain response, retry the identical command with the same request ID; start and schedule errors print the generated ID if you did not supply one. Do not generate a new ID for that retry. The creation process can exit immediately: schedules are persisted and dispatched by the server, not your terminal.
+Scheduling requires an existing `--worktree`; `--new-worktree`, `--follow`/`--watch`/`-f`, and `--tools` are rejected. To start a session when it's a job's turn in a [work queue](/platform/work-queues) instead of at a time, use `--queue QUEUE --note TEXT` in place of the timing flag. Explicit `--parent-session` is supported. Use `--request-id <UUID>` on session start to retain a creation identity. After an uncertain response, retry the identical command with the same request ID; start and schedule errors print the generated ID if you did not supply one. Do not generate a new ID for that retry. The creation process can exit immediately: schedules are persisted and dispatched by the server, not your terminal.
 
 Offline workers and transient pre-launch failures retry approximately every minute, for at most 24 hours from the occurrence's due time. Revoked/replaced worker enrollments, deleted/replaced worktrees, lost project access, or a deleted explicit parent permanently fail the schedule; recreate it with a valid target. Prompts are limited to 120 KB of JSON-encoded text. Missed cron occurrences within the 24-hour retry window coalesce into one run, followed by the next future occurrence. A stale cron occurrence older than 24 hours is skipped without launching a session, and advances to the next future occurrence. While its prior session is unfinished (working, queued, stopping, recovering, paused, or waiting for a timer, an event, its model provider or your answer), an occurrence is skipped, not queued; its last result names that session and what it is doing, for example `skipped_overlap: previous session SESSION_ID is waiting for your answer`. A prior session that completed or was stopped doesn't hold the schedule back, also one stopped while it asked you something, and even when notices reach it after its Stop, such as a command that exits or a subagent that finishes: they wait for that session's next run, which starts only when you continue it. Each successful occurrence creates a fresh session using the saved prompt, worker and worktree, on the model and effort the schedule saved. A schedule created with `--model` saves that model (resolved when you create it, on its provider); without one, each occurrence runs on the branch's default model at that time, at the `--effort` you gave when that model takes it. `completed` on a one-off schedule means the prompt was accepted, not that its task succeeded: inspect the linked session for execution errors, including an unavailable worker checkout.
 
@@ -489,6 +489,24 @@ otti -s SESSION_ID session claims
 ```
 
 A claim gives one session a named topic on a project branch until it releases the claim or the claim expires; other sessions that try to take it are told who holds it. Agents use claims to take turns, for example before writing in another branch's checkout (`checkout`). See [Coordination claims](/platform/claims) for expiry, `--notify`, the implicit `checkout` hold and shared host resources.
+
+## Work queues
+
+```bash
+otti queue create release --note "Production and staging"
+otti queue add release --note "Deploy the API change"
+otti -s SESSION_ID queue add release --note "Check staging" "Staging runs the change: run the checks"
+otti -p my-project session start --worker laptop --worktree main --queue release --note "Smoke test" "Run the smoke tests"
+otti queue list
+otti queue done 'release#4' --note "Deployed and checked"
+otti queue renew 'release#5' --ttl 30m
+otti queue move 'release#7' --to-front
+otti queue remove 'release#8' --reason "No longer needed"
+otti queue show 'release#7'
+otti queue delete release
+```
+
+A work queue lets sessions take turns at something they share. A job wakes a session (`queue add`, for the acting session or the one `-s` names, with an optional message) or starts one (`session start --queue`) when it's its turn. One job at a time is in progress; marking it done hands the queue at once to the next job whose session can take work. A lease only tells: when it runs out, the holder and whoever added the job are told, and the queue stays held. Every command takes `--json`. See [Work queues](/platform/work-queues) for turns, leases, the web app's **Queued jobs** page and limits.
 
 ## Share with a team and show work items
 
