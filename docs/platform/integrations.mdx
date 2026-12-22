@@ -19,7 +19,7 @@ Octomerge's GitHub App answers commands in issues and pull requests with launch 
 
 That's all the setup asks. Whether and how a session is shared with the team is decided in Octomerge's dialog, each time someone starts one from a link.
 
-To change the team later, open [r5d-github.r5d.app/setup](https://r5d-github.r5d.app/setup).
+To change the team later, open [github.octomerge.dev/setup](https://github.octomerge.dev/setup).
 
 ### Start work from an issue or a pull request
 
@@ -36,15 +36,15 @@ Only the repository's owner, members and collaborators can use the commands; the
 You can also put a link by hand in a comment, a template or anywhere else:
 
 ```text
-https://r5d-github.r5d.app/launch?repo=acme/api&issue=42
-https://r5d-github.r5d.app/launch?repo=acme/api&pr=7
+https://github.octomerge.dev/launch?repo=acme/api&issue=42
+https://github.octomerge.dev/launch?repo=acme/api&pr=7
 ```
 
 The app reads the issue when you open the link, so the snapshot is always current. For a private repository, it first asks you to sign in with GitHub, and opens Octomerge only when GitHub confirms that you can read the repository.
 
 ### Follow the work on GitHub
 
-While a session is shared with the team, the issue or pull request it works on has a comment from the app with its status: starting, running, waiting for input, finished, failed or stopped. A session that isn't shared with the installation's team gets no comment. The comment is edited as the status changes, and links the read-only session page and the branch's team page for the team's members. When the share is revoked, the comment says so and stops changing.
+While a session is shared with the team, the issue or pull request it works on has a comment from the app with its status: not started, running, waiting for input, finished, failed or stopped. A session that isn't shared with the installation's team gets no comment. The comment is edited as the status changes, and links the read-only session page and the branch's team page for the team's members. When the share is revoked, the comment says so and stops changing.
 
 The app finds the sessions by their work items' URLs, so this also works for a session that wasn't started from the app: an agent can show an issue on its session with `otti session work-items add --url https://github.com/acme/api/issues/42 --label acme/api#42 …` ([work items](/platform/launch-links#work-items-on-sessions)), and once the session is shared with the team, the issue gets its comment.
 
@@ -52,7 +52,7 @@ When a pull request is opened for a shared branch, the app comments on it once w
 
 ## Threadline
 
-[Threadline](https://github.com/ricsam/issue-tracker) has an Octomerge plugin (its ID, in Threadline's CLI and MCP tools, is `r5d`).
+[Threadline](https://github.com/ricsam/issue-tracker) has an Octomerge plugin (`threadline plugin otti` in Threadline's CLI).
 
 1. A Threadline administrator enables it in Threadline's workspace settings (**Plugins**), with Octomerge's address, the team's URL name and a team API key, what to share, and for each Threadline project the git remote and default branch it works on.
 2. **Implement with Octomerge** on an issue opens Octomerge's dialog with the project's repository, a new branch `issue/<number>-<title>`, the issue with its description and comments as a snapshot, and the team share.
@@ -65,7 +65,7 @@ Threadline also has an MCP endpoint for agents, so they can read an issue and it
 A session you didn't start from Threadline can show on an issue too. Ask its agent to work on the issue; with Threadline's MCP server it links its own session:
 
 1. It shares its session with the team the plugin follows: `otti share session --team <team>`.
-2. It calls Threadline's MCP tool `r5d_link_add` with the issue's number and its session's ID.
-3. It shows the issue on its session with the work item `r5d_link_add` returns: `otti session work-items add --url <url> --label <label> --short-label <short label> --title <title> --icon <icon>`.
+2. It calls Threadline's MCP tool `otti_link_add` with the issue's number and its session's ID.
+3. It shows the issue on its session with the work item `otti_link_add` returns: `otti session work-items add --url <url> --label <label> --short-label <short label> --title <title> --icon <icon>`.
 
 The issue then shows a badge for the session and its subagents, and the session shows the issue, for example `!358`. Your [account instructions](/platform/agent-instructions-and-skills) can tell agents to do this whenever you ask them to work on a Threadline issue.

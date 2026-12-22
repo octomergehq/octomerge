@@ -8,6 +8,20 @@
     "light": "#22D3EE",
     "dark": "#0E7490"
   },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "navbar": {
+    "links": [
+      {
+        "label": "Community",
+        "href": "https://octomerge.dev/discord",
+        "icon": "discord"
+      }
+    ]
+  },
   "navigation": {
     "tabs": [
       {
@@ -18,16 +32,20 @@
             "group": "Get started",
             "pages": [
               "index",
+              "get-started/agentic-setup",
               "get-started/sign-in",
+              "get-started/desktop",
               "get-started/add-worker",
               "get-started/worker-service",
               "get-started/worker-container",
               "get-started/cloud-server",
               "get-started/add-remote",
+              "get-started/windows-worker",
               "get-started/macos-worker",
               "get-started/browser",
               "get-started/browser-container",
-              "get-started/mcp-servers"
+              "get-started/mcp-servers",
+              "get-started/connect-apps"
             ]
           },
           {
@@ -41,16 +59,19 @@
             "group": "Platform",
             "pages": [
               "platform/shell-environment",
-              "platform/deploy-targets",
               "platform/git-remotes",
               "platform/workspace-chats",
               "platform/archiving",
               "platform/usage",
               "platform/open-llm-router",
+              "platform/your-agents",
+              "platform/open-source",
               "platform/claims",
+              "platform/work-queues",
               "platform/agent-instructions-and-skills",
               "platform/launch-links",
               "platform/teams",
+              "platform/publish-chats",
               "platform/integrations",
               "platform/persistence",
               "platform/artifact-storage",
@@ -69,7 +90,11 @@
             "group": "Guides",
             "root": "guides/index",
             "pages": [
-              "guides/boat-dev-worker"
+              "guides/hetzner-vps-worker",
+              "guides/existing-machine-worker",
+              "guides/beam-cloud-worker",
+              "guides/boat-dev-worker",
+              "guides/gcp-worker"
             ]
           }
         ]
@@ -80,6 +105,10 @@
     {
       "source": "/cli/r5dctl",
       "destination": "/cli/otti"
+    },
+    {
+      "source": "/platform/deploy-targets",
+      "destination": "/platform/shell-environment"
     }
   ]
 }

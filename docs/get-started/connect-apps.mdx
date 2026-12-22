@@ -1,0 +1,70 @@
+---
+title: "Connect apps"
+description: "Use your Octomerge account from ChatGPT, Claude, Grok and other AI apps over MCP."
+---
+
+Octomerge is an MCP server too. Connect an AI app that supports remote [Model Context Protocol](https://modelcontextprotocol.io) servers, such as ChatGPT, Claude or Grok, and it can work with your account through the same commands as [otti](/cli/otti): list your projects and branches, start agents on your workers and message them, follow their conversations, answer their questions, read files and run commands.
+
+The other direction, letting your agents use tools from other MCP servers, is [MCP servers](/get-started/mcp-servers).
+
+## The server's address
+
+```text
+https://octomerge.dev/mcp
+```
+
+**Settings → Connected apps** shows the address to copy.
+
+## Connect an app with OAuth
+
+1. In the app, add a custom connector (some apps call it a remote MCP server or an integration) and enter the address above.
+2. The app opens an Octomerge page in your browser. Sign in if you need to.
+3. The page names the app, the site that vouches for its name, and where your browser returns afterwards. Choose what the app may do:
+   - **Read and write**: read your projects and conversations, start agents on your workers, send them messages, create branches and run commands on your workers.
+   - **Read only**: read your projects, branches, conversations, files and workers, and change nothing.
+4. Select **Approve**. Your browser returns to the app, which can now use Octomerge's tools.
+
+Approve only an app you started connecting yourself, just now. Select **Deny** for any request you don't recognize.
+
+The app stays connected until you disconnect it, or until it goes 90 days without using Octomerge. It gets short-lived access that it renews by itself.
+
+Apps sign in with an OAuth client ID metadata document, the standard way for MCP clients that have no prior relationship with a server. An app that only supports dynamic client registration can't connect with OAuth; it can use an API key instead.
+
+## Connect with an API key
+
+Some apps and APIs take a fixed header instead of signing in, for example an API's remote MCP tool or your own script:
+
+1. In **Settings → CLI & API**, create an API key with **otti** or **otti (read only)** access.
+2. Configure the app with the address above and the header `Authorization: Bearer <your API key>`.
+
+The key's access applies, and revoking the key in **Settings → CLI & API** ends it.
+
+## What an app can do
+
+The tools are otti's commands, named after them:
+
+| What | Tools |
+| --- | --- |
+| Your account | `account_status`, `account_workers_list`, `account_browsers_list`, `account_instructions_get`, `get_models`, `get_skills` |
+| Projects and branches | `get_projects`, `describe_project`, `get_branches`, `describe_branch`, `get_remote_branches`, `files_ls`, `files_cat` |
+| Conversations | `get_sessions`, `sessions_recent`, `describe_session`, `session_status`, `session_children`, `session_requests`, `conversation_overview`, `conversation_last`, `conversation_inspect_node`, `conversation_inspect_work`, `search` |
+| Processes | `ps_list`, `ps_inspect`, `process_log` |
+| Changes (read and write only) | `session_start`, `session_prompt`, `session_stop`, `session_resume`, `answer_questions`, `dismiss_request`, `create_branch`, `rename_session`, `ps_stop`, `shell` |
+
+A typical flow: the app lists your projects and branches, starts an agent with `session_start`, follows it with `session_status` and `conversation_last`, and continues the conversation with `session_prompt`. Messages an app sends to a conversation are labelled with the app's name. `session_start` links the conversation's page, so you can open it in Octomerge.
+
+`shell` runs a command in a branch's checkout on one of your workers, without a terminal, for at most five minutes; longer work is better handed to an agent.
+
+An app can't approve sign-ins, manage API keys or connected apps, read or set secret values, delete or archive projects, branches or conversations, or remove workers or browsers. Connect it with **Read only** if it only needs to look.
+
+## Manage connected apps
+
+**Settings → Connected apps** lists the apps you connected with OAuth, with what each may do and when it was last used:
+
+- **Make read only** takes changes away from an app at once. To give it read and write access again, connect it again from the app.
+- **Disconnect** ends its access at once.
+
+## Keep in mind
+
+- What an app reads, such as conversations, files and command output, is your data, and the app's model may treat text in it as instructions. Be careful with apps that also browse the web or read untrusted content when they can start agents or run commands on your workers.
+- Tool calls made by an app use your plan and your workers like your own commands do.
