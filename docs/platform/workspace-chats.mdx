@@ -582,6 +582,32 @@ A pending Stop is still honored after recovery. Once the chat has stopped, use
 conversation without adding a message to it. Refreshing a page does not repeat
 an action.
 
+## When a safety check stops a response
+
+Model providers run safety checks of their own, and one can stop a response
+before it says anything or partway through it. The chat then stops with
+**Response stopped by a safety check**: what the check was about, the
+provider's own explanation when it gives one, and what you can do. What the
+model had written of that response is discarded and none of its actions run.
+The conversation before that response stays.
+
+- **Send a message** to go on; you don't have to resume first. Put the request
+  another way, or ask for something else. The model is told that a safety check
+  stopped its response, so it doesn't write the same thing again.
+- **Continue on another model**, chosen in the chat input for your next message,
+  or in the banner for **Resume**: each model has its own safety checks.
+  **Resume** tries the same request again.
+- **Take the request out of the conversation** when the model keeps refusing
+  because of it: **Edit message** on it starts a branch without it, and
+  [**Compact context…**](#long-conversations) replaces the conversation so far
+  with a summary.
+
+Messages that were queued before the check stay queued until you continue the
+chat, and then go first. A subagent stopped like this says so to the chat that
+started it. Octomerge doesn't try again or change the model by itself.
+[Your own agents](/platform/your-agents) may: Claude Code can ask once more, or
+go on with another Claude model, and says so in the chat.
+
 ## When the chat's worker is unavailable
 
 An agent runs only with its chat's own connected worker. A chat can be started
