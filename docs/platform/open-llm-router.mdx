@@ -22,7 +22,7 @@ Approve within 10 minutes of choosing **Connect**, and finish the preview within
 ## What the preview shows
 
 - **Connected as**: the Open LLM Router account that approved.
-- **Models** that will be imported, each by its name, such as **Claude Opus 5.5**, and its ID, `claude-opus-5-5`, with the efforts it accepts and its default effort, its context window and output limit. Model menus show the name; agents and `otti` name the model by its ID.
+- **Models** that will be imported, each by its name, such as **Claude Opus 5.6**, and its ID, `claude-opus-5-6`, with the efforts it accepts and its default effort, its context window and output limit. Model menus show the name; agents and `otti` name the model by its ID.
 - **Not imported**: models Octomerge leaves out, with the reason.
 
 When none of the models can be imported, the preview says so and offers only **Cancel**, with **Manage in router** to open Open LLM Router. Connect again once it offers a model Octomerge can import.
@@ -36,7 +36,7 @@ The preview offers **Use *model* as my default** for the first model it imports,
 Each model ID belongs to one of your connections, so a chat, a default or an agent always names one model.
 
 - A second Open LLM Router connection, of another Open LLM Router account, can't import the IDs the first one does: its preview is refused until you delete one of them. Open LLM Router's model IDs can't be renamed.
-- When one of your own keys' connections uses one of these IDs, the preview names that connection and offers to rename the key's model, for example to `claude-opus-5-5-2`. The renamed model keeps sending its old ID to its provider, so it works as before; your defaults that chose it follow the new ID. **Finish** waits until no ID clashes. Nothing is renamed or dropped without your confirmation.
+- When one of your own keys' connections uses one of these IDs, the preview names that connection and offers to rename the key's model, for example to `claude-opus-5-6-2`. The renamed model keeps sending its old ID to its provider, so it works as before; your defaults that chose it follow the new ID. **Finish** waits until no ID clashes. Nothing is renamed or dropped without your confirmation.
 - A model ID you add to a connection yourself can't be one another connection uses either. The editor flags it as you type and offers a free ID.
 
 ## Manage the connection
@@ -52,7 +52,7 @@ The connection's base URL and headers belong to Open LLM Router, so it has no **
 
 ## Default efforts
 
-Open LLM Router gives each model a default effort, such as High. Under each model in **Open LLM Router…**, **Default effort** keeps **Open LLM Router's default**, shown with its value, or runs the model at one of its efforts you choose, for example `claude-opus-5-5` at **Max**. Your choice is saved at once: chats, agents, subagents and schedules that name the model without an effort run it at that effort from then on, and so does your default model ([Models and efforts](/#models-and-efforts)). Choose **Open LLM Router's default** again to go back.
+Open LLM Router gives each model a default effort, such as High. Under each model in **Open LLM Router…**, **Default effort** keeps **Open LLM Router's default**, shown with its value, or runs the model at one of its efforts you choose, for example `claude-opus-5-6` at **Max**. Your choice is saved at once: chats, agents, subagents and schedules that name the model without an effort run it at that effort from then on, and so does your default model ([Models and efforts](/#models-and-efforts)). Choose **Open LLM Router's default** again to go back.
 
 Your choices stay when you **Refresh** and **Apply changes**, and when you **Reconnect**. If Open LLM Router stops offering the effort you chose for a model, the model runs at Open LLM Router's default meanwhile, never fails over it, and the sheet says so; it runs at your choice again once Open LLM Router offers that effort again.
 
