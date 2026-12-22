@@ -1083,7 +1083,45 @@ Notifications**.
 
 Email requires an email sender configured for your installation. Without
 one, no email is sent, and agents are told that email is unavailable and tell
-you in the chat instead.
+you in the chat instead, unless the Octomerge app on your phone takes their
+notifications.
+
+## The iPhone app
+
+The Octomerge app for iPhone is Octomerge on your phone: it shows the same
+chats, **New chat**, Settings and everything else you use on octomerge.dev,
+and it notifies you on your phone. Your messages, pasted images and files, the
+`@` list and drafts work as they do on the web.
+
+Sign in from the app: it opens Octomerge's approval page in a sign-in sheet,
+signed in as you are in Safari (or you sign in there first), where you approve
+**Octomerge for iPhone**. Approving signs the app in as you, as your browser
+is. The app stays signed in while you use it; after 30 days without use, it
+asks you to approve again. If the sheet closes before you approve, the app
+shows a code to approve on another device instead.
+
+Tapping a notification opens its chat. Links to other sites open in Safari,
+and files you download open the share sheet.
+
+The phone is notified when:
+
+- an agent asks you something (questions, environment values, an MCP server
+  asking for your input), subagents too, 10 seconds after it was asked, unless
+  it was answered by then;
+- a task finishes in one of your top-level chats and you haven't looked at it
+  within 30 seconds, so a chat you watch on your computer sends nothing (or,
+  if you choose, only chats with **Notify me on completion**, or never);
+- an agent sends you a notification;
+- a chat stops without you stopping it.
+
+The app icon's badge counts your chats that need you: unseen, asking you
+something, or waiting for you after a stop.
+
+While a phone is notified of something, Octomerge doesn't also email it to you:
+turn off **Instead of email** for that phone to get both. Each phone's
+notifications are set under **Settings → Notifications → Phones**, in the app
+or in a browser, where **Remove and sign out** signs the app out and ends its
+notifications, as signing out in the app does.
 
 ## Session working memory
 
