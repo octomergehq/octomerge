@@ -67,6 +67,7 @@
               "platform/your-agents",
               "platform/open-source",
               "platform/claims",
+              "platform/work-queues",
               "platform/agent-instructions-and-skills",
               "platform/launch-links",
               "platform/teams",

@@ -116,9 +116,31 @@ otti-macos-vm stop otti-macos
 
 Closing the VM's window, or quitting the app, pauses the VM and saves its state, and the next `start` resumes macOS in the VM where it was. `otti-macos-vm stop` shuts down macOS in the VM instead, and the next `start` starts it up again.
 
-- macOS can read a VM's saved state only while the Mac is unlocked. A VM started on a locked Mac waits, and resumes once you unlock the Mac; meanwhile `otti-macos-vm status` shows it as `waiting for unlock`. Closing its window or running `otti-macos-vm stop` while it waits keeps its saved state.
+- macOS can read a VM's saved state only while the Mac is unlocked. A VM started on a locked Mac waits, and resumes once you unlock the Mac; meanwhile `otti-macos-vm status` shows it as `waiting for unlock`, and `otti-macos-vm kvm` commands say that it waits. Closing its window or running `otti-macos-vm stop` while it waits keeps its saved state.
 - If the saved state can't be restored, for example after a macOS update, the window says why, and macOS in the VM starts up again, as after a power cut.
 - If the state can't be saved when you close the window, for example because the disk is full, the window says why and offers to shut down macOS in the VM instead.
+
+## Use the VM's screen, keyboard and pointer
+
+`otti-macos-vm kvm` sees and uses a running VM the way a person at its window does: it takes screenshots, clicks, drags, scrolls, types and presses keys. It works from the first boot screen on, through Setup Assistant, the login window and any dialog, with nothing installed in the VM and no permission on your Mac. Scripts use it to drive the VM, and so do agents on a worker or remote of the same Mac: they take a screenshot, look at it, and click and type where they need to.
+
+```bash
+otti-macos-vm kvm screenshot --max-width 1280      # prints the PNG's path and size
+otti-macos-vm kvm click 640 410 --max-width 1280    # coordinates as the screenshot shows them
+otti-macos-vm kvm type "hello world"
+otti-macos-vm kvm key cmd+space
+otti-macos-vm kvm scroll 640 410 down
+```
+
+- `screenshot` saves the screen as a PNG, by default to a new file in the temporary folder, and prints where. `--out <file.png>` chooses the file, and `--out -` writes the PNG to standard output.
+- `click <x> <y>` takes `--button right` or `middle`, and `--count 2` for a double click. `move <x> <y>` moves the pointer and `drag <x1> <y1> <x2> <y2>` drags.
+- `scroll <x> <y> up|down|left|right [<steps>]` scrolls what is under the point, a line or so per step.
+- `type <text>` types with the keys of a U.S. keyboard, so the VM should use the U.S. or ABC layout. `type --stdin` reads the text from standard input, which keeps passwords out of your shell history.
+- `key <combination>...` presses keys such as `return`, `escape`, `tab`, `delete`, `cmd+space`, `cmd+shift+4` or `ctrl+c`.
+
+Coordinates are the screen's pixels from the top left. `--max-width` and `--max-height` scale screenshots down to fit and read the other commands' coordinates in the same scaled space, so give every command the same values. Every command takes `--name <name>` for a VM other than `otti-macos`, and `--json` for machine-readable output.
+
+The commands reach the VM through its runner on your Mac, which only your account can use; nothing listens on the network. A VM that an earlier version of `otti-macos-vm` started has no KVM until you stop it and start it again with the current version.
 
 ## Update
 

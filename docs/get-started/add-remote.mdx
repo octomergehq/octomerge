@@ -99,3 +99,7 @@ Just ask, for example: "Run `nvidia-smi` on gpu-box" or "Copy dist/model.onnx to
 ### Shell page
 
 The branch **Shell** page lists remotes in its worker menu, in their own section, and opens a shell on a remote only when you choose it there. A shell on a remote is your own terminal on that machine. It starts in the remote's working directory, not in a checkout of the branch, and on a remote with Full access or with your secrets it gets your account and project environment variables (on a restricted one, none).
+
+### Processes
+
+The commands agents run on a remote, and your own shells and `otti shell` commands there, are listed with your other processes: in the banner above a chat's composer, in **Settings → Workers → Worker processes** and in `otti ps list`. An agent's command shows under the chat that started it, and your own shell under the branch whose **Shell** page or `otti shell` opened it. `otti ps inspect`, `otti ps stop` and `otti ps release` reach them on the remote, as on a worker ([Shell environment](/platform/shell-environment)). A teammate who reads a chat you share sees its commands on remotes too, read-only; your own shells there stay yours.

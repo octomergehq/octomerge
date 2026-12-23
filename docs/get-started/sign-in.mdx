@@ -9,6 +9,23 @@ The first time you sign in, Octomerge creates your account: you choose your **ha
 
 auth.octomerge.dev keeps you signed in for seven days, so other apps that sign in with it don't ask again in that browser.
 
+Octomerge keeps a browser signed in while you use it: after 30 days without use, it asks you to sign in again. **Settings → Sign-in sessions** signs out this browser, or every browser at once.
+
+## Confirming it's you
+
+Because a browser stays signed in while you use it, Octomerge asks you to sign in again before the riskiest actions when you last signed in more than 2 hours ago:
+
+- showing a secret's value: in **Settings → Secrets & variables**, a project's environment variables, and a model connection's saved headers;
+- creating credentials: API keys, worker enrollment tokens, and a team's API keys and webhooks;
+- approving a sign-in (`otti`, a worker, a browser, Otti Desktop, Otti Connect or the iPhone app) or an app's access over MCP;
+- deleting your account.
+
+**Confirm it's you** offers the ways your account signs in: Google, Apple or GitHub. You sign in there again and come back to the same page, which finishes what you started where it can, such as showing the value or opening the new API key. The new sign-in counts for 2 hours. In the iPhone app, the app's sign-in sheet opens and closes by itself.
+
+If that browser is still signed in at Google or GitHub, they may let you through without asking for your password. Signing in again still proves that this browser can sign in as you there, which a copy of Octomerge's own sign-in cookie can't.
+
+`otti`, API keys and agents aren't asked: they do what the access you gave them allows. Otti Desktop signs in with your computer's sign-in, so it isn't asked either. Adding a sign-in method has its own check at auth.octomerge.dev ([below](#one-account-several-ways-to-sign-in)).
+
 ## Signing in with Apple
 
 Apple asks whether to share your email address or to **Hide My Email**. With Hide My Email, Octomerge gets an address at `privaterelay.appleid.com` instead, and it is your account's email like any other: Apple forwards Octomerge's emails to you. Because that address says nothing about you, Octomerge suggests a handle from your name instead. Apple shares your name only the first time you sign in with it; without one, you type a handle, and it also names your account.
@@ -56,7 +73,7 @@ Signing in with GitHub only identifies you: it gives Octomerge no access to your
 
 Your [Open LLM Router](/platform/open-llm-router) account, if you have one, isn't deleted: Open LLM Router is a separate service with its own account.
 
-Choose **Delete account…** and type your handle to confirm. Deleting many projects can take a minute; the page shows what it is doing. If it stops before it's done (you close the page, or something fails), what was deleted stays deleted and your account stays: delete it again to finish.
+Choose **Delete account…** and type your handle to confirm; if you last signed in more than 2 hours ago, you [confirm it's you](#confirming-its-you) first. Deleting many projects can take a minute; the page shows what it is doing. If it stops before it's done (you close the page, or something fails), what was deleted stays deleted and your account stays: delete it again to finish.
 
 Afterwards you're signed out, and auth.octomerge.dev forgets your sign-in, with every method you linked: each Google, Apple or GitHub account you used can sign up again or be added to another Octomerge account. Files on your own workers stay on them.
 
@@ -66,4 +83,4 @@ Three things stop a deletion until you change them:
 - **A team's [Team plan](/platform/teams#the-team-plan) that still renews, for a team only you are in** (the team goes with your account). Cancel it on the team's **Billing** tab first.
 - **Being the installation's only administrator.** Another account has to become an administrator first.
 
-Deleting needs a browser signed in to the account: `otti`, API keys and agents can't delete it.
+Deleting needs a browser signed in to the account, with a sign-in from the last 2 hours: `otti`, API keys and agents can't delete it.
