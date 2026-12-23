@@ -114,11 +114,11 @@ otti-macos-vm stop otti-macos
 
 `run` is an alias for `start`.
 
-Closing the VM's window, or quitting the app, pauses the VM and saves its state, and the next `start` resumes macOS in the VM where it was. `otti-macos-vm stop` shuts down macOS in the VM instead, and the next `start` starts it up again.
+Closing the VM's window, or quitting the app, pauses the VM and saves its state, and the next `start` resumes macOS in the VM where it was. `otti-macos-vm stop` asks macOS in the VM to shut down instead, and the next `start` starts it up again. macOS asks you to confirm it in the VM; at its login window it ignores the request, so shut it down there.
 
 - macOS can read a VM's saved state only while the Mac is unlocked. A VM started on a locked Mac waits, and resumes once you unlock the Mac; meanwhile `otti-macos-vm status` shows it as `waiting for unlock`, and `otti-macos-vm kvm` commands say that it waits. Closing its window or running `otti-macos-vm stop` while it waits keeps its saved state.
 - If the saved state can't be restored, for example after a macOS update, the window says why, and macOS in the VM starts up again, as after a power cut.
-- If the state can't be saved when you close the window, for example because the disk is full, the window says why and offers to shut down macOS in the VM instead.
+- If the state can't be saved when you close the window, for example because the disk is full, the window says why and offers to shut down macOS in the VM instead, the way `otti-macos-vm stop` does.
 
 ## Use the VM's screen, keyboard and pointer
 
