@@ -20,9 +20,13 @@ File links in agent messages are [worker files](/platform/workspace-chats) too: 
 
 Attach files as usual and send the message. The composer shows an acknowledged-byte progress bar on each pending file, transfer rate and estimated time remaining, and a **Cancel upload** button. Files are sent in bounded chunks; the 512 KiB chunk budget is not a total file-size limit. Up to 32 files may be sent together. Available destination disk, browser capabilities and connectivity still constrain transfers. Large text files remain attachments rather than being read entirely into the text preview.
 
-A failed send retains local pending files. Retry to resume the same transfer rather than starting another copy. When browser draft storage and session storage are available, the same tab can restore its pending file and resume after a reload. Closing the tab or clearing browser storage can lose that resume information. Reselecting a file creates a new draft identity, not an automatic resume of an older transfer.
+Files upload to the worker your message goes to: the conversation's own, or another one you chose for the message. So a message with files can also move a conversation off a worker that is offline or is no longer yours ([Moving a chat to another worker](/platform/workspace-chats#moving-a-chat-to-another-worker)).
 
-Cancellation pauses the transfer and retains acknowledged partial bytes for resume. If the worker is unavailable, cancellation cannot be confirmed until it reconnects. Cancelling a later file does not delete earlier completed files. A finished upload replaces a file of the same name in the artifacts folder, as copying a file over another would.
+An upload never replaces a file in the artifacts folder. When a file of the same name is already there, yours is saved under another name, such as `notes-2.md`, and your message names it so.
+
+A failed send retains local pending files. Retry to resume the same transfer rather than starting another copy; with another worker chosen, the upload starts again there. When browser draft storage and session storage are available, the same tab can restore its pending file and resume after a reload. Closing the tab or clearing browser storage can lose that resume information. Reselecting a file creates a new draft identity, not an automatic resume of an older transfer.
+
+Cancellation pauses the transfer and retains acknowledged partial bytes for resume. If the worker is unavailable, cancellation cannot be confirmed until it reconnects. Cancelling a later file does not delete earlier completed files.
 
 ## Browser transfers
 
