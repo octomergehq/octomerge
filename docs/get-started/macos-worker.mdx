@@ -16,7 +16,41 @@ The npm package does not contain macOS or a prebuilt VM image. Its signed and no
 
 You do not need Xcode, an Apple Developer account, or a prebuilt macOS image on the host Mac.
 
-## Create the VM and connect a worker
+## Set up a VM automatically
+
+`otti-macos-vm setup` does everything below without anyone at the VM's screen: it creates the VM, makes an administrator account that logs in by itself, installs the tools and starts a signed-in worker. It takes about 20 minutes, most of it downloading and installing macOS:
+
+```bash
+npm install -g @octomerge/otti-macos-vm --registry https://npm.octomerge.dev
+otti-macos-vm setup
+```
+
+It prints each step as it goes:
+
+1. It checks your Mac, then downloads macOS from Apple and installs it in a new VM, `otti-macos`. Pass another name as an argument, such as `otti-macos-vm setup build-mac`. `--worker-label <label>` names the worker (default `macos-vm`), and `--cpus`, `--memory-bytes` and `--disk-bytes` work as for `create`.
+2. It starts macOS once. Then, with the VM stopped, it creates the administrator account `otti` in it. The account:
+   - logs in automatically;
+   - skips Setup Assistant;
+   - turns off sleep and analytics;
+   - has Remote Login (SSH) on.
+
+   The account's password is generated for you and kept in your Mac's login keychain. `otti-macos-vm password` prints it.
+3. It connects to the VM over SSH. It gives the account `sudo` without a password, installs a key of your Mac's for the VM, and turns password logins off for SSH. Remote Login stays on, and only your Mac can reach it.
+4. It answers the questions macOS asks at the account's first login through the VM's [screen, keyboard and pointer](#use-the-vms-screen-keyboard-and-pointer):
+   - no Apple Account (you can sign in later in System Settings);
+   - no FileVault, which would stop the automatic login;
+   - updates downloaded but not installed by themselves.
+5. It installs the Command Line Tools, Homebrew, `gh`, Node.js, Bun and the Octomerge CLIs.
+6. It gives **Terminal**, where the worker runs, the privacy permissions of [full access](#give-agents-full-access), and checks in the VM that they took effect. If one didn't, it tells you which, so you can switch it on in System Settings.
+7. It shows the worker's sign-in code. Approve it in Octomerge with **Full access**, as for any worker. Then it starts the worker in a Terminal window in the VM, which opens again at each login.
+
+If setup stops, for example because your Mac went to sleep, run the same command again: it carries on where it stopped. `otti-macos-vm setup --json` prints each step as a JSON line, for scripts and apps.
+
+<Warning>
+  A VM that `setup` makes is for agents alone. They get `sudo`, automatic login and no screen lock, as with [full access](#give-agents-full-access).
+</Warning>
+
+## Create the VM and connect a worker yourself
 
 <Steps>
   <Step title="Install the macOS VM CLI">
@@ -137,6 +171,7 @@ otti-macos-vm kvm scroll 640 410 down
 - `scroll <x> <y> up|down|left|right [<steps>]` scrolls what is under the point, a line or so per step.
 - `type <text>` types with the keys of a U.S. keyboard, so the VM should use the U.S. or ABC layout. `type --stdin` reads the text from standard input, which keeps passwords out of your shell history.
 - `key <combination>...` presses keys such as `return`, `escape`, `tab`, `delete`, `cmd+space`, `cmd+shift+4` or `ctrl+c`.
+- `text` reads the text on the screen, recognized on your Mac. It prints each line after its box (`x y width height`), so you can click a button by its label. `--region <x>,<y>,<width>,<height>` reads only part of the screen.
 
 Coordinates are the screen's pixels from the top left. `--max-width` and `--max-height` scale screenshots down to fit and read the other commands' coordinates in the same scaled space, so give every command the same values. Every command takes `--name <name>` for a VM other than `otti-macos`, and `--json` for machine-readable output.
 
@@ -190,7 +225,7 @@ The default delete operation moves the VM to Trash. Add `--purge` only when you 
 otti-macos-vm delete otti-macos --yes --purge
 ```
 
-Before removing a VM, revoke its worker credential under **Settings → CLI & API → Authorized devices**.
+Before removing a VM, revoke its worker credential under **Settings → CLI & API → Authorized devices**. `--purge` also removes the password that `setup` kept for the VM's account in your login keychain; a VM in the Trash keeps it, so that you can put the VM back.
 
 To replace a VM, create the new one with the same worker label. Once the old VM's worker is offline, the new VM takes over the label when it connects, and the old VM's worker credential is revoked.
 
