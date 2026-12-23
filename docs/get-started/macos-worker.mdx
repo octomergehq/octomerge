@@ -41,10 +41,12 @@ It prints each step as it goes:
    - no FileVault, which would stop the automatic login;
    - updates downloaded but not installed by themselves.
 5. It installs the Command Line Tools, Homebrew, `gh`, Node.js, Bun and the Octomerge CLIs.
-6. It gives **Terminal**, where the worker runs, the privacy permissions of [full access](#give-agents-full-access), and checks in the VM that they took effect. If one didn't, it tells you which, so you can switch it on in System Settings.
+6. It gives **Terminal**, where the worker runs, the privacy permissions of [full access](#give-agents-full-access), and checks in the VM that they took effect. If one didn't, it switches it on in System Settings through the VM's screen, keyboard and pointer, as a person would, and checks again. If one is still missing after that, it tells you which, so you can switch it on yourself.
 7. It shows the worker's sign-in code. Approve it in Octomerge with **Full access**, as for any worker. Then it starts the worker in a Terminal window in the VM, which opens again at each login.
 
 If setup stops, for example because your Mac went to sleep, run the same command again: it carries on where it stopped. `otti-macos-vm setup --json` prints each step as a JSON line, for scripts and apps.
+
+`setup` only sets up a VM it creates itself. If a VM of that name already exists, for example one you made with `create`, setup stops rather than change it: give setup another name, or pass `--adopt` to set up that VM anyway. Setup then adds the `otti` account to it and turns on its automatic login.
 
 <Warning>
   A VM that `setup` makes is for agents alone. They get `sudo`, automatic login and no screen lock, as with [full access](#give-agents-full-access).
