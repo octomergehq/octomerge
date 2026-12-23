@@ -3,7 +3,7 @@ title: "Otti Desktop"
 description: "The desktop app for macOS, Windows and Linux: your chats in a window of their own, and this computer's worker and browser in one app."
 ---
 
-Otti Desktop is Octomerge in a window of its own: the same chats, projects and settings as octomerge.dev, with a tray, notifications and a dock or taskbar badge for the chats that need you. It also runs this computer's worker and browser for you: **Start worker on this computer** and **Start browser on this computer** in the worker and browser menus install and start them, and the app keeps them running. And it opens your agents' work in your own editor: [your branches in your editor](#your-branches-in-your-editor).
+Otti Desktop is Octomerge in a window of its own: the same chats, projects and settings as octomerge.dev, with a tray, notifications and a dock or taskbar badge for the chats that need you. It also runs this computer's worker and browser for you: **Start worker on this computer** and **Start browser on this computer** in the worker and browser menus install and start them, and the app keeps them running. On a Mac with Apple silicon it can also [set up a macOS VM for your agents](#a-macos-vm-for-your-agents). And it opens your agents' work in your own editor: [your branches in your editor](#your-branches-in-your-editor).
 
 It is [open source](/platform/open-source) under the MIT License.
 
@@ -55,6 +55,26 @@ The first time you start the worker or the browser, the app asks before it insta
 - **After a crash or a force quit.** If the app ends without stopping its worker and you open it again soon after, the worker it left may still run for a moment. The app never starts a second one beside it. With **Start with Otti Desktop** on, it starts its own once that one has stopped. Otherwise it shows the worker as stopped, says why, and offers **Start**.
 - The worker needs Git 2.42 or newer, and the browser needs Google Chrome.
 - On Windows, the computer connects as a [remote](/get-started/add-remote).
+
+## A macOS VM for your agents
+
+On a Mac with Apple silicon, the app sets up a macOS virtual machine for your agents, with a worker of its own: choose **Set Up a macOS VM…** in the app menu or the tray's menu. Before anything starts, the window says what setup will do:
+
+- create a macOS VM named `otti-macos`, which takes about 30 GB of disk, with macOS downloaded from Apple (about 25 GB);
+- take about 20 minutes;
+- create an administrator account, `otti`, whose password stays in your Mac's login keychain;
+- give agents full access to the VM: `sudo` without a password, automatic login and no screen lock, so keep the VM for them alone;
+- sign its worker, named after your computer followed by `-vm`, in to the server the window shows. The app approves that sign-in for you.
+
+**Start** installs the macOS VM CLI from your server's package registry (the first time, the app asks you first, as for the worker and browser), then runs [`otti-macos-vm setup`](/get-started/macos-worker#set-up-a-vm-automatically). The window shows each step with its progress, and anything setup warns you about.
+
+- **Closing the window doesn't stop setup.** Choose **Set Up a macOS VM…** again to see where it is; the tray's menu shows the step it's in.
+- **If a step fails,** the window says why, and **Try Again** carries on where setup stopped.
+- **Setup stops** when you quit the app (it asks first), sign out of the server or remove it from the app. **Set Up a macOS VM…** then carries on where it stopped.
+- **The worker's sign-in:** the app approves it only when your server confirms that the code belongs to the VM's own sign-in. If the app can't approve it, for example because its sign-in has less than Full access, the window shows the code and opens the approval page for you.
+- **A VM named `otti-macos` that setup didn't make is never changed:** setup makes `otti-macos-2`, or the next free name, and the window says so before you start.
+
+The VM runs in its own window, like any VM of `otti-macos-vm`. To stop, start or delete it from a terminal, install the [macOS VM CLI](/get-started/macos-worker) yourself.
 
 ## Your branches in your editor
 
