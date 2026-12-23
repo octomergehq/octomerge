@@ -1,6 +1,6 @@
 ---
 title: "Publish a chat"
-description: "Publish a chat to the web so that anyone with its link reads it as a teammate does, signed in or not, and read published chats with otti."
+description: "Publish a chat to the web so that anyone with its link reads it as a teammate does, signed in or not, read published chats with otti, and give one to another agent as text."
 ---
 
 You can publish any of your chats, a project chat or a [chat without a project](/platform/workspace-chats), to the web. Anyone with its link reads it **read-only**, as a teammate reads a chat you [share with a team](/platform/teams#share), without signing in or having an Octomerge account: the conversation and its subagents, live as the work goes on. Nobody can send it a message, answer its agent's questions, stop it or its commands, or change its code through it, not even a teammate you gave [prompt access](/platform/teams#prompt-access): they prompt it on its team page. To let only your teammates read a chat, share it with a team instead.
@@ -11,6 +11,12 @@ Open **Share…** in the chat's menu (**⋯**, on its row in the sidebar or in i
 
 ```text
 https://octomerge.dev/p/<session>
+```
+
+Under it, the chat's text link, with its own **Copy link**, is for another agent to read ([Give it to another agent](#give-it-to-another-agent)):
+
+```text
+https://octomerge.dev/p/<session>.txt
 ```
 
 **Shared** in the chat's top bar then says that it is published to the web. The link is the chat's own: publishing it again after unpublishing gives the same link.
@@ -46,11 +52,29 @@ A published chat's files open as they do for a team that reads the chat ([Files 
 
 ## Read a published chat
 
-The link opens the chat read-only, for anyone, signed in or not, as a teammate's shared session opens: it follows the chat live, with its plan, its open questions, its queued messages and the commands it runs; on a large screen the chat's sidebar has **Plan**, **Commands**, **Agents**, **Files**, **Usage** and the branch's **Git** and **Code**, and below a large screen the menu (**⋮**) has them. Its header names the project and branch, whose chat it is and that it is published. The page has no message box. Signed out, **Sign in** signs you in and brings you back to the chat; signed in as its owner, **Open your chat** opens it in your workspace.
+The link opens the chat read-only, for anyone, signed in or not, as a teammate's shared session opens: it follows the chat live, with its plan, its open questions, its queued messages and the commands it runs; on a large screen the chat's sidebar has **Plan**, **Commands**, **Agents**, **Files**, **Usage** and the branch's **Git** and **Code**, and below a large screen the menu (**⋮**) has them. Its header names the project and branch, whose chat it is and that it is published, and its menu (**⋮**) has **Copy link** and **View text**, which opens the chat's text ([below](#give-it-to-another-agent)). The page has no message box. Signed out, **Sign in** signs you in and brings you back to the chat; signed in as its owner, **Open your chat** opens it in your workspace.
 
 ## Unpublish
 
 **Unpublish** in **Share…** ends the publication at once: from then on the link answers, for everyone, as for a chat that doesn't exist. Deleting the chat, its branch or its project, or your account, unpublishes it too.
+
+## Give it to another agent
+
+A published chat reads as text too, so that an agent outside Octomerge, such as Claude Code or Codex, can continue its work or refer to it: give it the chat's text link, which **Share…** shows under the public link and **View text** opens. It reads it without signing in, with curl for example:
+
+```bash
+curl -s https://octomerge.dev/p/SESSION_ID.txt
+```
+
+The chat's own link works too in an agent whose web fetch asks for Markdown, as Claude Code's, Cursor's and OpenCode's do: to a request that prefers Markdown or plain text to HTML, the link answers with the same text. A browser and a link's preview still get the page, and so does curl unless you ask for text (`-H 'Accept: text/plain'`).
+
+The text starts with a short header: the chat's name, whose it is, its links, whether its agent is still at work, its project, branch and repository, and the text links of its subagents and, when it is published too, of the chat that started it. Then comes the transcript `otti conversation` prints: the agent's conversation as its model saw it, with every message, the agent's reasoning, its tool calls and their results. Add to the link:
+
+- `?system` for its system prompt, with your account and project instructions;
+- `?tools` for its tool definitions;
+- `?raw` for every message part as raw JSON;
+
+as `otti conversation`'s `--system`, `--tools` and `--raw` do; both of the first two with `?system&tools`, in quotes in a shell: `curl -s 'https://octomerge.dev/p/SESSION_ID.txt?system&tools'`. Anyone with the link reads the text as they read the page, until you unpublish the chat: then its text link answers as for a chat that doesn't exist. Search engines don't list it.
 
 ## Read it with otti
 
