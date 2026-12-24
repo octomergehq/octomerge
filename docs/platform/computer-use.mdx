@@ -1,0 +1,60 @@
+---
+title: "Computer use"
+description: "Your agents see and use the screen of your macOS VM: apps, installers, System Settings and the iOS Simulator."
+---
+
+Your agents can use the screen of a [macOS VM](/get-started/macos-worker) the way you would at its window. They look at it, click, type and check what happened. That covers what a shell can't reach: a Mac app's windows, the iOS Simulator, installers, System Settings and macOS's own dialogs.
+
+Ask for what you want done, in any chat:
+
+- "Install the package in the VM's Downloads folder and check that the app opens."
+- "Run our app in the iOS Simulator, create an account in it, and show me the page you end up on."
+- "Turn on dark mode in the VM and check that our window looks right in it."
+
+It works with every model, and with [your own agents](/platform/your-agents).
+
+## What you need
+
+- A macOS VM made with [Otti Desktop](/get-started/desktop#a-macos-vm-for-your-agents) or `otti-macos-vm`, running, with its worker connected. A VM that setup made logs in and starts its worker by itself.
+- A current version of the VM's app. After you update it, a VM you already had needs one normal restart: shut it down and start it again.
+
+The VM's window may be in the background, and your Mac may be locked. A VM that is off or saved has no screen for agents.
+
+Workers whose screen agents can use have a mark in a chat's worker menu and a **Screen** badge in **Settings → Workers**. `otti account workers list` shows the screen's size at the end of the worker's line.
+
+## Which VM an agent uses
+
+A chat that runs on a VM's worker uses that VM. Any other chat uses your VM if you have one, and asks for a name if you have several: a VM goes by its worker's name, so you can say "in build-mac, …".
+
+**One chat uses a screen at a time.** While a chat that used it in the last 5 minutes is still working, another chat can't use it and is told which one has it. A chat that waits or has ended its turn holds nothing, so a subagent can use the screen while its parent waits for it.
+
+## What you see
+
+In the chat, each use of the screen is a row that says what the agent did, such as "Clicked “Continue”, typed “hello”, pressed return", with the VM's name. Open it for the steps, the screenshot, and the text the agent read on the screen. When a step didn't work, the row says which one, and the steps after it weren't run.
+
+The VM's window shows everything as it happens. You can use the VM at the same time, but you and the agent share one pointer and one keyboard.
+
+Stopping the chat also stops the steps that haven't run yet.
+
+Screenshots are kept with the chat. They're also in the chat's files, so an agent can show you one or attach it to a pull request.
+
+## Passwords and sign-ins
+
+- **The VM's own password.** In a VM that setup made, an agent can have your Mac type the password of the VM's account when macOS asks for it, for example to install software. Your Mac takes it from your login keychain and types it only while a password field is active. The agent doesn't see it, and it isn't in the chat.
+- **Your accounts.** For a sign-in, or a code only you have, the agent asks you to do it in the VM's window.
+
+<Warning>
+  At the VM's screen, an agent can do what you could do there: open files in the VM, change its settings and click **Allow** on macOS's permission prompts. Use a VM for agents alone, and don't sign it in to your Apple Account or personal accounts.
+</Warning>
+
+Agents reach the VM's screen only through the VM's own worker. They get no access to your Mac, and nothing listens on your network for it.
+
+## What it costs
+
+Your agents get the tool once one of your workers has had a screen; until then your requests don't include it. A screenshot counts as an image for the model, like one of a browser. An agent can also read only the text on the screen, which takes far fewer tokens, and does so when a chat has reached its limit of images.
+
+## When it doesn't work
+
+- **The agent says the VM's screen can't be used.** Check that the VM runs and its worker is connected in **Settings → Workers**. If the worker is connected but has no **Screen** badge, update the VM's app and restart the VM.
+- **The agent can't type the VM's password.** Only VMs that setup made have one your Mac knows, and your login keychain must be unlocked. Type the password in the VM's window instead.
+- **Typed characters come out wrong.** Agents type by the VM's keyboard layout. If an input method is on, such as one for Chinese or Japanese, switch the VM to a plain layout.
