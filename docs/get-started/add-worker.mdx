@@ -182,8 +182,9 @@ When the disk that holds the worker's files is full, the worker can't save what 
 - **Running commands and terminals keep running.** You and your agents can still read what they print, type into them and stop them. The worker holds their output in memory and saves it once there is room. A command that prints more than about 4 MB meanwhile waits for the disk; its result tells the agent why.
 - **New commands and terminals are refused at once**, saying that the disk is full. So are saved files, commits and other changes on that worker.
 - **It ends by itself.** Within seconds of there being room, new commands start again. Nothing needs a restart. A terminal that is still open is a good place to make room.
+- **Updates wait.** The worker updates itself only while its disk has about 200 MB free.
 
-What commands printed while the disk was full is lost only if the worker stops, or its machine does, before there is room.
+What commands printed while the disk was full is lost only if the worker stops, or its machine does, before there is room. A worker can't start on a full disk, but starts by itself as soon as there is room.
 
 If the worker can't write its own files for another reason, such as wrong permissions, it starts new commands with a second keeper beside the first one, which keeps its running commands.
 
