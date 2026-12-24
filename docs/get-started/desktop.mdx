@@ -3,7 +3,7 @@ title: "Otti Desktop"
 description: "The desktop app for macOS, Windows and Linux: your chats in a window of their own, and this computer's worker and browser in one app."
 ---
 
-Otti Desktop is Octomerge in a window of its own: the same chats, projects and settings as octomerge.dev, with a tray, notifications and a dock or taskbar badge for the chats that need you. It also runs this computer's worker and browser for you: **Start worker on this computer** and **Start browser on this computer** in the worker and browser menus install and start them, and the app keeps them running. On a Mac with Apple silicon it can also [set up a macOS VM for your agents](#a-macos-vm-for-your-agents). And it opens your agents' work in your own editor: [your branches in your editor](#your-branches-in-your-editor).
+Otti Desktop is Octomerge in a window of its own: the same chats, projects and settings as octomerge.dev, with a tray, notifications and a dock or taskbar badge for the chats that need you. It also runs this computer's worker and browser for you: **Start worker on this computer** and **Start browser on this computer** in the worker and browser menus install and start them, and the app keeps them running. On a Mac with Apple silicon it can also [set up and run a macOS VM for your agents](#a-macos-vm-for-your-agents). And it opens your agents' work in your own editor: [your branches in your editor](#your-branches-in-your-editor).
 
 It is [open source](/platform/open-source) under the MIT License.
 
@@ -58,7 +58,7 @@ The first time you start the worker or the browser, the app asks before it insta
 
 ## A macOS VM for your agents
 
-On a Mac with Apple silicon, the app sets up a macOS virtual machine for your agents, with a worker of its own: choose **Set Up a macOS VM…** in the app menu or the tray's menu. Before anything starts, the window says what setup will do:
+On a Mac with Apple silicon, the app sets up a macOS virtual machine for your agents, with a worker of its own: choose **Set Up a macOS VM…** in the app menu, the tray's menu or **Settings → This computer**. Before anything starts, the window says what setup will do:
 
 - create a macOS VM named `otti-macos`, which takes about 30 GB of disk, with macOS downloaded from Apple (about 25 GB);
 - take about 20 minutes;
@@ -68,13 +68,24 @@ On a Mac with Apple silicon, the app sets up a macOS virtual machine for your ag
 
 **Start** installs the macOS VM CLI from your server's package registry (the first time, the app asks you first, as for the worker and browser), then runs [`otti-macos-vm setup`](/get-started/macos-worker#set-up-a-vm-automatically). The window shows each step with its progress, and anything setup warns you about.
 
-- **Closing the window doesn't stop setup.** Choose **Set Up a macOS VM…** again to see where it is; the tray's menu shows the step it's in.
+- **Closing the window doesn't stop setup.** Choose **Set Up a macOS VM…** again to see where it is; the tray's menu and **Settings → This computer** show the step it's in.
 - **If a step fails,** the window says why, and **Try Again** carries on where setup stopped.
 - **Setup stops** when you quit the app (it asks first), sign out of the server or remove it from the app. **Set Up a macOS VM…** then carries on where it stopped.
 - **The worker's sign-in:** the app approves it only when your server confirms that the code belongs to the VM's own sign-in. If the app can't approve it, for example because its sign-in has less than Full access, the window shows the code and opens the approval page for you.
 - **A VM named `otti-macos` that setup didn't make is never changed:** setup makes `otti-macos-2`, or the next free name, and the window says so before you start.
 
-The VM runs in its own window, like any VM of `otti-macos-vm`. To stop, start or delete it from a terminal, install the [macOS VM CLI](/get-started/macos-worker) yourself.
+### See, start, stop and delete your VMs
+
+**Settings → This computer → macOS VMs** lists the macOS VMs on your Mac, also ones you made with the [macOS VM CLI](/get-started/macos-worker) or set up for another server. For each, you see what it's doing, its worker and whether that is connected, its macOS version and what it takes on disk.
+
+- **Start** opens the VM in a window of its own, and the VM keeps running when you quit Otti Desktop. If you close the VM's window, the VM pauses, and **Start** resumes it. In a chat's worker menu, the row of a worker whose VM isn't running has a start button too.
+- **Stop** shuts down macOS in the VM. A VM that the app set up shuts down at once, and what an app there hasn't saved is lost. In a VM you made yourself, an app that asks whether to save a document can hold it up: after two minutes, the list says why and offers **Turn Off…**, which is like pulling the VM's plug.
+- **Continue setup…** carries on with a VM whose setup didn't finish.
+- **Delete…**, in the VM's menu, asks whether to move the VM to the Trash or delete it permanently. A running VM shuts down first. Files and changes that exist only in the VM go with it: the Trash keeps them until you empty it, and deleting the VM permanently doesn't.
+
+The VM's disk holds a sign-in with Full access to your account. When you delete a VM, the app therefore offers to remove its worker from your account and end that sign-in, and this is on unless you turn it off. The worker first publishes the changes it hasn't published yet. If it can't publish all of them and you delete the VM permanently, the app shows what would be lost and asks again before it changes anything. A VM that you put back from the Trash shows a code in its window, to sign its worker in again.
+
+The first time you start, stop or delete a VM, the app asks before it installs the macOS VM CLI, unless setup installed it already. To manage your VMs from a terminal, install the [macOS VM CLI](/get-started/macos-worker) yourself.
 
 ## Your branches in your editor
 
