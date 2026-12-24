@@ -180,7 +180,7 @@ Octomerge records a connected worker's check-in at least every 20 seconds. A wor
 When the disk that holds the worker's files is full, the worker can't save what commands print. It stays connected, and what already runs goes on:
 
 - **Running commands and terminals keep running.** You and your agents can still read what they print, type into them and stop them. The worker holds their output in memory and saves it once there is room. A command that prints more than about 4 MB meanwhile waits for the disk; its result tells the agent why.
-- **New commands and terminals are refused at once**, saying that the disk is full. So are saved files, commits and other changes on that worker.
+- **New commands and terminals are refused at once**, saying that the disk is full. So are files your agents write there, commits and other changes on that worker. An edit you save in the **Code** panel is saved, and reaches the worker once there is room.
 - **It ends by itself.** Within seconds of there being room, new commands start again. Nothing needs a restart. A terminal that is still open is a good place to make room.
 - **Updates wait.** The worker updates itself only while at least 200 MB are free on its disk.
 
