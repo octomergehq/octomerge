@@ -20,7 +20,7 @@ It works with every model, and with [your own agents](/platform/your-agents).
 
 The VM's window may be in the background, and your Mac may be locked. A VM that is off or saved has no screen for agents.
 
-Workers whose screen agents can use have a mark in a chat's worker menu and a **Screen** badge in **Settings → Workers**. `otti account workers list` shows the screen's size at the end of the worker's line.
+Workers whose screen agents can use have a mark in a chat's worker menu and a **Screen** button in **Settings → Workers**. Both open the [live screen](#watch-the-screen-and-take-it-over). `otti account workers list` shows the screen's size at the end of the worker's line.
 
 ## Which VM an agent uses
 
@@ -32,16 +32,58 @@ A chat that runs on a VM's worker uses that VM. Any other chat uses your VM if y
 
 In the chat, each use of the screen is a row that says what the agent did, such as "Clicked “Continue”, typed “hello”, pressed return", with the VM's name. Open it for the steps, the screenshot, and the text the agent read on the screen. When a step didn't work, the row says which one, and the steps after it weren't run.
 
-The VM's window shows everything as it happens. You can use the VM at the same time, but you and the agent share one pointer and one keyboard.
+The VM's window shows everything as it happens, and so does its [live screen](#watch-the-screen-and-take-it-over) in the web app. At the VM's window you and the agent share one pointer and one keyboard. To have them for yourself, take the screen over.
 
 Stopping the chat also stops the steps that haven't run yet.
 
 Screenshots are kept with the chat, and whoever you share the chat with sees them too. They're also in the chat's files, so an agent can show you one or attach it to a pull request.
 
+## Watch the screen and take it over
+
+See a VM's screen live in the web app, from any device, and use it yourself. That works from your phone too, for example to sign in to something an agent needs in the VM.
+
+There are three ways to it:
+
+- the link in an agent's message, when the agent needs you to do something in the VM
+- the mark beside the VM's worker in a chat's worker menu
+- **Screen** in **Settings → Workers**
+
+**Watching disturbs nobody.** Agents go on working, and nothing you do on the page reaches the VM. The page names the chat that uses the screen now, with a link to it, and an arrow shows where the agent points.
+
+**Take over** gives you the pointer and the keyboard. A VM has one of each, so agents wait until you give them back. An agent that is using the screen finishes the step it is at and leaves the rest.
+
+**Done** gives the screen back to agents. An agent that waits for you goes on by itself, so you don't need to write in the chat that you are done. If an agent's link brought you to the page, Done takes you back to the chat.
+
+You keep the screen until you press **Done**, except when:
+
+- you close the page
+- you take the screen over on another device: this page goes back to watching and tells you
+- you do nothing for 5 minutes. The page counts down the last minute, and **Keep it** gives you another 5. When you switch to another app on your phone, for example to look up a code, you keep the screen for the same 5 minutes.
+
+### On a computer
+
+The VM takes your mouse, wheel and keyboard. Characters arrive as you type them, whatever keyboard layouts you and the VM have. From Windows or Linux, your Control shortcuts become Command ones in the VM. Your own computer keeps some shortcuts for itself, such as Command+Space on a Mac: choose those in **More → Press keys**, which also has Control+C to stop a command in the VM's Terminal.
+
+### On a phone
+
+- Tap to click, and move one finger to scroll. Two fingers zoom the picture and move it.
+- Hold a finger still to press the mouse button, then move it to drag.
+- **Type** opens your phone's keyboard and zooms in on what you tapped last. A row above the keyboard has the keys it lacks: esc, tab, Control, Option, Command and the arrows. Control, Option and Command stay pressed for the next key. The key symbol in that row offers the VM's password, while a password field is active.
+- **More → Pointer mode** moves the pointer without clicking, for what shows only while the pointer is over it.
+
+### Paste and passwords
+
+- The clipboard button, or your paste shortcut, pastes this device's clipboard into the VM, for example a password from your password manager. You can't copy from the VM to this device.
+- **Type the VM's password** appears while a password field in the VM is active, in a VM that setup made. Your Mac then types the password of the VM's account, for example when macOS asks for it before it installs something. The page never gets it. It isn't the password of a website or another account: type those yourself.
+
+### Who can see it
+
+Only you, signed in to Octomerge in a browser. In a chat you share, the link does nothing for others. Octomerge passes on the picture and what you type, and keeps neither. Nothing is sent while nobody watches: the picture pauses while the page is hidden and when you press **Pause**. Up to four pages can show a VM's screen at the same time.
+
 ## Passwords and sign-ins
 
 - **The VM's own password.** In a VM that setup made, an agent can have your Mac type the password of the VM's account when macOS asks for it, for example to install software. Your Mac takes it from your login keychain and types it only while a password field is active. The agent doesn't see it, and it isn't in the chat.
-- **Your accounts.** For a sign-in, or a code only you have, the agent asks you to do it in the VM's window.
+- **Your accounts.** For a sign-in, or a code only you have, the agent links you the VM's screen and waits. Open the link, on your phone if you like, choose **Take over**, sign in and press **Done**. The agent then goes on. What you type goes to the VM only, not to the chat.
 
 <Warning>
   At the VM's screen, an agent can do what you could do there: open files in the VM, change its settings and click **Allow** on macOS's permission prompts. Use a VM for agents alone, and don't sign it in to your Apple Account or personal accounts.
@@ -55,6 +97,7 @@ Your agents get the tool once one of your workers has had a screen; until then y
 
 ## When it doesn't work
 
-- **The agent says the VM's screen can't be used.** Check that the VM runs and its worker is connected in **Settings → Workers**. If the worker is connected but has no **Screen** badge, update the VM's app and restart the VM.
-- **The agent can't type the VM's password.** Only VMs that setup made have one your Mac knows, and your login keychain must be unlocked. Type the password in the VM's window instead.
+- **The agent says the VM's screen can't be used.** Check that the VM runs and its worker is connected in **Settings → Workers**. If the worker is connected but has no **Screen** button, update the VM's app and restart the VM.
+- **The agent can't type the VM's password.** Only VMs that setup made have one your Mac knows, and your login keychain must be unlocked. Type the password yourself, in the VM's window or after you [take its screen over](#watch-the-screen-and-take-it-over).
 - **Typed text doesn't arrive.** Agents type by the VM's keyboard layout. While an input method is on, such as one for Chinese or Japanese, they paste the text instead, and some fields refuse a paste. Switch the VM to a plain keyboard layout.
+- **The live screen shows no picture.** The page says why: the VM is off or saved, its worker isn't connected, its window doesn't answer, or the VM is paused because your Mac sleeps. It shows the picture again by itself once the VM is back.
