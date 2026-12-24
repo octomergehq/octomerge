@@ -24,7 +24,7 @@ Workers whose screen agents can use have a mark in a chat's worker menu and a **
 
 ## Which VM an agent uses
 
-A chat that runs on a VM's worker uses that VM. Any other chat uses your VM if you have one, and asks for a name if you have several: a VM goes by its worker's name, so you can say "in build-mac, …".
+A chat that runs on a VM's worker uses that VM. Any other chat uses your VM if you have one, and asks for a name if you have several: a VM goes by its worker's name, so you can say "in build-mac, …". A VM that you connected as a [restricted remote](/get-started/add-remote) is only used when you name it.
 
 **One chat uses a screen at a time.** While a chat that used it in the last 5 minutes is still working, another chat can't use it and is told which one has it. A chat that waits or has ended its turn holds nothing, so a subagent can use the screen while its parent waits for it.
 
@@ -57,4 +57,4 @@ Your agents get the tool once one of your workers has had a screen; until then y
 
 - **The agent says the VM's screen can't be used.** Check that the VM runs and its worker is connected in **Settings → Workers**. If the worker is connected but has no **Screen** badge, update the VM's app and restart the VM.
 - **The agent can't type the VM's password.** Only VMs that setup made have one your Mac knows, and your login keychain must be unlocked. Type the password in the VM's window instead.
-- **Typed characters come out wrong.** Agents type by the VM's keyboard layout. If an input method is on, such as one for Chinese or Japanese, switch the VM to a plain layout.
+- **Typed text doesn't arrive.** Agents type by the VM's keyboard layout. While an input method is on, such as one for Chinese or Japanese, they paste the text instead, and some fields refuse a paste. Switch the VM to a plain keyboard layout.
