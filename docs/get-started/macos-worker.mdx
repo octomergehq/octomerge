@@ -30,19 +30,15 @@ It prints each step as it goes:
 1. It checks your Mac, then downloads macOS from Apple and installs it in a new VM, `otti-macos`. Pass another name as an argument, such as `otti-macos-vm setup build-mac`. `--worker-label <label>` names the worker (default `macos-vm`), and `--cpus`, `--memory-bytes` and `--disk-bytes` work as for `create`.
 2. It starts macOS once. Then, with the VM stopped, it creates the administrator account `otti` in it. The account:
    - logs in automatically;
-   - skips Setup Assistant;
-   - turns off sleep and analytics;
+   - skips Setup Assistant, with no Apple Account (you can sign in later in System Settings) and no FileVault, which would stop the automatic login;
+   - turns off sleep and analytics, and downloads macOS updates without installing them;
    - has Remote Login (SSH) on.
 
    The account's password is generated for you and kept in your Mac's login keychain. `otti-macos-vm password` prints it.
 3. It connects to the VM over SSH. It gives the account `sudo` without a password, installs a key of your Mac's for the VM, and turns password logins off for SSH. Remote Login stays on, and only your Mac can reach it.
-4. It answers the questions macOS asks at the account's first login through the VM's [screen, keyboard and pointer](#use-the-vms-screen-keyboard-and-pointer):
-   - no Apple Account (you can sign in later in System Settings);
-   - no FileVault, which would stop the automatic login;
-   - updates downloaded but not installed by themselves.
-5. It installs the Command Line Tools, Homebrew, `gh`, Node.js, Bun and the Octomerge CLIs.
-6. It gives **Terminal**, where the worker runs, the privacy permissions of [full access](#give-agents-full-access), and checks in the VM that they took effect. If one didn't, it switches it on in System Settings through the VM's screen, keyboard and pointer, as a person would, and checks again. If one is still missing after that, it tells you which, so you can switch it on yourself.
-7. It shows the worker's sign-in code. Approve it in Octomerge with **Full access**, as for any worker. Then it starts the worker in a Terminal window in the VM, which opens again at each login.
+4. It installs the Command Line Tools, Homebrew, `gh`, Node.js, Bun and the Octomerge CLIs.
+5. It gives **Terminal**, where the worker runs, the privacy permissions of [full access](#give-agents-full-access), and checks in the VM that they took effect. If one didn't, it switches it on in System Settings through the VM's screen, keyboard and pointer, as a person would, and checks again. If one is still missing after that, it tells you which, so you can switch it on yourself.
+6. It shows the worker's sign-in code. Approve it in Octomerge with **Full access**, as for any worker. Then it starts the worker in a Terminal window in the VM, which opens again at each login.
 
 If setup stops, for example because your Mac went to sleep, run the same command again: it carries on where it stopped. `otti-macos-vm setup --json` prints each step as a JSON line, for scripts and apps.
 
@@ -144,17 +140,28 @@ To set this up later, or again, run the same step from a Terminal in the VM, the
 ```bash
 otti-macos-vm list
 otti-macos-vm status otti-macos
-otti-macos-vm start otti-macos
+otti-macos-vm start otti-macos --detach
 otti-macos-vm stop otti-macos
 ```
 
-`run` is an alias for `start`.
+`start` opens the VM's window and runs for as long as the window is open. With `--detach` it ends once macOS runs in the VM, and the window stays open by itself, also after you close the terminal. `run` is an alias for `start`.
 
-Closing the VM's window, or quitting the app, pauses the VM and saves its state, and the next `start` resumes macOS in the VM where it was. `otti-macos-vm stop` asks macOS in the VM to shut down instead, and the next `start` starts it up again. macOS asks you to confirm it in the VM; at its login window it ignores the request, so shut it down there.
+`stop` shuts macOS in the VM down, waits until it has, and needs nobody in the VM:
+
+- A VM that `setup` made shuts down at once, whatever runs in it. What an app hasn't saved is lost.
+- In a VM you set up yourself, `stop` chooses Shut Down for you and ends the worker's window. Your own work stays safe: an app that asks to save a document, or a command that still runs in another Terminal window, keeps macOS running until you answer it in the VM.
+
+If macOS hasn't shut down within two minutes (`--timeout <seconds>` sets another limit), `stop` tells you why and leaves the VM running. A locked screen or an unfinished Setup Assistant keeps macOS from shutting down this way too. `stop --force` turns the VM off like a power cut.
+
+`list` shows each VM's state, macOS version, CPUs, memory and disk space.
+
+### Close a VM's window
+
+Closing the VM's window, or quitting the app, pauses the VM and saves its state, and the next `start` resumes macOS in the VM where it was. After `stop`, the next `start` starts macOS up again.
 
 - macOS can read a VM's saved state only while the Mac is unlocked. A VM started on a locked Mac waits, and resumes once you unlock the Mac; meanwhile `otti-macos-vm status` shows it as `waiting for unlock`, and `otti-macos-vm kvm` commands say that it waits. Closing its window or running `otti-macos-vm stop` while it waits keeps its saved state.
 - If the saved state can't be restored, for example after a macOS update, the window says why, and macOS in the VM starts up again, as after a power cut.
-- If the state can't be saved when you close the window, for example because the disk is full, the window says why and offers to shut down macOS in the VM instead, the way `otti-macos-vm stop` does.
+- If the state can't be saved when you close the window, for example because the disk is full, the window says why and offers to shut down macOS in the VM instead, which macOS then asks you to confirm in the VM.
 
 ## Use the VM's screen, keyboard and pointer
 
@@ -173,7 +180,7 @@ otti-macos-vm kvm scroll 640 410 down
 - `scroll <x> <y> up|down|left|right [<steps>]` scrolls what is under the point, a line or so per step.
 - `type <text>` types with the keys of a U.S. keyboard, so the VM should use the U.S. or ABC layout. `type --stdin` reads the text from standard input, which keeps passwords out of your shell history.
 - `key <combination>...` presses keys such as `return`, `escape`, `tab`, `delete`, `cmd+space`, `cmd+shift+4` or `ctrl+c`.
-- `text` reads the text on the screen, recognized on your Mac. It prints each line after its box (`x y width height`), so you can click a button by its label. `--region <x>,<y>,<width>,<height>` reads only part of the screen.
+- `text` reads the text on the screen, recognized on your Mac. It prints each line after its box (`x y width height`), so you can click a button by its label. `--region <x>,<y>,<width>,<height>` reads only part of the screen. The first time on each macOS version, your Mac prepares its text recognition, which takes up to a minute or two.
 
 Coordinates are the screen's pixels from the top left. `--max-width` and `--max-height` scale screenshots down to fit and read the other commands' coordinates in the same scaled space, so give every command the same values. Every command takes `--name <name>` for a VM other than `otti-macos`, and `--json` for machine-readable output.
 
