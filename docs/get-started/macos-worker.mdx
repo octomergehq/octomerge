@@ -139,6 +139,30 @@ To set this up later, or again, run the same step from a Terminal in the VM, the
   Full access lets agents read and change everything in the VM. Use it only for a VM dedicated to Octomerge agents, and do not sign the VM in to your Apple Account, iCloud or personal browser accounts.
 </Warning>
 
+## Add Xcode and the iOS Simulator
+
+A new VM comes without Xcode, which the iOS Simulator is part of. If your Mac has Xcode, you can bring it over. The VM needs no Apple Account for that:
+
+1. On your Mac, pack Xcode into the VM's shared folder. `otti-macos` is the VM's name, and the archive takes about 9 GB:
+
+   ```bash
+   tar -C /Applications -cf ~/Library/Application\ Support/Octomerge/macos-vms/otti-macos.ottivm/Shared/Xcode.tar Xcode.app
+   ```
+
+2. In a Terminal in the VM, unpack it. Then read Apple's license and agree to it, and download the iOS Simulator (about 8 GB):
+
+   ```bash
+   tar -C /Applications -xf "/Volumes/My Shared Files/Xcode.tar"
+   sudo xcode-select -s /Applications/Xcode.app
+   sudo xcodebuild -license
+   sudo xcodebuild -runFirstLaunch
+   xcodebuild -downloadPlatform iOS
+   ```
+
+3. Delete `Xcode.tar` on your Mac.
+
+An agent on the VM's worker can do step 2 for you, except for agreeing to the license: that is yours to do. Xcode and the Simulator take about 20 GB of the VM's disk. Agents then use the Simulator on the [VM's screen](/platform/computer-use).
+
 ## Start and stop the VM
 
 ```bash

@@ -17,6 +17,7 @@ It works with every model, and with [your own agents](/platform/your-agents).
 
 - A macOS VM made with [Otti Desktop](/get-started/desktop#a-macos-vm-for-your-agents) or `otti-macos-vm`, running, with its worker connected. A VM that setup made logs in and starts its worker by itself.
 - A current version of the VM's app. After you update it, a VM you already had needs one normal restart: shut it down and start it again.
+- For the iOS Simulator, [Xcode in the VM](/get-started/macos-worker#add-xcode-and-the-ios-simulator).
 
 The VM's window may be in the background, and your Mac may be locked. A VM that is off or saved has no screen for agents.
 
@@ -62,12 +63,12 @@ You keep the screen until you press **Done**, except when:
 
 ### On a computer
 
-The VM takes your mouse, wheel and keyboard. Characters arrive as you type them, whatever keyboard layouts you and the VM have. From Windows or Linux, your Control shortcuts become Command ones in the VM. Your own computer keeps some shortcuts for itself, such as Command+Space on a Mac: choose those in **More → Press keys**, which also has Control+C to stop a command in the VM's Terminal.
+The VM takes your mouse, wheel and keyboard. An iPhone in the iOS Simulator takes no wheel: press and drag there to scroll. Characters arrive as you type them, whatever keyboard layouts you and the VM have. From Windows or Linux, your Control shortcuts become Command ones in the VM. Your own computer keeps some shortcuts for itself, such as Command+Space on a Mac: choose those in **More → Press keys**, which also has Control+C to stop a command in the VM's Terminal.
 
 ### On a phone
 
 - Tap to click, and move one finger to scroll. Two fingers zoom the picture and move it.
-- Hold a finger still to press the mouse button, then move it to drag.
+- Hold a finger still to press the mouse button, then move it to drag. That is also how you scroll an iPhone in the iOS Simulator.
 - **Type** opens your phone's keyboard and zooms in on what you tapped last. A row above the keyboard has the keys it lacks: esc, tab, Control, Option, Command and the arrows. Control, Option and Command stay pressed for the next key. The key symbol in that row offers the VM's password, while a password field is active.
 - **More → Pointer mode** moves the pointer without clicking, for what shows only while the pointer is over it.
 
@@ -99,5 +100,6 @@ Your agents get the tool once one of your workers has had a screen; until then y
 
 - **The agent says the VM's screen can't be used.** Check that the VM runs and its worker is connected in **Settings → Workers**. If the worker is connected but has no **Screen** button, update the VM's app and restart the VM.
 - **The agent can't type the VM's password.** Only VMs that setup made have one your Mac knows, and your login keychain must be unlocked. Type the password yourself, in the VM's window or after you [take its screen over](#watch-the-screen-and-take-it-over).
-- **Typed text doesn't arrive.** Agents type by the VM's keyboard layout. While an input method is on, such as one for Chinese or Japanese, they paste the text instead, and some fields refuse a paste. Switch the VM to a plain keyboard layout.
+- **Typed text doesn't arrive.** Agents type by the VM's keyboard layout. While an input method is on, such as one for Chinese or Japanese, they paste the text instead, and some fields refuse a paste. Switch the VM to a plain keyboard layout. In the iOS Simulator, letters that the VM's layout has no keys for go through the clipboard too, so leave **Edit → Automatically Sync Pasteboard** on there.
+- **An app's password fields take no text in the iOS Simulator.** iOS offers a password of its own there, “Automatic Strong Password”, and covers the fields with it. Ask the agent to switch off **Settings → General → AutoFill & Passwords → AutoFill Passwords and Passkeys** on the simulated iPhone, once for each one you use.
 - **The live screen shows no picture.** The page says why: the VM is off or saved, its worker isn't connected, its window doesn't answer, or the VM is paused because your Mac sleeps. It shows the picture again by itself once the VM is back.
