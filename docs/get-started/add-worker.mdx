@@ -186,7 +186,7 @@ When the disk that holds the worker's files is full, the worker can't save what 
 
 What commands printed while the disk was full is lost only if the worker stops, or its machine does, before there is room. A worker can't start on a full disk, but starts by itself as soon as there is room.
 
-If the worker can't write its own files for another reason, such as wrong permissions, it starts new commands with a second keeper beside the first one, which keeps its running commands.
+If the worker can't write its own files for another reason, such as wrong permissions, it starts a second keeper (the process that runs its commands) for new commands. Commands that already run stay with the first one.
 
 #### A worker that takes no work
 
