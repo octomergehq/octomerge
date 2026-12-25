@@ -175,6 +175,19 @@ If no default is set, or it is disconnected, removed, or still preparing its wor
 
 Octomerge records a connected worker's check-in at least every 20 seconds. A worker whose last recorded check-in is 35 seconds old is shown as **Not responding**, with when it was last seen. You can still select it; work sent to it waits until it responds or is disconnected. Once its last recorded check-in is 45 seconds old it is **Disconnected** and cannot be selected until it reconnects. The otti-browser status follows the same rules.
 
+#### A worker whose disk is full
+
+When the disk that holds the worker's files is full, the worker can't save what commands print. It stays connected, and what already runs goes on:
+
+- **Running commands and terminals keep running.** You and your agents can still read what they print, type into them and stop them. The worker holds their output in memory and saves it once there is room. A command that prints more than about 4 MB meanwhile waits for the disk; its result tells the agent why.
+- **New commands and terminals are refused at once**, saying that the disk is full. So are files your agents write there, commits and other changes on that worker. An edit you save in the **Code** panel is saved, and reaches the worker once there is room.
+- **It ends by itself.** Within seconds of there being room, new commands start again. Nothing needs a restart. A terminal that is still open is a good place to make room.
+- **Updates wait.** The worker updates itself only while at least 200 MB are free on its disk.
+
+What commands printed while the disk was full is lost only if the worker stops, or its machine does, before there is room. A worker can't start on a full disk, but starts by itself as soon as there is room.
+
+If the worker can't write its own files for another reason, such as wrong permissions, it starts a second keeper (the process that runs its commands) for new commands. Commands that already run stay with the first one.
+
 #### A worker that takes no work
 
 A worker can stay connected and still take no work: its keeper, the process that runs its commands, stops answering it, for example while its disk doesn't keep up. Once that has lasted 30 seconds, Octomerge shows the worker as **Not taking work**, with since when and why: in the worker menu, in **Settings → Workers**, in `otti account workers list` and `otti workspace status` (`not taking work since 04:00 UTC (32 min; its keeper doesn't answer)`), and in their `--json` as `notTakingWork`. Meanwhile:
