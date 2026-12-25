@@ -26,7 +26,7 @@ An upload never replaces a file in the artifacts folder. When a file of the same
 
 A failed send retains local pending files. Retry to resume the same transfer rather than starting another copy; with another worker chosen, the upload starts again there. When browser draft storage and session storage are available, the same tab can restore its pending file and resume after a reload. Closing the tab or clearing browser storage can lose that resume information. Reselecting a file creates a new draft identity, not an automatic resume of an older transfer.
 
-Cancellation pauses the transfer and retains acknowledged partial bytes for resume. If the worker is unavailable, cancellation cannot be confirmed until it reconnects. Cancelling a later file does not delete earlier completed files.
+After **Cancel upload**, nothing is sent, and your text and files stay in the message box, so you can change them or send them again. Cancellation pauses the transfer and retains acknowledged partial bytes for resume. If the worker is unavailable, cancellation cannot be confirmed until it reconnects. Cancelling a later file does not delete earlier completed files.
 
 ## Browser transfers
 
