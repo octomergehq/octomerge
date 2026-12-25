@@ -203,11 +203,11 @@ https://octomerge.dev/t/<team>/s/<session>/file?path=<the file's path>
 
 The page shows the newest version shared with the team, says whose file it is, how it's shared and when, and links to the session, or to the team's files when you read only the file.
 
-You get the file exactly as it was when the message linked it. When nothing has those bytes any more, the file says why:
+You get the file exactly as it was when the message linked it. A file that Octomerge couldn't record with its message, for example because its owner's worker was offline then, opens if it hasn't been modified since the message. When a file can't open, it says why:
 
 | You see | Why |
 | --- | --- |
-| **Not shared** | The file is outside the conversation's own files, its owner stopped sharing it, or the message is from before Octomerge recorded files. |
+| **Not shared** | The file is outside the conversation's own files, its owner stopped sharing it, the message is from before Octomerge recorded files, or Octomerge can't read the file. |
 | **Changed since it was linked** | The file changed after the message linked it, and nothing kept the version it linked. A later message that links the new version opens it. |
 | **Deleted** | The file no longer exists. |
 | **Available when Alex Kim's worker is online** | Only its owner's worker has the file, and that worker is offline. |
