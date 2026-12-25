@@ -728,7 +728,9 @@ While the remediation runs, the stopped worker neither publishes nor takes in
 changes, and the other chats on that worker pause at their next step: their
 transcript shows **Paused for workspace remediation** with a link to the
 remediation chat, and they continue by themselves when it finishes. Chats on
-other workers keep running, and other workers keep synchronizing. When the
+other workers keep running, other workers keep synchronizing, and you go on
+starting chats, creating projects and archiving branches as usual (a branch
+whose files the remediation is about is archived once it finishes). When the
 remediation finishes, each paused chat continues where it stopped and shows
 **Resumed after workspace remediation**, with the same link; its agent sees
 neither card. An agent waiting for something keeps waiting: its chat, the
@@ -744,9 +746,30 @@ before it continues (an agent that is waiting is woken for it; a chat that has
 stopped isn't told). When the remediation only published your content as it
 was, nobody is told anything. The remediation chat keeps the whole account:
 what it changed, what Octomerge verified and whom it told. The banner at the top of
-the app, and `otti workspace status`, show the open remediation and what was
-refused. The banner links to the remediation chat, and doesn't show in that chat
-itself.
+the app, and `otti workspace status`, show each open remediation, its worker and
+what was refused. The banner links to the remediation chat, and doesn't show in
+that chat itself.
+
+The worker menus show such a worker as **Being repaired**:
+
+- **A new chat** can start on it: the chat waits, and starts by itself when the
+  remediation finishes, usually within minutes. **New Chat** says so; choose
+  another worker to start it now.
+- **A chat that is on it** can't move to another worker until then, since a
+  stopped worker publishes nothing to start from. If that worker is offline, it
+  can: stop the chat, then choose another worker, which starts from what the
+  offline one last published.
+- **A chat that is on another worker** can't move to it until then.
+- **The Git page** can't commit, push or pull there until then.
+
+The remediation runs only on the worker it repairs, so its chat never moves to
+another one. While that worker is offline, the remediation waits for it, and the
+banner says that the worker is disconnected. If it won't come back, remove it:
+when the worker is gone for good (you [remove it](/get-started/add-worker#a-machine’s-settings)
+or revoke its sign-in, or another machine connects under its name), there is
+nothing left to repair, and the remediation ends by itself. Its chat says so, and
+the chats it paused go on: they ask for another worker, or continue on the
+machine that has the name now.
 
 ### When the workspace is full
 
