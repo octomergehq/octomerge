@@ -29,7 +29,7 @@ What a teammate reads of a chat you share with a team ([Reading a shared session
 
 - the whole conversation, every message, tool call and its output, the images the agent's model saw, and its subagents at any depth;
 - what the agent was sent: its system prompt, with your account and project instructions, and its tool definitions, which `otti` shows ([below](#read-it-with-otti)) and the **Usage** tab's view of the latest request lists;
-- the files its messages link, attach or save, exactly as they were then ([Files](#files)), and the plan it shows;
+- the files its messages link, attach or save, and those its agent's questions link, exactly as they were then ([Files](#files)), and the plan it shows;
 - the commands the agent and its subagents run, with their output as they run, and the workers they run on, as the chat's sidebar names them;
 - the messages you queued or steered, its usage and estimated cost, and the names of the models it ran on;
 - its branch's **Git** and **Code**, read-only, for a project chat;
@@ -48,7 +48,7 @@ A published chat's subagents are published with it, at any depth, also the ones 
 
 ### Files
 
-A published chat's files open as they do for a team that reads the chat ([Files of a shared session](/platform/teams#files-of-a-shared-session)): the files its messages link, attach or save, when they are in its artifacts folder or one of its subagents', in its checkout and synchronized by the workspace, in `$OTTI_ROOT/plans/` or among its memory notes, each exactly as it was when the message linked it. A file that Octomerge couldn't record with its message doesn't open here. A file of another chat's artifacts folder opens only while that chat is published too. A link to any other file, such as one in `/tmp`, isn't readable.
+A published chat's files open as they do for a team that reads the chat ([Files of a shared session](/platform/teams#files-of-a-shared-session)): the files its messages link, attach or save, and those its agent's questions link, when they are in its artifacts folder or one of its subagents', in its checkout and synchronized by the workspace, in `$OTTI_ROOT/plans/` or among its memory notes, each exactly as it was when the message linked it. A file that Octomerge couldn't record with its message doesn't open here. A file of another chat's artifacts folder opens only while that chat is published too. A link to any other file, such as one in `/tmp`, isn't readable.
 
 ## Read a published chat
 
