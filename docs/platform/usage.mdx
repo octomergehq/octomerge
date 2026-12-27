@@ -16,13 +16,14 @@ Open **Usage** to inspect token consumption and estimated costs across your chat
 - **Token and effort breakdowns**: breaks usage down into cached input, uncached input, cache write and output tokens — with prompt-cache hit rate and estimated cache savings — plus reasoning effort (`low`, `medium`, `high`, `xhigh`, `max`).
 - **Model, Project and Day tabs**: inspect per-model, per-project and daily totals; select a model row to open its detail view and jump straight to its rate settings.
 
-Historical usage survives deleting a chat so past totals remain accurate.
+Steps count every request to a model: the agents' steps, and the requests that write the summary when a chat's context is compacted ([long conversations](/platform/workspace-chats#long-conversations)). Historical usage survives deleting a chat so past totals remain accurate.
 
 ### Model cost parameters and presets
 
 Cost figures are **estimated API-equivalent rates** (USD per 1M input, output, cache-read and cache-write tokens) rather than a live billing ledger. Open **Model prices** from **Usage** — or **Cost parameters**, **Rates**, or any model's rate chip in **Settings → Models** — to view or customize rates:
 
 - **Built-in presets** cover Open LLM Router models, Otti Connect (**Your agents**) models, and standard Anthropic, OpenAI, Bedrock and Gemini API models. Models without a preset appear as **Unpriced** with an amber indicator until you set a rate.
+- **Cache writes kept for an hour** can cost more than ones kept for five minutes. When a provider reports how long it keeps each prompt-cache write, Octomerge counts each at its own price, and a model's detail view lists both, such as **$2.75 cache write ($4.40 for 1 hour)**. Claude Code in [Your agents](/platform/your-agents) is counted the same way: by default it keeps its writes for an hour within your Claude plan's included usage, and for five minutes otherwise. A cache-write rate you set yourself applies to every write.
 - **Custom overrides** apply retroactively across historical charts and session dialogs, and are kept separate from provider model catalogs so refreshing models never overwrites your rates. Explicit `$0` rates count as priced (not unpriced).
 - **Set subscription models to $0** zeroes estimated costs for subscription-backed connections, and **Reset all to presets** restores default rates.
 
@@ -30,8 +31,37 @@ Cost figures are **estimated API-equivalent rates** (USD per 1M input, output, c
 
 Open any conversation's **⋯** / **⋮** menu and select **Usage & cost…** (which previews the tree's estimated cost and token count directly in the menu) to inspect that chat together with its entire descendant sub-agent tree:
 
-- Total estimated cost split between the session itself and its sub-agents, plus processed tokens, cache hit rate and cache savings.
+- Total estimated cost split between the session itself and its sub-agents, plus processed tokens, cache hit rate and cache savings. When the chat or its sub-agents compacted their context, a line under the totals says how many summary requests the totals include and what they cost.
 - A nested tree of the session and its sub-agents with status, model, effort, steps, cache hit rate, tokens and estimated cost — select any sub-agent row to open its chat. Opened on a sub-agent, a banner links back to the root conversation.
+
+On a large screen, your chat's menu leaves **Usage & cost…** out: the **Usage** tab of [the chat's sidebar](/platform/workspace-chats#the-chat’s-sidebar-on-a-large-screen) keeps the totals and the cost by model open beside the chat, under what the agent's context holds, and **Details** opens the tree.
+
+When viewing a [shared session](/platform/teams#reading-a-shared-session), **Usage & cost…** in the top bar's **⋮** menu shows the same breakdown for the session and the sub-agents your team can read, priced with your own model cost parameters (without exposing the owner's provider connection names or unshared sessions).
+
+## Octomerge Wrapped
+
+Octomerge Wrapped tells your year with your agents as a story, one card at a time: your tokens, messages, agent-hours, tool calls, top models and more. Open **More** in the sidebar and choose **Your 2026 Wrapped**, named for the year it opens. In January it opens last year's. If your agents worked in more than one year, choose the year on the first card.
+
+Tap the card or press **→** to go on. Tap its left side or press **←** to go back. Hold the card or press **Space** to pause, and press **Esc** to close. The last card sums up the year, with **Share**, **Save image** and **Replay**.
+
+Wrapped counts tokens as [Usage](#token-and-model-usage) does, cached input included. Days and hours follow your browser's time zone. It shows no costs.
+
+### Share your Wrapped
+
+Only you see your Wrapped until you share it. On the last card, select **Share**, then:
+
+1. Under **Cards on the link**, turn off the cards you don't want on the page. Their numbers aren't on it at all.
+2. Turn on **Project names** if the page may name your top projects.
+3. Select **Create the link**, then **Copy**.
+
+Anyone with the link opens the page without signing in. It shows your name, handle and picture and the cards you chose, never the names of your conversations. It asks search engines not to list it.
+
+The page is a snapshot: what your agents do later doesn't change it. Once your Wrapped is shared, the last card's button reads **Shared: manage** and opens the same choices again:
+
+- **Update snapshot** puts your numbers as they are now, with the cards you chose, on the page. Its link stays the same.
+- **Stop sharing** takes the page down at once. Sharing that year again gives the same link. Pictures that people saved, and link previews that other apps keep, can remain.
+
+Only you can share your Wrapped, in the app. Your agents can't.
 
 ## Workspace and limits
 
@@ -61,27 +91,27 @@ Your workspace is the files your workers synchronize: every branch's checkout, a
 | Storage: the size of those files | 10 GiB | 50 GiB |
 | Checkouts: one per branch | 5,000 | 5,000 |
 
-On a plan, the size of your files counts toward the [storage](#storage) your workspace shares with your conversations, and the page shows it there. Storage counts a file once for each place it is in: two branches that hold the same file count it twice. Sizes are binary (1 GiB is 1,024 MiB).
+Each file counts once, however many branches hold it: a new branch counts only the files no other branch holds, so a branch made from another costs only what it changes. Identical files count once too, wherever they are. The page also shows what your workspace holds counting every branch's copy. On a plan, the size of your files counts toward the [storage](#storage) your workspace shares with your conversations, and the page shows it there. Sizes are binary (1 GiB is 1,024 MiB).
 
 From 80% of a limit the page warns you. Only growth past a limit is refused: once your workspace is full, a worker with new files stops for review (a workspace remediation chat explains what it holds back, and the worker publishes by itself once there is room again), and new branches can't be created, until the workspace is under its limit again. Editing and deleting files, and archiving, keep working.
 
 ### What uses your workspace
 
-Under **What uses your workspace**, each project lists what its branches hold together, largest first, and your account's own files follow. Open a project to see each of its branches, with **Primary**, **Merged** (into the primary branch) and **Idle** (no conversation for 30 days) next to their names. A branch's **⋯** menu opens its files, or archives it: [archiving](/platform/archiving) takes the branch off your workers and out of your workspace limits, and keeps it on Octomerge until you unarchive it. The primary branch is archived only with its project.
+Under **What uses your workspace**, each project lists what its branches hold together, each file once, largest first, and your account's own files follow. Open a project to see what each of its branches adds, largest first: the files no other branch holds, which is what archiving or deleting the branch frees, with the size of its whole checkout under its name. **Primary**, **Merged** (into the primary branch) and **Idle** (no conversation for 30 days) show next to their names. A branch's **⋯** menu opens its files, or archives it: [archiving](/platform/archiving) takes the branch off your workers and out of your workspace limits, and keeps it on Octomerge until you unarchive it. The primary branch is archived only with its project.
 
-`otti workspace status` shows the same totals against your limits.
+`otti workspace status` shows the same totals against your limits, and what your workspace holds counting every branch's copy.
 
 ## Conversations
 
-**Conversations** shows what your conversations hold: their messages, tool calls and results, and the images and files stored for their models, at their full size, and the share of each. On a plan, they count toward the [storage](#storage) they share with your workspace. A conversation counts in full whatever its state: one you archived, and one whose history waits in [slower storage](/platform/persistence) because nobody opened it for a while. A sub-agent is a conversation of its own, and so is a fork, which holds its own copy of the history it was forked from. Records Octomerge keeps of each run and tool operation, and the [search index](/cli/otti#search-conversations), don't count. What a conversation adds counts within seconds.
+**Conversations** shows what your conversations hold: their messages, tool calls and results, the images and files stored for their models, and the output of their agents' commands, which Octomerge keeps once a command ends ([Command output](/platform/persistence#command-output)), at their full size, and the share of each. On a plan, they count toward the [storage](#storage) they share with your workspace. A conversation counts in full whatever its state: one you archived, and one whose history waits in [slower storage](/platform/persistence) because nobody opened it for a while. A sub-agent is a conversation of its own, and so is a fork, which holds its own copy of the history it was forked from. Records Octomerge keeps of each run and tool operation, and the [search index](/cli/otti#search-conversations), don't count. What a conversation adds counts within seconds.
 
-Your largest conversations are listed below the total, largest first, with where each one is and when it was last active. Open one from its name, or delete it from its **⋯** menu: deleting a conversation erases its messages, tool results, images and files within minutes, and its size leaves the total at once. Its sub-agents stay, and so do files its agent saved on your workers ([Delete session…](/platform/workspace-chats)).
+Your largest conversations are listed below the total, largest first, with where each one is and when it was last active. Open one from its name, or delete it from its **⋯** menu: deleting a conversation erases its messages, tool results, images, files and command output within minutes, and its size leaves the total at once. Your workers delete its artifacts folder too, which never counts toward your storage. Its sub-agents stay ([Delete session…](/platform/workspace-chats)).
 
 `otti workspace status` shows the same total.
 
 ## Archive
 
-Archived branches count toward your archive quota instead of your workspace: 50 GiB of archived files (by size), 250 GiB on the Pro plan. Archiving more than the quota holds is refused; to make room, delete archived branches you no longer need, in **Archived** (under **More** in the sidebar) or with `otti -p PROJECT delete branch BRANCH --confirm`.
+Archived branches count toward your archive quota instead of your workspace: 50 GiB, 250 GiB on the Pro plan. The quota counts what only archived branches keep, each file once: a file a live branch also holds counts toward your workspace, not your archive. Archiving more than the quota holds is refused; to make room, delete archived branches you no longer need, in **Archived** (under **More** in the sidebar) or with `otti -p PROJECT delete branch BRANCH --confirm`.
 
 ## Project history
 

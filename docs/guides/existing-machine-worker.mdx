@@ -12,7 +12,7 @@ Using hardware you already own costs $0 extra and gives agents direct access to 
 
 Every worker needs:
 
-- **Bun 1.3+** (`bun --version`)
+- **Bun 1.4+** (`bun --version`; `bun upgrade` updates it)
 - **Node.js 18+ with npm** (`node --version`)
 - **`/usr/bin/git` 2.42+** (`/usr/bin/git --version` — Ubuntu 24.04, Debian 13+, or updated Xcode Command Line Tools on macOS; see [Connect a worker](/get-started/add-worker) for upgrading older Ubuntu/Debian Git)
 - **Docker** *(optional)* — add your Linux user to the `docker` group (`sudo usermod -aG docker "$USER"`) or install Docker Desktop / OrbStack on macOS with system CLI symlinks in `/usr/local/bin`.
@@ -40,7 +40,7 @@ If `otti-worker` is not found in new terminals, add `export PATH="$HOME/.bun/bin
 
 ### 2. Sign in
 
-Run `otti-worker auth` (or copy the paired `otti-worker auth --pair …` command from **Settings → Workers** or onboarding's **Worker** step to approve right on the page):
+Run `otti-worker auth` (or copy the paired `otti-worker auth --pair …` command from the **Add worker or remote** dialog, in a conversation's worker menu or on **Settings → Workers**, or from onboarding's **Worker** step, to approve right there):
 
 ```bash
 otti-worker auth
@@ -67,7 +67,7 @@ otti account workers list
 
 Stop the foreground test with **Ctrl+C**, then install a persistent background service so the worker starts automatically on login or boot:
 
-- **macOS (`launchd`):** create `~/Library/LaunchAgents/dev.r5d.worker.plist` and load it with `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.r5d.worker.plist` — copy the full plist from [Run the worker as a service (macOS)](/get-started/worker-service#macos-launchd).
+- **macOS (`launchd`):** create `~/Library/LaunchAgents/dev.octomerge.worker.plist` and load it with `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.octomerge.worker.plist` — copy the full plist from [Run the worker as a service (macOS)](/get-started/worker-service#macos-launchd).
 - **Linux (`systemd`):** install a system unit or rootless user unit with `RestartPreventExitStatus=78` and `loginctl enable-linger "$USER"` — see [Run the worker as a service (Linux)](/get-started/worker-service#linux-systemd).
 
 ---
@@ -107,7 +107,7 @@ ssh "$SSH_HOST" 'export PATH="$HOME/.bun/bin:$PATH"; otti-worker auth start --no
 ```
 
 - If `status` is `"current"`, the host already has a valid Full-access sign-in — skip to step 3.
-- Otherwise, `auth start` keeps the secret `deviceCode` strictly on the remote host in a `0600` pending-auth file (`~/.config/r5d/r5dctl/pending-auth.json`) and prints `verificationUriComplete` and `userCode` without exposing `deviceCode`.
+- Otherwise, `auth start` keeps the secret `deviceCode` strictly on the remote host in a `0600` pending-auth file (`~/.config/otti/pending-auth.json`) and prints `verificationUriComplete` and `userCode` without exposing `deviceCode`.
 
 Open `verificationUriComplete` in your browser and click **Approve**, then finish authorization over SSH:
 
@@ -167,6 +167,6 @@ otti account workers list
 
 To inspect logs on the remote host, run `ssh "$SSH_HOST" 'journalctl -u otti-worker -n 50 --no-pager'` (or add `--user` for a user service).
 
-## Disconnect or retire a machine
+## Shut down or retire a machine
 
-Stop the service (`sudo systemctl disable --now otti-worker` on Linux, or `launchctl bootout gui/$(id -u)/dev.r5d.worker` on macOS), let any pending workspace sync finish first (`otti workspace sync --worker <label>`), then run `otti account workers forget <label>` or disconnect it under **Settings → Workers**.
+While the worker is still connected, open **Shut down or remove…** in its settings (or its **⋯** menu in **Settings → Workers**). **Remove it**, or `otti account workers remove <label>`, publishes its changes, stops it for good and deletes its files on the machine (keep them with the form's checkbox, or `--keep-files`). Then stop and disable the service (`sudo systemctl disable --now otti-worker` on Linux, or `launchctl bootout gui/$(id -u)/dev.octomerge.worker` on macOS, with your LaunchAgent's label if you gave it another): a systemd unit set up as above leaves the worker stopped, but launchd starts it again, and it connects again if you kept its sign-in. To only stop it and keep it listed, choose **Shut it down** instead (`otti account workers shutdown <label>`); to sign the machine out as well, choose that in the form's sign-in section.
