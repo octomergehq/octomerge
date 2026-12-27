@@ -120,7 +120,7 @@ Pull and Push on a branch's **Git** page work for SSH and HTTPS remotes as for G
 
 ### Reviews on an SSH remote
 
-Octomerge doesn't look up the merge requests or pull requests of an SSH remote's host. When a conversation opens one (an agent with the host's CLI, such as `glab`, or you in the host's web pages), it attaches the link to the conversation, and the branch shows it as its review, without its state:
+Octomerge doesn't look up the merge requests or pull requests of an SSH remote's host. When a chat opens one (an agent with the host's CLI, such as `glab`, or you in the host's web pages), it attaches the link to the chat, and the branch shows it as its review, without its state:
 
 ```bash
 otti session work-items add --url https://git.example.com/group/repo/-/merge_requests/12 --icon pull-request
@@ -132,11 +132,11 @@ Other remotes you add yourself with `git remote add`, and any host Octomerge has
 
 Over HTTPS, your agents' `git fetch`, `git pull` and `git push` in the project's checkout use the remote's credential, and `git clone` of another repository on a host with an account credential works anywhere, for example in a chat without a project. Hosts Octomerge has no credential for use your own credential helpers on the worker.
 
-Commands Octomerge runs on the worker can read the key and credential files Octomerge delivers: the project's key or token in that project's conversations, and your account keys and HTTPS host credentials in all of your conversations. Octomerge never puts a key or token in a prompt or transcript.
+Commands Octomerge runs on the worker can read the key and credential files Octomerge delivers: the project's key or token in that project's chats, and your account keys and HTTPS host credentials in all of your chats. Octomerge never puts a key or token in a prompt or transcript.
 
 ## What Octomerge reads and fetches from the remote
 
-Octomerge shows how each branch stands against the remote's branch of the same name: in step, commits not pushed, commits behind, or diverged, in the sidebar (**↑2** on a session's row, the rest in its card), in the branch's header and on its **Git** page, which always agree. To know, it reads the heads of the remote's branches, all of them in one request, and keeps those of your project's branches: after a conversation finishes, after Pull and Push, when you open a branch, and every few minutes while the project is in use. When a read fails, Octomerge keeps what the last read said and adds **Remote unavailable**, with why and when the remote was last read.
+Octomerge shows how each branch stands against the remote's branch of the same name: in step, commits not pushed, commits behind, or diverged, in the sidebar (**↑2** on a chat's row, the rest in its card), in the branch's header and on its **Git** page, which always agree. To know, it reads the heads of the remote's branches, all of them in one request, and keeps those of your project's branches: after a chat finishes, after Pull and Push, when you open a branch, and every few minutes while the project is in use. When a read fails, Octomerge keeps what the last read said and adds **Remote unavailable**, with why and when the remote was last read.
 
 When a branch on the remote has commits Octomerge doesn't have, because someone pushed them from outside Octomerge (a teammate, CI, the host's web editor), Octomerge fetches those commits to count them:
 
@@ -165,12 +165,12 @@ Someone pushed a branch that Octomerge doesn't have: a teammate, a collaborator 
 
 - **Not merged** (the default): branches with commits your primary branch doesn't have, and no pull request merged or closed at their last commit (a branch pushed again after its pull request was closed, or a new branch that reuses an old name, is listed). **With a pull request** and **All** list more; the end of the list says how many more are merged or closed.
 - **Find a branch** by part of its name, or **paste a link**: a branch's page (`…/tree/ft/checkout-v2`) or a pull request (`…/pull/409`) finds its branch.
-- **Add** adds the branch to Octomerge under its own name, at the remote branch's latest commit. While it is added, the row says what it does: fetching it from the repository, storing its history (with its size), creating its checkout; a big repository's branch can take a few minutes. It then shows under **In Octomerge**, ready for a session; Pull and Push go to the same branch on the remote, and its pull request is the branch's review. If adding it fails, the row says why, with **Retry**.
+- **Add** adds the branch to Octomerge under its own name, at the remote branch's latest commit. While it is added, the row says what it does: fetching it from the repository, storing its history (with its size), creating its checkout; a big repository's branch can take a few minutes. It then shows under **In Octomerge**, ready for a chat; Pull and Push go to the same branch on the remote, and its pull request is the branch's review. If adding it fails, the row says why, with **Retry**.
 - The row's menu: **Add to Octomerge**, the same; **New branch from it…** under another name (pushes then go to that name); the pull request; the branch on the remote's site; **Copy name**.
 
 Afterwards it is a branch like any other: when its author pushes again, the branch shows how many commits it is behind, and **Pull** on its **Git** page brings them in.
 
-New chat's branch menu lists the same branches under **Only on GitHub**, after yours, and typing searches them too; picking one adds it when you send your message. Pasting a link there works as well. In the Projects tab, a project's **New session on** lists the five newest under **Only on GitHub**, after your latest branches: choosing one adds it and opens New Chat with it selected.
+New chat's branch menu lists the same branches under **Only on GitHub**, after yours, and typing searches them too; picking one adds it when you send your message. Pasting a link there works as well. Under **All projects**, a project's **New chat on** lists the five newest under **Only on GitHub**, after your latest branches: choosing one adds it and opens New Chat with it selected.
 
 To start a branch of **another name** from one of them, use **New branch…** with **Repository branch**: it lists the remote's branches to start from (or type any branch's name), and says where pushes go: to the new branch's name, not to the branch it starts from.
 
@@ -188,7 +188,7 @@ otti -p my-project create branch ft/checkout-v2 --source remote:ft/checkout-v2
 
 ## Branch history on every worker
 
-Every worker keeps a checkout of every branch of your projects, set up in the background and kept current as branches move, whichever worker their conversations run on. A checkout starts with the branch's latest 50 commits. Older history and earlier versions of files come from Octomerge when a Git command needs them, through the checkout's `otti` remote, so `git log -p` and `git blame` work as usual. For more history at once:
+Every worker keeps a checkout of every branch of your projects, set up in the background and kept current as branches move, whichever worker their chats run on. A checkout starts with the branch's latest 50 commits. Older history and earlier versions of files come from Octomerge when a Git command needs them, through the checkout's `otti` remote, so `git log -p` and `git blame` work as usual. For more history at once:
 
 ```bash
 git fetch --deepen=200 otti my-branch
@@ -211,7 +211,7 @@ The project's **Repository** settings show the remote, the key it uses with its 
 - **Sync with GitHub**: when a connected GitHub repository was renamed or transferred, refreshes the stored remote URL, repository name, team links, and worker `origin` remotes using its stable GitHub repository ID. If another repository has taken its old name, you choose which one the project uses instead ([When a GitHub repository is renamed](#when-a-github-repository-is-renamed)).
 - **Retry import**: when the repository's import failed or stopped before it finished ([If an import fails](#if-an-import-fails)).
 
-In the project's **General** settings, you can also **rename the project** (its slug and `projects/<slug>/<branch>` checkout directory) across storage and connected workers while keeping all conversations, branches, archives, environment variables, shares, and schedules. Stop active conversations and running commands in the project first, and make sure every active workspace worker is updated.
+In the project's **General** settings, you can also **rename the project** (its slug and `projects/<slug>/<branch>` checkout directory) across storage and connected workers while keeping all chats, branches, archives, environment variables, shares, and schedules. Stop active chats and running commands in the project first, and make sure every active workspace worker is updated.
 
 For an HTTPS remote they show which credential it uses, the project's own or your account's for the host, and when it was saved and last used. **Replace credentials** checks the new ones before switching to them while the remote works; **Use account credential instead** deletes the project's own token. Removing the remote deletes the project's token: revoke it on the host too if nothing else uses it.
 
@@ -222,7 +222,7 @@ Octomerge knows a GitHub repository by two things: its URL, which Git uses (ever
 Once another repository takes the old name, for example when you rename a repository to make way for a new one, the URL leads to the new repository and the ID to the renamed one. Octomerge notices at its next read of the remote, within minutes while the project is active, and from then on shows neither repository's state: the project's **Repository** settings, its **Branches** page and each branch say that the URL and the repository no longer match, each branch's remote state is unknown, and so is its pull request. Choose which repository the project uses:
 
 - **Follow the rename**: keep the repository the project was connected to. The project's URL and every checkout's `origin` move to the repository's new name; the project keeps its own name.
-- **Switch to the repository at the URL**: use the repository now at the URL, where the checkouts already push. The project keeps its branches, history and conversations, and the checkouts keep their `origin` with its remote-tracking branches.
+- **Switch to the repository at the URL**: use the repository now at the URL, where the checkouts already push. The project keeps its branches, history and chats, and the checkouts keep their `origin` with its remote-tracking branches.
 
 Either takes one step, and Octomerge reads the remote again at once. **Sync with GitHub** doesn't choose for you while another repository has the URL: it says so and names both. From the command line, `otti -p PROJECT remote status` shows the two repositories, and `otti -p PROJECT remote sync --follow-rename` or `--switch-to-url` chooses. If GitHub no longer shows the repository the project was connected to (it was deleted, or your GitHub connection lost access to it), only the switch is offered; if the URL leads to no repository your GitHub connection can see, only following the rename.
 

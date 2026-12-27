@@ -161,11 +161,11 @@ Before stopping manually, run `otti workspace sync --worker beam-1` (or **Sync w
 
 ## Keep it running while you use it
 
-Beam's idle timer tracks CLI and API calls (`last_active_at + idle_timeout`), not background systemd services, so Beam can stop a VM while agents are still working on it. You can either turn idle sleep off (`beam vm update beam-1 --ttl 0`) or run a chat in **Chats** on the worker with the `beam-keepalive` skill below.
+Beam's idle timer tracks CLI and API calls (`last_active_at + idle_timeout`), not background systemd services, so Beam can stop a VM while agents are still working on it. You can either turn idle sleep off (`beam vm update beam-1 --ttl 0`) or run a chat without a project on the worker with the `beam-keepalive` skill below.
 
 Ten minutes before each idle deadline, the chat checks the worker:
 
-- **In use**: another session on the worker has `runState` `running` or `queued`, a command runs for an agent (including background dev servers), or a terminal ran or printed within the last 30 minutes. The chat bumps Beam's activity timer with `beam vm metrics` (falling back to `beam vm exec -- true`) and logs one line, such as *Extended to 15:42 UTC: 2 agents working, dev server on :3000*.
+- **In use**: another chat on the worker has `runState` `running` or `queued`, a command runs for an agent (including background dev servers), or a terminal ran or printed within the last 30 minutes. The chat bumps Beam's activity timer with `beam vm metrics` (falling back to `beam vm exec -- true`) and logs one line, such as *Extended to 15:42 UTC: 2 agents working, dev server on :3000*.
 - **A terminal idle for more than 30 minutes** doesn't count: the chat closes it and says so.
 - **Not in use**, and no command ended in the last 15 minutes: the chat publishes the worker's workspace and stops (or pauses) the VM cleanly. The chat pauses with the worker and continues automatically the next time you start the VM.
 
@@ -175,8 +175,8 @@ If a check fails (for example because your model provider is down), Beam's idle 
 
 1. **A Beam API token.** In Beam's dashboard, create a workspace API token.
 2. **An account secret.** In Octomerge, open **Settings → Secrets** and add the token as `BEAM_TOKEN` ([Secrets](/platform/shell-environment#secrets)). Every agent of your account can use it in its commands; agents never see secret values in chat.
-3. **The skill.** Open **Skills** from the sidebar's **More** tab, choose **New skill**, name it `beam-keepalive`, and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
-4. **The chat.** Start a chat in **Chats**, select your Beam worker in the composer's worker menu, and send:
+3. **The skill.** Open **Skills** from the menu under your name in the sidebar (on a phone, the sidebar's **More** tab), choose **New skill**, name it `beam-keepalive`, and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
+4. **The chat.** Start a chat with **No project**, select your Beam worker in the composer's worker menu, and send:
 
    > Use the beam-keepalive skill to keep this worker (beam-1) alive while it's in use, and stop it when it's idle.
 

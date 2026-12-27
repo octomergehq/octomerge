@@ -15,7 +15,7 @@ Account files apply across your projects and workers. They synchronize with the 
 
 ## Write instructions
 
-Use **Settings → Instructions** to view, edit and delete account instructions, and a project's **Settings → Instructions** for its [private instructions](#private-project-instructions). For a branch, choose **Settings** in the branch's header (on a phone, among the tabs that the panel button in a chat's top bar opens), or **Branch settings** in the menu of one of its sessions in the sidebar, then **Instructions & skills**, to edit its root `AGENTS.md`, view nested instruction files, and see available account and project skills. Viewing and saving work even when no worker is online.
+Use **Settings → Instructions** to view, edit and delete account instructions, and a project's **Settings → Instructions** for its [private instructions](#private-project-instructions). For a branch, choose **Settings** in the branch's header (on a phone, among the tabs that the panel button in a chat's top bar opens), or **Branch settings** in the menu of one of its chats in the sidebar, then **Instructions & skills**, to edit its root `AGENTS.md`, view nested instruction files, and see available account and project skills. Viewing and saving work even when no worker is online.
 
 Keep `AGENTS.md` focused on standing instructions, such as test commands, coding conventions, and project boundaries. More-specific instruction files override broader ones for the paths they cover: nested files override the project root, which overrides account instructions. Your explicit request takes precedence over all of them. Agents are told to read nested `AGENTS.md` files before working in those directories.
 
@@ -23,7 +23,7 @@ Account instructions have a 100,000-character limit. Long project instruction fi
 
 To remove your account instructions, choose **Delete** in **Settings → Instructions** and confirm. Agents receive no account instructions from their next model request, every worker deletes its copy of the file, and the page says you have no account `AGENTS.md` yet. Delete removes the version the page shows: if somebody, or an agent, changed the file since the page loaded it, nothing is deleted and the page shows the current version. An empty `AGENTS.md` gives agents nothing either, but it stays a file until you delete it.
 
-To see how much of the agent's context your instructions and skills use, or to leave them out of one conversation, hover the composer's context meter: see [What the agent's context holds](/platform/workspace-chats#what-the-agent’s-context-holds).
+To see how much of the agent's context your instructions and skills use, or to leave them out of one chat, hover the composer's context meter: see [What the agent's context holds](/platform/workspace-chats#what-the-agent’s-context-holds).
 
 You can also use the [CLI](/cli/otti#account-instructions-and-credentials):
 
@@ -54,7 +54,7 @@ otti -p my-app instructions delete
 
 ## Create a skill
 
-Skills are reusable procedures. Open **Skills** from the sidebar's **More** tab to browse account skills and project skills on each project's default branch. A branch's **Settings → Instructions & skills** shows that branch's versions. Choose **New skill**, give it a name and description, and edit the generated `SKILL.md` template. You can also ask an agent to create a skill at either scope.
+Skills are reusable procedures. Open **Skills** from the menu under your name in the sidebar (on a phone, the sidebar's **More** tab) to browse account skills and project skills on each project's default branch. A branch's **Settings → Instructions & skills** shows that branch's versions. Choose **New skill**, give it a name and description, and edit the generated `SKILL.md` template. You can also ask an agent to create a skill at either scope.
 
 A skill is a folder containing `SKILL.md`, with optional `scripts/`, `references/`, and `assets/` folders:
 
@@ -73,9 +73,23 @@ description: Review a release candidate and its test results before publishing a
 
 Names use lowercase letters, digits, and single hyphens, with no leading or trailing hyphen, and are at most 64 characters. The `name` must match the folder; if omitted, the folder name is used. `description` is required and is at most 1,024 characters. It should explain what the skill does and when to use it. Keep the body under 500 lines and move supporting detail into referenced files.
 
-Agents look skills up instead of carrying a list of them: before a task, an agent runs `otti get skills`, which lists the skills its chat can use with their names, descriptions and paths, not their full text. When a task matches a skill, the agent reads its `SKILL.md` first and loads supporting files as needed. Adding, editing or deleting a skill therefore doesn't change what running agents were sent, so their prompt cache stays valid; an agent that already listed the skills sees a new one when it lists them again, for example when you name it. Invalid front matter is flagged in the browser and listed apart, with why, instead of with the skills to use. Account and project skills with the same name are both listed, with their scopes. Chats without a project get account skills; project chats and subagents also get their own project's skills. Workspace repair sessions receive instructions but no skills.
+Agents look skills up instead of carrying a list of them: before a task, an agent runs `otti get skills`, which lists the skills its chat can use with their names, descriptions and paths, not their full text. When a task matches a skill, the agent reads its `SKILL.md` first and loads supporting files as needed. Adding, editing or deleting a skill therefore doesn't change what running agents were sent, so their prompt cache stays valid; an agent that already listed the skills sees a new one when it lists them again, for example when you name it. Invalid front matter is flagged in the browser and listed apart, with why, instead of with the skills to use. Account and project skills with the same name are both listed, with their scopes. Chats without a project get account skills; project chats and sub-agents also get their own project's skills. Workspace repair chats receive instructions but no skills.
 
 You can run the same lookup yourself: `otti -s SESSION_ID get skills` lists a chat's skills, `otti -p PROJECT -b BRANCH get skills` a branch's, and `otti get skills` your account's.
+
+## Use a skill in a message
+
+Agents choose skills by themselves, and you can name one yourself. Type `/` in the message box, at the start of the message or after a space: the list shows the skills the chat can use, its project branch's and your account's, each with its name and description. Type on to find one by its name, then choose it with the arrow keys and Enter or Tab, or by selecting it. If you know the name, type it whole and write on: `/review-release the April build`.
+
+The skill stands in your message as a chip that points the agent to it. The agent reads the skill's `SKILL.md` before it starts on your message, and what you write around the chip says what to use the skill for, such as the version to review. Backspace removes the chip. Nothing runs when you add a skill.
+
+- **A question about a skill.** "Why did `/deploy-staging` fail yesterday?" is only a question: the agent answers it and doesn't deploy.
+- **Several skills.** A message can name more than one.
+- **A skill you edit meanwhile.** The agent reads the skill as it is when it gets to your message, also when the message waited in the queue.
+- **A skill that is gone.** If the skill was deleted or renamed, or is on another branch, its chip is crossed out in the message box: remove it, or choose another one. If you send it anyway, the agent tells you that it can't find the skill.
+- **Text that starts with /.** A path such as `/etc/hosts` stays text, and so does a slash inside a path or an address. If your text is a skill's name and you mean the text, press Escape: the list closes, and the text is sent as you typed it.
+
+In **New Chat** the list shows the skills of the project and branch you chose, and without a project your account's. `/` also works when you edit a message, a draft or a queued message, and in the notes of your reply to the agent's questions.
 
 ## Saves, synchronization, and conflicts
 
@@ -89,4 +103,4 @@ New account files outside project checkouts count toward the 5 MiB of new conten
 
 Existing account instructions are moved into `AGENTS.md` during the installation upgrade. If that file already has different content, it is kept and the old instructions are preserved as `AGENTS.account-instructions.md` for you to merge.
 
-Explicit `$skill` invocation, catalogs, plugin skills, skill-defined permissions, and discovery of skills inside nested project directories are not supported. `CLAUDE.md` is not a fallback instruction filename.
+Catalogs, plugin skills, skill-defined permissions, and discovery of skills inside nested project directories are not supported. `CLAUDE.md` is not a fallback instruction filename.
