@@ -77,6 +77,20 @@ Agents look skills up instead of carrying a list of them: before a task, an agen
 
 You can run the same lookup yourself: `otti -s SESSION_ID get skills` lists a chat's skills, `otti -p PROJECT -b BRANCH get skills` a branch's, and `otti get skills` your account's.
 
+## Use a skill in a message
+
+Agents choose skills by themselves, and you can name one yourself. Type `/` in the message box, at the start of the message or after a space: the list shows the skills the chat can use, its project branch's and your account's, each with its name and description. Type on to find one by its name, then choose it with the arrow keys and Enter or Tab, or by selecting it. If you know the name, type it whole and write on: `/review-release the April build`.
+
+The skill stands in your message as a chip that points the agent to it. The agent reads the skill's `SKILL.md` before it starts on your message, and what you write around the chip says what to use the skill for, such as the version to review. Backspace removes the chip. Nothing runs when you add a skill.
+
+- **A question about a skill.** "Why did `/deploy-staging` fail yesterday?" is only a question: the agent answers it and doesn't deploy.
+- **Several skills.** A message can name more than one.
+- **A skill you edit meanwhile.** The agent reads the skill as it is when it gets to your message, also when the message waited in the queue.
+- **A skill that is gone.** If the skill was deleted or renamed, or is on another branch, its chip is crossed out in the message box: remove it, or choose another one. If you send it anyway, the agent tells you that it can't find the skill.
+- **Text that starts with /.** A path such as `/etc/hosts` stays text, and so does a slash inside a path or an address. If your text is a skill's name and you mean the text, press Escape: the list closes, and the text is sent as you typed it.
+
+In **New Chat** the list shows the skills of the project and branch you chose, and without a project your account's. `/` also works when you edit a message, a draft or a queued message, and in the notes of your reply to the agent's questions.
+
 ## Saves, synchronization, and conflicts
 
 A save in the UI or CLI reaches agents on their next model request for `AGENTS.md`, and the next time they list skills for a skill. An edit made on a worker reaches the other workers and Octomerge within seconds, once the worker has synchronized it; until then an agent can read the local file directly.
@@ -89,4 +103,4 @@ New account files outside project checkouts count toward the 5 MiB of new conten
 
 Existing account instructions are moved into `AGENTS.md` during the installation upgrade. If that file already has different content, it is kept and the old instructions are preserved as `AGENTS.account-instructions.md` for you to merge.
 
-Explicit `$skill` invocation, catalogs, plugin skills, skill-defined permissions, and discovery of skills inside nested project directories are not supported. `CLAUDE.md` is not a fallback instruction filename.
+Catalogs, plugin skills, skill-defined permissions, and discovery of skills inside nested project directories are not supported. `CLAUDE.md` is not a fallback instruction filename.

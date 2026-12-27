@@ -222,6 +222,8 @@ When a new version of Octomerge is released, an open tab shows **New version ava
 
 Type `@` in the chat input to reference another workspace project. Select a project, then a branch, using the arrow keys and Enter or Tab, or click a suggestion. Escape closes the suggestions. You can also type a full reference such as `@ricsam/ai-gateway/main` directly; branch names containing slashes are supported. The agent resolves the reference to that branch’s checkout on the conversation’s selected worker. Referencing a project does not switch workers or create a missing checkout.
 
+Type `/` to use a skill in your message: see [Use a skill in a message](/platform/agent-instructions-and-skills#use-a-skill-in-a-message).
+
 Press the Up arrow in an empty chat input to bring back your previous message. Keep pressing Up for earlier messages and Down for later ones; Down after the most recent message empties the input again. As soon as you edit the text, it becomes an ordinary draft and the arrow keys move the cursor again. Recalled messages bring back their text only, not their attached files, and are not saved as a draft until you edit them. The history holds your own messages in the conversation, including messages this browser sent that are still queued; in **New Chat** it holds the first messages of chats you started from this browser.
 
 When the agent works from a plan, it shows you the plan: a checklist Markdown file in the workspace (an H1 title and a `## Tasks` section of `- [ ] task-id: Description` lines), anywhere in the synchronized workspace, such as `$OTTI_ROOT/plans/<project>/<name>.md` or a file in the project. A plan banner above the chat input then shows its title and how many tasks are done, in one line; while the agent works, it also names the task in progress. Select the banner to open the plan over the page: its title, its progress and its tasks, and the button at its top to read the whole file. Each task shows a line or two, with its Markdown formatting; select a task to read all of it, with its ID and its line in the file, and **Show less** to close it again. A plan of more than 12 tasks folds each run of three or more done tasks into one line that says how many there are and names the first of them, so the tasks that are left stay in view, in the plan's order; select that line to show those tasks, and again to fold them. Such a plan also has a filter: type words to see only the tasks whose ID or text holds all of them, done or not, each from where its first match is. The banner stays after the agent finishes, until the agent shows another plan or stops showing one. On a large screen the plan is in [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen) instead, in its **Plan** tab.
@@ -1207,7 +1209,7 @@ notifications.
 The Octomerge app for iPhone is Octomerge on your phone: it shows the same
 chats, **New chat**, Settings and everything else you use on octomerge.dev,
 and it notifies you on your phone. Your messages, pasted images and files, the
-`@` list and drafts work as they do on the web.
+`@` and `/` lists and drafts work as they do on the web.
 
 To sign in, tap **Continue with Google**, **Continue with Apple** or
 **Continue with GitHub** in the app. iOS asks whether Octomerge may use
