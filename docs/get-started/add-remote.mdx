@@ -23,7 +23,7 @@ Approve the sign-in on the page that showed its command: the sign-in command the
 otti-worker start --remote --label gpu-box --cwd ~/experiments
 ```
 
-Nothing is synchronized to a remote: it keeps no checkouts. Its only own files are the conversations' artifacts folders (see below). All other options of `otti-worker start` work as for a worker (`--base-url`, `--config`, `--root`, `--shell`, `--description`, `--no-auto-update`) except `--initial-sync`. A remote updates itself like a worker, and running commands and terminals keep running across an update. Terminals on a remote need what a worker's need: macOS, or Linux with glibc 2.28 or newer on x64 or arm64 ([Terminals](/get-started/add-worker#terminals)); a remote on Windows has them too ([On Windows](#on-windows)).
+Nothing is synchronized to a remote: it keeps no checkouts. Its only own files are the conversations' artifacts folders (see below), each of which is deleted with its conversation. All other options of `otti-worker start` work as for a worker (`--base-url`, `--config`, `--root`, `--shell`, `--description`, `--no-auto-update`) except `--initial-sync`. A remote updates itself like a worker, and running commands and terminals keep running across an update. Terminals on a remote need what a worker's need: macOS, or Linux with glibc 2.28 or newer on x64 or arm64 ([Terminals](/get-started/add-worker#terminals)); a remote on Windows has them too ([On Windows](#on-windows)).
 
 ### Keep it up without logging in
 
