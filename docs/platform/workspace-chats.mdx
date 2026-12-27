@@ -721,8 +721,8 @@ conflict it resolves the markers, or compares the worker's version with the
 other copies and keeps the work of both. For content that is too large it
 decides, per path, whether it is disposable (excluded with an ignore rule) or
 something a project needs (published as it is, or excluded only when a clean
-worker can rebuild or download it); if it cannot tell, it asks you in its
-chat.
+worker can rebuild or download it). When it can't tell, or can't finish safely
+by itself, it asks you in its chat, and your answer lets it go on.
 
 While the remediation runs, the stopped worker neither publishes nor takes in
 changes, and the other chats on that worker pause at their next step: their
@@ -750,7 +750,15 @@ the app, and `otti workspace status`, show each open remediation, its worker and
 what was refused. The banner links to the remediation chat, and doesn't show in
 that chat itself.
 
-The worker menus show such a worker as **Being repaired**:
+A remediation goes on by itself while its agent works on it. When the agent asks
+you something, has stopped or ended without finishing, the remediation waits for
+you, and the chats on that worker wait with it. The banner,
+**Settings → Workers**, **New Chat** and the waiting chats then say that the
+repair of that worker needs you, and why, with a link to the remediation chat:
+answer the question there, choose **Resume**, or send the agent a message.
+
+The worker menus show such a worker as **Being repaired**, or as **Repair needs
+you** while the remediation waits for you:
 
 - **A new chat** can start on it: the chat waits, and starts by itself when the
   remediation finishes, usually within minutes. **New Chat** says so; choose
