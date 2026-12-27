@@ -154,7 +154,7 @@ Claude Code, Codex and Antigravity keep a chat in their own session on your comp
 - A chat you start with one of your agents continues with that agent, with any of its models, for as long as you like.
 - You can switch such a chat to an API model at any time. That is for good: the agent's session doesn't have the API model's turns, so your agents can't continue the chat afterwards.
 - A chat that started with an API model, or that another of your agents worked in, can't switch to your agents: the model menu leaves them out and says why. Start a new chat for the agent.
-- In a chat your agent runs, **Continue from here** and **Edit message** aren't available: the agent's session can't go back to an earlier point. **Fork conversation from here** works, and the fork continues with an API model.
+- In a chat your agent runs, **Continue from here** and **Edit message** aren't available: the agent's session can't go back to an earlier point. **Fork chat from here** works, and the fork continues with an API model.
 - If the agent's computer no longer has its session for the chat (it was deleted there, or the agent cleaned up old sessions), the chat says so, and continues with an API model.
 
 If the computer goes away during a turn, because Otti Connect stopped or the computer slept or lost its network, the chat says so, for example "Codex could not finish the turn: Otti Connect on your agent host home-server stopped during the turn. Send a message to go on." Your next message carries on there: the agent's session for the chat lives on that computer only, so another computer can't continue it. While the computer is away, the chat says so: start Otti Connect there again (**Settings → Your agents** shows the command) and send the message again, or continue the chat with an API model. For a chat's first turn, when none of your computers with the agent is connected, the chat says so: start Otti Connect on one of them, then send the message again.
@@ -213,7 +213,7 @@ In the Docker image, `otti-connect` is on the `PATH`: `docker exec otti-connect 
 - Each command and file operation of the agent goes from your computer through Octomerge to the chat's worker and back: quick enough for edits and commands, slower than an agent on the worker itself for many small reads.
 - The agent's computer has to stay on and connected while the agent works, even when the chat's files are on an always-on worker. It doesn't go to sleep by itself meanwhile, but closing a laptop's lid still puts it to sleep, which ends the turn it was running ([Keep the computer awake](/get-started/add-worker#keep-the-computer-awake)). For agents that keep working while your laptop is closed, use an [always-on computer](#run-it-in-docker-on-an-always-on-computer).
 - A turn whose chat only waits, for you or for another agent, doesn't keep the computer awake. If the computer sleeps when the chat is to go on, the chat stops and names the computer it needs: wake it, then send a message.
-- Antigravity takes only so many tools from one connection, so Octomerge offers it the shell, file and conversation tools first. The browser is two of those tools, one that looks up the browser's tools and one that calls them, so Antigravity gets all of it.
+- Antigravity takes only so many tools from one connection, so Octomerge offers it the shell, file and chat tools first. The browser is two of those tools, one that looks up the browser's tools and one that calls them, so Antigravity gets all of it.
 
 ## Open source
 

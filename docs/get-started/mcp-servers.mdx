@@ -15,7 +15,7 @@ To use Octomerge itself from another AI app, such as ChatGPT or Claude, see [Con
    - **OAuth**: add the server, then select **Connect** and sign in to the service in the window that opens. Octomerge refreshes the access token when it expires. If the service needs you to sign in again, the server shows **Authorization required**; select **Reconnect**.
    - **Bearer token**: paste a token the service gave you. Octomerge sends it in the `Authorization` header and never shows it again.
    - **No authentication**: for servers that need none.
-4. Choose **All projects** or **Selected projects only**. Conversations in your account workspace use servers available in all projects.
+4. Choose **All projects** or **Selected projects only**. Chats without a project use servers available in all projects.
 
 Settings shows each server's status, the time of the last check, and the tools it offers. Turn off individual tools you do not want agents to use. **Refresh** fetches the current tool list; Octomerge also refreshes it automatically as the server allows.
 
@@ -82,9 +82,9 @@ Views require an enabled sandbox host and run in isolated frames on a site separ
 
 - call its own server's tools that are meant for views, and read its server's resources;
 - ask to open a link, which Octomerge shows to you for confirmation;
-- propose a message to the conversation, which Octomerge sends only after you confirm it.
+- propose a message to the chat, which Octomerge sends only after you confirm it.
 
-When you reopen a conversation, earlier views do not start again on their own. Select **Show view** to open one; it receives the original result and does not repeat the tool call.
+When you reopen a chat, earlier views do not start again on their own. Select **Show view** to open one; it receives the original result and does not repeat the tool call.
 
 ## Limitations
 
