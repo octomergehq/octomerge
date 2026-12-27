@@ -18,7 +18,7 @@ Under them is your account, with **Settings** beside it. Select your name to ope
 - **Usage** (shortcut **⌘U** / **Ctrl+U**): your [token and model usage](/platform/usage#token-and-model-usage) dashboard.
 - **Teams** (`/teams`): pending team invitations (accept or decline in place), your teams with quick navigation and per-team actions, and **Create team** ([Teams](/platform/teams)). A dot on your picture means that a team invitation waits for you.
 - **All projects** (`/projects`): every project of yours, one line each ([Projects](#projects)).
-- **All chats** (`/sessions`): every chat in one table, to search and filter them and act on several at once ([A project's chats](#a-project’s-chats)).
+- **All chats** (`/sessions`): every chat in one table, to search and filter them and act on several at once ([A project's chats](#a-project’s-sessions)).
 - **Branches** (`/branches`): every live branch across your projects, with project, review and Git filters, search, sorting, **New chat**, and bulk archive or delete.
 - **Archived** (`/archived`): what you archived ([Archiving](/platform/archiving)).
 - **Scheduled jobs** ([Scheduled chats](/cli/otti#scheduled-sessions)), **Queued jobs** ([Work queues](/platform/work-queues)) and **Skills** ([Skills](/platform/agent-instructions-and-skills)).
@@ -73,11 +73,9 @@ While something narrows the list, the projects with matching chats are open with
 
 When the filter covers unseen chats, drafts or what the agents do, the chat you open stays in the list while it is open, though opening it marks it seen, sending its last draft removes its draft mark, a message you send there starts it running and answering its question ends its asking; it leaves the list when you open another chat.
 
-<div id="teammates’-sessions-in-the-list" />
+#### Teammates' chats in the list {#teammates’-sessions-in-the-list}
 
-#### Teammates' chats in the list
-
-When you are in a team, the chats your teammates share with it are in your sidebar's list by their activity: in your own project for the same repository, among yours, or else in a team project, a group of its own among your projects ([Teams](/platform/teams#teammates’-chats-in-your-sidebar)). A teammate's chat is the lightest row in the list, with a grey icon and its owner's initial; its card names its owner and says its status for you, such as **Priya Shah · waiting for Priya**. Selecting it opens it read-only on its team page. It is never unseen, and you can't pin it. An open project's chip, and a team project's at all times, names the team that reads it or has chats in it; select it to see which teams read what, to open a team, to manage sharing, or to choose whether a team's chats on the project show in your sidebar ([Choose a team's projects for your sidebar](/platform/teams#choose-a-team’s-projects-for-your-sidebar)). Someone in no team sees none of this.
+When you are in a team, the chats your teammates share with it are in your sidebar's list by their activity: in your own project for the same repository, among yours, or else in a team project, a group of its own among your projects ([Teams](/platform/teams#teammates’-sessions-in-your-sidebar)). A teammate's chat is the lightest row in the list, with a grey icon and its owner's initial; its card names its owner and says its status for you, such as **Priya Shah · waiting for Priya**. Selecting it opens it read-only on its team page. It is never unseen, and you can't pin it. An open project's chip, and a team project's at all times, names the team that reads it or has chats in it; select it to see which teams read what, to open a team, to manage sharing, or to choose whether a team's chats on the project show in your sidebar ([Choose a team's projects for your sidebar](/platform/teams#choose-a-team’s-projects-for-your-sidebar)). Someone in no team sees none of this.
 
 #### The keyboard
 
@@ -128,7 +126,7 @@ Every chat in the list has a menu (**⋯**); the chat's top bar has the same men
 - **Mark as unread** or **Mark as read**;
 - **Archive chat** (key **E**): put the chat away with its sub-agents, read-only and off your list, until you unarchive it ([Archiving](/platform/archiving#archive-a-session)). An archived chat's menu has **Unarchive chat** there instead, and none of what would change it: no **Pin**, **Mark as unread**, **Preview**, **Compact context…**, **New chat in same branch**, **Detach from parent…**, **Share…**, notifications or the branch's actions. **Fork chat** stays;
 - **Preview** (in the list): read through your chats from this one (see [Previewing chats](#previewing-chats));
-- **Sub-agents** with their number, when it has any: all of them at any depth, finished ones included, each under the sub-agent that started it, with how many are at work. Each shows its status (a check once it finished), its name and, when it works on another branch or in another project, where; select one to open it. At the end, **Show details…** opens them as the sidebar's **Agents** tab lists them, over the page: each one's status, worker, model, cost and what it does now. **Open in All chats** shows the chat with all its sub-agents in the **All chats** table, to search, filter, sort and select them (see [A project's chats](#a-project’s-chats)). On a phone, **Sub-agents** in the menu of a chat in the list opens that detailed list over the whole screen;
+- **Sub-agents** with their number, when it has any: all of them at any depth, finished ones included, each under the sub-agent that started it, with how many are at work. Each shows its status (a check once it finished), its name and, when it works on another branch or in another project, where; select one to open it. At the end, **Show details…** opens them as the sidebar's **Agents** tab lists them, over the page: each one's status, worker, model, cost and what it does now. **Open in All chats** shows the chat with all its sub-agents in the **All chats** table, to search, filter, sort and select them (see [A project's chats](#a-project’s-sessions)). On a phone, **Sub-agents** in the menu of a chat in the list opens that detailed list over the whole screen;
 - **Compact context…**: compact the chat's context now instead of when it fills up, for example when its work moved on to something new, with optional instructions that are added to the usual summary request (see [Long chats](#long-conversations)). It is disabled while the chat is compacting, and chats of an archived branch don't have it;
 - **Fork chat**: copy the chat into a new chat and open it;
 - **New chat in same branch** (project chats): open New Chat with this chat's project and branch selected, where you write the first message and choose its model and worker. Nothing of this chat carries over, neither its messages nor its model or worker. Chats without a project have no branch, so they don't show this option;
@@ -178,7 +176,7 @@ To search for `needs-you`, `unseen`, `seen`, `draft`, `asking`, `running`, `wait
 
 ### Working on several chats at once
 
-The list has no selection: a chat's row is a link, so Cmd-click (Ctrl-click on Windows and Linux) or middle-click opens the chat in a new tab, and Shift-click in a new window, as with any link. To act on several chats at once, use the **All chats** table or a project's **Chats** page ([A project's chats](#a-project’s-chats)), where you can check chats and mark them as read or unread, archive them, or delete them. **Manage in All chats** in a project's menu opens **All chats** showing that project's chats.
+The list has no selection: a chat's row is a link, so Cmd-click (Ctrl-click on Windows and Linux) or middle-click opens the chat in a new tab, and Shift-click in a new window, as with any link. To act on several chats at once, use the **All chats** table or a project's **Chats** page ([A project's chats](#a-project’s-sessions)), where you can check chats and mark them as read or unread, archive them, or delete them. **Manage in All chats** in a project's menu opens **All chats** showing that project's chats.
 
 To delete branches, use **Delete branch…** in a chat's menu, or the project's **Branches** page, where you can check several. If a step of a branch's deletion fails, its chats show a red warning with the reason; **Retry deletion…** in their menu finishes it.
 
@@ -388,9 +386,7 @@ A project's page has its chats, its branches and its settings. Select the projec
 
 Where the window is narrow, the views show their icons only, then **New chat** loses its word, and in the end the header shows only the title and the menu, which then starts with the three views and **New chat**. On a phone, the header shows **‹**, the project's name with its remote below it, and that menu.
 
-<div id="a-project’s-sessions" />
-
-### A project's chats
+### A project's chats {#a-project’s-sessions}
 
 A project's **Chats** page lists every chat that works in the project: your chats and your teammates' shared ones, sub-agents included, whichever project's chat started them. **All chats**, in the menu under your name (on a phone at the top of the sidebar) and at the end of a project's **Chats** toolbar, is the same across all your projects and your chats without one, with a **Project** column.
 
