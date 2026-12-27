@@ -30,13 +30,13 @@ What a teammate reads of a chat you share with a team ([Reading a shared chat](/
 - the whole chat, every message, tool call and its output, the images the agent's model saw, and its sub-agents at any depth;
 - what the agent was sent: its system prompt, with your account and project instructions, and its tool definitions, which `otti` shows ([below](#read-it-with-otti)) and the **Usage** tab's view of the latest request lists;
 - the files its messages link, attach or save, and those its agent's questions link, exactly as they were then ([Files](#files)), and the plan it shows;
-- the commands the agent and its sub-agents run, with their output as they run, and the workers they run on, as the chat's sidebar names them;
+- the commands the agent and its sub-agents run, with their output as they run, your secrets redacted in it, and the workers they run on, as the chat's sidebar names them;
 - the messages you queued or steered, its usage and estimated cost, and the names of the models it ran on;
 - its branch's **Git** and **Code**, read-only, for a project chat;
 - where it works (its project and branch) and its pull request, and your name, handle and picture;
 - its open questions, read-only: only you answer them.
 
-Which chats are unseen for you stays private, and nothing of your teams shows. What you and the agent wrote and the output of its tools stay as they were, and may name your workers, paths or other details. Check that nothing in the chat is secret before you publish it.
+Which chats are unseen for you stays private, and nothing of your teams shows. What you and the agent wrote and the output of its tools stay as they were, and may name your workers, paths or other details. Only the secrets you saved in Octomerge read `[redacted]` in what commands printed ([Secrets in what others read](/platform/shell-environment#secrets-in-what-others-read)). Check that nothing else in the chat is secret before you publish it.
 
 Search engines don't list published chats: the page asks them not to index it, and Octomerge lists it nowhere. Whoever has the link, or is given it, can read the chat.
 

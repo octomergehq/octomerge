@@ -26,6 +26,20 @@ Agent shells receive the exact `otti` version bundled with their running worker,
 
 `otti account env` and `otti account secrets` manage the same entries ([Use otti](/cli/otti#account-instructions-and-credentials)). Agents and scripts can list entry names, descriptions, and lifetimes without printing values using `otti account env list` and `otti account secrets list`.
 
+### Secrets in what others read
+
+Teammates who read a chat you share, and anyone who reads one you [publish](/platform/publish-chats), get the output of its commands with your secrets as `[redacted]`. That covers the secrets you have saved and those you changed or deleted since the command ran, also when the agent asked for unmasked output with `maskSecrets: false`. You see the whole output in the chat's **Commands**.
+
+To recognize a secret after you changed or deleted it, Octomerge keeps a fingerprint of it until you delete your account. The value can't be read back from the fingerprint.
+
+Some commands say **Output hidden because it may contain a secret** instead. They started before Octomerge kept fingerprints, and the chat doesn't show all of their output either. Only you can read it.
+
+Check a chat before you share or publish it all the same:
+
+- Octomerge finds a secret as you saved it. It doesn't find a part of it, another form of it, such as base64, or a value shorter than 12 bytes.
+- What you and the agent wrote stays as it is, in messages, command lines and files.
+- The chat shows a command's result as the agent read it. The results of commands it ran with `maskSecrets: false` are unmasked there, and an older chat can hold secrets from before Octomerge masked them.
+
 ### Deploy and cloud credentials
 
 Give agents deploy access to hosting providers, cloud platforms, or clusters by adding ordinary environment variables or protected files in **Settings → Secrets** (for every project) or a project's **Settings → Environment variables** (for one project):
