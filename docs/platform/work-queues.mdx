@@ -11,7 +11,7 @@ Nothing moves a queue by itself: no timer, lease or outcome ends a job. Agents d
 
 A queue is for orchestrating several big tasks, across chats, that compete for one shared thing or must follow each other: for example a series of changes that each deploy to the same environment, or work that needs the same machine.
 
-It isn't a tool for ordinary sequencing within one task. There, the agent does the next step itself, waits for its own command or subagent, or messages the other chat directly with `otti session prompt`. Nothing uses a queue by itself: a queue is used only when you or an agent add a job to it, and agents aren't told to reach for one by default.
+It isn't a tool for ordinary sequencing within one task. There, the agent does the next step itself, waits for its own command or sub-agent, or messages the other chat directly with `otti session prompt`. Nothing uses a queue by itself: a queue is used only when you or an agent add a job to it, and agents aren't told to reach for one by default.
 
 ## Create a queue
 

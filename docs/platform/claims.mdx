@@ -3,7 +3,7 @@ title: "Coordination claims"
 description: "Let sessions take turns on a task, a checkout or a shared host resource."
 ---
 
-A session is what the app calls a chat, or a subagent of one. When several sessions work on the same project, a claim records who is doing what. A claim is a named topic on one project branch, such as `checkout` or `db-migration`. One session holds it at a time. A session that tries to take a claim another session holds is refused, and told who holds it and until when.
+A session is what the app calls a chat, or a sub-agent of one. When several sessions work on the same project, a claim records who is doing what. A claim is a named topic on one project branch, such as `checkout` or `db-migration`. One session holds it at a time. A session that tries to take a claim another session holds is refused, and told who holds it and until when.
 
 Claims are advisory. They coordinate the sessions that check them, but they don't lock files, block commands or sandbox anything. Agents use claims through `otti` in their shell, and you can use them from your terminal too.
 
@@ -50,7 +50,7 @@ An agent runs only with its session's own connected worker. When you register a 
 
 `checkout` is reserved for writing tracked files in a branch's checkout.
 
-**On your own branch, the hold is implicit.** A session native to a branch holds `checkout` there without claiming it until the session is idle: while its agent runs, while input waits to start its next run, and while it is suspended in a `wait`, for a subagent, a command or a claim. `--status` lists that hold as `(native, running)`, or `queued`, `waiting` or `paused` (a run paused for recovery), and `held until the holder is idle (implicit)`. A session that is idle, stopped or waiting for your answer holds nothing. Nothing is stored for the hold, so it cannot be renewed or released. Without an explicit claim of its own, `--renew` and `--release` answer `held_implicitly` and exit non-zero.
+**On your own branch, the hold is implicit.** A session native to a branch holds `checkout` there without claiming it until the session is idle: while its agent runs, while input waits to start its next run, and while it is suspended in a `wait`, for a sub-agent, a command or a claim. `--status` lists that hold as `(native, running)`, or `queued`, `waiting` or `paused` (a run paused for recovery), and `held until the holder is idle (implicit)`. A session that is idle, stopped or waiting for your answer holds nothing. Nothing is stored for the hold, so it cannot be renewed or released. Without an explicit claim of its own, `--renew` and `--release` answer `held_implicitly` and exit non-zero.
 
 When an agent moves its chat to another branch while the old branch's checkout has uncommitted changes, the move turns its implicit hold there into an explicit `checkout` claim for 30 minutes, with the note `cleaning up after moving to branch <new>`, so the agent can undo its own edits on the old branch at once ([Moving a chat to another branch](/platform/workspace-chats#moving-a-chat-to-another-branch)). The agent releases it when it is done.
 
@@ -64,7 +64,7 @@ otti -p my-project --branch feature/login session claim checkout --ttl 15m --not
 otti -p my-project --branch feature/login session claim checkout --release
 ```
 
-`-p` (a project slug or ID) and `--branch` go together. They name a branch of one of your projects instead of the session's own branch. While a session native to that branch is busy, the claim is refused and names it. Message that session with `otti session prompt`, which also ends its `wait`, or claim with `--notify` and wait. Don't wait for a session that is waiting for you, such as the session that started yours as a subagent: it keeps its hold while it waits, so message it instead.
+`-p` (a project slug or ID) and `--branch` go together. They name a branch of one of your projects instead of the session's own branch. While a session native to that branch is busy, the claim is refused and names it. Message that session with `otti session prompt`, which also ends its `wait`, or claim with `--notify` and wait. Don't wait for a session that is waiting for you, such as the session that started yours as a sub-agent: it keeps its hold while it waits, so message it instead.
 
 Once you hold the claim, taking it again renews it, like `--renew`, even while a session native to that branch has become busy. Both answers then name that session on a `Native session busy:` line, since it may write in the same checkout.
 
