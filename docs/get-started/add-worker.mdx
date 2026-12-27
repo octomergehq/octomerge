@@ -84,6 +84,7 @@ The cog next to a worker or remote, in any worker menu or in **Settings → Work
 - **Connect it again**, while it is disconnected: the command that connects it again, with a copy button, to run in a terminal on that machine as the user it ran as. It names the worker's `--root` when it ran on another root than the default, since a start on another root starts another worker with a fresh copy of your workspace. When its sign-in no longer lets it connect, for example after you shut it down and took away its access, the section first shows the sign-in command, which you approve right there; for a worker started with `npx`, it first shows the install. Once the machine connects, the section says so.
 - **What is it for?** Its [description](#describe-a-worker).
 - **Command slots.** How many agent commands it runs at once ([Command slots](#command-slots)).
+- **Keep awake while agents work.** Whether its computer goes to sleep by itself while agents work on it ([Keep the computer awake](#keep-the-computer-awake)). It shows while the machine is connected; a server or a container, which doesn't go to sleep by itself, has none.
 - **Access.** The sign-in the machine uses: its name, when you approved it and last used it, what it allows, and what else on the machine uses it, such as `otti` or a browser. **Lower access…** takes access away in place, after a preview of what that changes: what can't connect any more, and for a remote, how much of your secrets still reaches it; for a remote it lists its level and those below it, **Full access**, **With your secrets** and **Restricted** ([What a remote gets](/get-started/add-remote#what-a-remote-gets)). Settings never add access: a sign-in on the machine does. For a remote below Full access, **Give it your secrets** and **Give it Full access** show that sign-in's command, which you approve right there.
 - **Shut down or remove…** (**Remove…** once it is offline). Its form asks what happens, with what each choice does:
   - **What happens to the machine**, while it is connected. **Shut it down** stops it: a worker first publishes what it hasn't published yet, then its commands and terminals end, including those of agents running there, and it exits with code 78. It stays on your lists, disconnected, until it starts again on its machine; its settings then show the command that starts it, and its chats wait for it or move to another worker. **Remove it** stops it the same way and takes it off your account: it leaves your lists (the worker menus, **Settings → Workers**, and what agents see in `otti account workers list`), its registration and update history is deleted, chats keep the history of what ran there, and a chat that ran on it picks another worker with its next prompt. A machine that is offline can only be removed.
@@ -160,6 +161,27 @@ Sub-agents start on the worker of the conversation that starts them, so the slot
 Choose the number for each worker in its [settings](#a-machine’s-settings) (the cog next to it in a worker menu or in **Settings → Workers**), or with `otti account workers set my-laptop --command-slots 32`: from 1 to 100, or `default` for 16. The worker applies it within seconds. Commands that already run are not affected: with fewer slots than running commands, new commands are refused until enough of them have ended. A worker whose shells still belong to a keeper of an earlier release (see [Automatic updates](#automatic-updates)) applies the new number once that keeper is replaced, the next time the worker starts while nothing runs; Settings says so until then. Agents can change command slots too, with `otti` in their shell.
 
 Each worker reports the load of its machine beside its slots: the CPU load average and how many CPUs it may use, the memory in use (a container's own limit when it runs in one), and the space on the disk that holds its root. Memory in use is what the system cannot give to new work without swapping: on Linux, all but what the kernel reports available; on a Mac, its wired and compressed memory, the share that `memory_pressure` does not count as free, since macOS makes room for new work by dropping caches and compressing app memory. **Settings → Workers** and the conversation's worker menu show them with the slots in use (the menu as small bars, with the numbers when you point at them), so you can tell whether a machine has room for more commands before you raise its slots, and which worker has free slots before you send a prompt. `otti account workers list` shows them too, and agents read them there when they choose a worker.
+
+### Keep the computer awake
+
+While agents work on a computer, it doesn't go to sleep by itself, on battery too. Its screen turns off as you set it. That is while:
+
+- a command or terminal of an agent runs there, one that runs on included, such as a development server;
+- a chat on its worker is in the middle of a step, or one that used it as a [remote](/get-started/add-remote) in the last 10 minutes;
+- an agent works in its [browser](/get-started/browser);
+- one of [your own agents](/platform/your-agents) runs a turn there.
+
+A chat that only waits, for you, for another agent or for a time, doesn't keep it awake. Half a minute after the work ended, the computer goes to sleep as usual again.
+
+Closing a laptop's lid, or choosing Sleep, still puts most laptops to sleep. For agents that go on while your laptop is closed, use a computer that is always on, such as [a cloud server](/get-started/cloud-server).
+
+To turn it off, use **Keep awake while agents work** in the machine's [settings](#a-machine’s-settings), in its browser's settings, on its card in **Settings → Your agents**, or in [Otti Desktop](/get-started/desktop) under **Settings → This computer**. It is one setting of the computer, which its worker, its browser and Otti Connect share, and you can change it while one of them is connected. In a terminal, `otti account workers set my-laptop --keep-awake off` changes it, and so does starting `otti-worker`, `otti-browser` or `otti-connect` with `--no-keep-awake`; `--keep-awake` turns it back on.
+
+A coffee cup marks a machine that is kept awake now, in the worker and browser menus and in **Settings**, and its settings say **Kept awake now**.
+
+- **On Windows**, a laptop on battery may still go to sleep about five minutes after its own sleep time: Windows ends such requests then on many newer laptops. Plug it in for longer work.
+- **On Linux**, it works in GNOME, KDE Plasma, Xfce, Cinnamon, MATE and Budgie, for a worker that runs as you while you're signed in to the desktop.
+- **A worker in a [macOS VM](/get-started/macos-worker)** keeps the VM awake, not the Mac it runs on.
 
 ### Agents running at once
 
