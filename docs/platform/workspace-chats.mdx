@@ -3,7 +3,7 @@ title: "Chats and workspaces"
 description: "Continue work with durable history and synchronized project files."
 ---
 
-After signing in, you land on **New Chat**. To set up another project, choose **New project** at the end of the sidebar's list, or at the bottom of the project menu on **New Chat**. Octomerge imports the repository's default branch itself, so creating a project does not need a connected worker; each of your workers receives the project the next time it synchronizes.
+After signing in, you land on **New Chat**. To set up another project, choose **New project** under **+** at the top of the sidebar's list, or at the bottom of the project menu on **New Chat**. Octomerge imports the repository's default branch itself, so creating a project does not need a connected worker; each of your workers receives the project the next time it synchronizes.
 
 ## The sidebar
 
@@ -36,7 +36,7 @@ On a phone, the sidebar is a screen of its own, one step back from every page ([
 
 The list shows your chats under their projects, the most recently active first: a chat moves up when it is created, when a message is sent to it or to one of its sub-agents, and when one of their agents starts or finishes a run. Renaming a chat, changing its notification setting or moving it to another worker doesn't move it.
 
-A project is a row with its letters on a colour of its own, which opens and closes when you select it. Projects start closed, pinned ones too: open the ones you work in. In a browser you haven't used before, the list's first three groups are open. Open, a project lists its five most recently active chats, yours and your teammates', and **10 more** shows ten more; while they load, grey placeholder rows stand where they will appear. The chat you have open, and the one you had open before it, stay in their project's list even when they aren't among its five, so switching between them moves no rows. Closed, it shows how many chats it holds, and what it hides of your own: the question icon when one of them asks you something, else a spinner while one works, else a dot when one is unseen. Your browser remembers which projects you opened; opening a chat opens its project. **No project**, your chats without a project, is a group that opens and closes like a project, at the top of the list above your projects (only what you pin stays above it), and **New project** is the list's last row; archived projects are in [All projects](#projects). Projects keep the order you give them by dragging them or with **Move up or down** in their menu ([Order, paging and sub-agents](#order-paging-and-subagents)).
+A project is a row with its [icon](#project-icons), which opens and closes when you select it. Projects start closed, pinned ones too: open the ones you work in. In a browser you haven't used before, the list's first three groups are open. Open, a project lists its five most recently active chats, yours and your teammates', and **10 more** shows ten more; while they load, grey placeholder rows stand where they will appear. The chat you have open, and the one you had open before it, stay in their project's list even when they aren't among its five, so switching between them moves no rows. Closed, it shows how many chats it holds, and what it hides of your own: the question icon when one of them asks you something, else a spinner while one works, else a dot when one is unseen. Your browser remembers which projects you opened; opening a chat opens its project. **No project**, your chats without a project, is a group that opens and closes like a project, at the top of the list above your projects (only what you pin and your [folders](#folders) stay above it). **+** at the top of the list, beside **View**, makes a new folder or a new project; archived projects are in [All projects](#projects). Projects keep the order you give them by dragging them or with **Move up or down** in their menu ([Order, paging and sub-agents](#order-paging-and-subagents)).
 
 Every chat is one line: its status as its icon, its name, and after the name what the list doesn't say elsewhere:
 
@@ -51,7 +51,25 @@ Your chats' menu (**⋯**) has **Archive chat**: it takes the chat, with its sub
 
 A branch is not a row of its own. Its name is in its chats' cards and top bars, and in the grouping by branch. **Code**, **Git**, **Shell**, **Branch settings**, **Open pull request** (or the host's word for its review, such as **Open merge request**), **Share…**, **Archive branch…** and **Delete branch…** are in the menu of each of its chats, under the branch's name. When a project has no chats yet, opening it shows **Start a new chat**, which opens **New Chat** with that project selected. Archived work isn't in the list: **Archived**, in the menu under your name (on a phone under **More**), holds your archived chats, branches and projects ([Archiving](/platform/archiving)).
 
-Pin a chat or a project with **Pin** in its menu to keep it at the top of the list, under **Pinned**, whatever the grouping. A pinned chat shows its project's letters at its end, and stays in its project's list too.
+Pin a chat or a project with **Pin** in its menu to keep it at the top of the list, under **Pinned**, whatever the grouping. A pinned chat shows its project's icon at its end, and stays in its project's list too.
+
+#### Folders
+
+A project is where a chat's code is. A folder is where you keep the chat, whatever its project: **Launch week** can hold a chat about the website, one about the app and one without a project. Folders are yours alone: your teammates don't see them, also not when you put a chat of theirs in one.
+
+- **Make one** with **+** beside **View**, or with **New folder…** in the menu of a project or of another folder. A folder can be at the top of the list, in another folder, or in a project, up to four levels deep, and a project can go in a folder too. A project's own folders hold only that project's chats.
+- **Move a chat** by dragging it onto the folder, or with **Move to folder** in its menu, which also has **New folder…** to make one for it. To move several, check them in **All chats** and select **Move to folder** ([Working on several chats at once](#working-on-several-chats-at-once)). Drag a chat back onto its project, or select **Out of** the folder in the same menu, to take it out. Projects and folders move the same way, and you can drag them up and down. The message at the bottom of the screen offers **Undo**.
+- **What it changes:** a chat in a folder shows only there in the sidebar, with its sub-agents, and with its project's icon at its end. The project's page and **All chats** still list it. A closed folder shows how many chats are in it and in its folders, and what they hide, as a closed project does.
+- **New chat** in a folder's menu, or its **+**, opens New Chat for a chat that starts in the folder. A fork starts in the folder of the chat it came from.
+- **Show only this folder**, in its menu, leaves everything else out until you select **Clear** at the top of the list.
+- **Rename…** and **Change icon…**, in its menu, set its name, a colour, and an emoji in the folder's place. A folder without a colour of its own takes that of the folder it is in.
+- **Delete folder…** deletes no chat: what the folder held moves to the folder around it, or back to its project.
+
+On a phone, use the menus: there is no dragging. Your agents can sort chats into folders for you with [`otti folder`](/cli/otti).
+
+#### Project icons
+
+A project's icon is letters on a colour, or an emoji. Octomerge picks the letters and the colour: the first letters of the repository's name, and a colour that sets the project apart from your others with the same letters. To choose it yourself, open the project's menu (**⋯**) in the sidebar, under **All projects** or in the project's header, and select **Change icon…**. Choose a **Color**, and write one or two letters or an emoji, or select one of the emoji shown. **Automatic**, and an empty field, go back to what Octomerge picks. An emoji has no colour behind it unless you choose one; its first choice is **None**. Every device of yours shows the icon; your teammates see the automatic one.
 
 #### Filtering and grouping the list
 
@@ -67,7 +85,7 @@ Pin a chat or a project with **Pin** in its menu to keep it at the top of the li
 
 While something narrows the list, the projects with matching chats are open with all of them, the others are left out, and the top of the list says how many match, such as **3 of 120 chats** (with **Mine** alone, **Your 120 chats**). **Clear** beside it shows every chat again, with the list where you had scrolled to, and **View** says how many of its filters are on. While **Needs you** or **Unseen** is on, a line under that says how many of your chats are unseen, with **Mark all as seen** ([Unseen chats](#unseen-chats)). Your browser remembers what you chose under **View**.
 
-- **None** lists every project's chats together, under **Today**, **Yesterday** and **Earlier**, each with its project's letters at its end. **Show more** adds fifty more.
+- **None** lists every project's chats together, under **Today**, **Yesterday** and **Earlier**, each with its project's icon at its end. **Show more** adds fifty more.
 - **Branch** lists a project's chats under a heading for each of their branches, with the branch's mark, **+** for a new chat on it and the branch's menu. An open project shows its five most recently active branches, each with its five latest chats: **10 more** under a branch's chats shows ten more of them, and **10 more branches** under the last branch ten more branches.
 - **Status** puts what needs you first: **Needs you** (your chats that are unseen, ask you something or wait for you to resume them), **Waiting for their owner** (teammates' chats that ask their owner), **Working**, then **Done and idle**. A chat moves when its status changes.
 
@@ -83,7 +101,7 @@ The list is one stop in the Tab order. Up and Down move through its rows, and Ho
 
 ### Projects
 
-**All projects**, in the menu under your name (on a phone, the sidebar's **Projects** tab), lists every project of yours, one line each: its letters on their colour, as in the list, its name (the **Project name** you gave it on **New project** or renamed it to in its settings, which `otti -p` takes too, and not its repository's), when you last worked in it (**now**, **12m**, **2h**, **3d**, then a date), and at its end what it holds of your own work: the question icon when one of its chats asks you something, else a spinner while one works, else a dot when one is unseen. Select a project to open its page at **Chats**, an archived one at what was put away; its line stays marked while a page of the project is open.
+**All projects**, in the menu under your name (on a phone, the sidebar's **Projects** tab), lists every project of yours, one line each: its icon, its name (the **Project name** you gave it on **New project** or renamed it to in its settings, which `otti -p` takes too, and not its repository's), when you last worked in it (**now**, **12m**, **2h**, **3d**, then a date), and at its end what it holds of your own work: the question icon when one of its chats asks you something, else a spinner while one works, else a dot when one is unseen. Select a project to open its page at **Chats**, an archived one at what was put away; its line stays marked while a page of the project is open.
 
 Pinned projects come first, in their order under **Pinned** in the list. The others follow under **This week** and **Earlier**, the one you last worked in first: a chat created, a message sent, or an agent starting or finishing a run counts. Projects you haven't worked in this week have a lighter name. **Recent** at the top sorts them by **Name** instead. **Archived projects** come last, closed until you open them, with **All archived work…**: an archived project opens its branches, and its menu has **Unarchive project…** and **Delete project…**. **New project** is the last line. Your browser remembers the order and whether the archived projects are open.
 
@@ -123,6 +141,7 @@ Every chat in the list has a menu (**⋯**); the chat's top bar has the same men
 
 - **Rename**: edit the name in place (in the top bar, in a dialog);
 - **Pin** or **Unpin**: keep the chat at the top of the list (project chats);
+- **Move to folder**: put the chat, with its sub-agents, in one of your [folders](#folders), or take it out;
 - **Mark as unread** or **Mark as read**;
 - **Archive chat** (key **E**): put the chat away with its sub-agents, read-only and off your list, until you unarchive it ([Archiving](/platform/archiving#archive-a-session)). An archived chat's menu has **Unarchive chat** there instead, and none of what would change it: no **Pin**, **Mark as unread**, **Preview**, **Compact context…**, **New chat in same branch**, **Detach from parent…**, **Share…**, notifications or the branch's actions. **Fork chat** stays;
 - **Preview** (in the list): read through your chats from this one (see [Previewing chats](#previewing-chats));
@@ -146,7 +165,7 @@ Every chat in the list has a menu (**⋯**); the chat's top bar has the same men
 
 Sub-agents have no **Mark as unread** and no **Archive chat**: their results reach the chat that started them, and they archive with it.
 
-A project's menu (**⋯** on its row) has **New chat**, **New branch…**, **Chats** (the project's **Chats** page, with all its chats), **Manage in All chats** (the **All chats** table showing the project's chats, to mark, archive or delete several at once), **Branches** (the project's **Branches** page) and **Settings**; **Mark all as seen** (while one of its chats is unseen), **Pin**, **Share…** and **Move up or down**; then **Archive project…** and **Delete project…**. Its **+** starts a new chat in the project. A teammate's chat's menu has none of its owner's actions: **Open in** each of your teams that reads it, **Copy link**, **Archive for me** (key **E**), **Archive branch for me**, which takes your teammate's chats on that branch out of your lists, now and later (the project's **Branches** page lists them under **Archived for you**), and **Unarchive my branch…** while a branch of yours of that name is archived. Under **For everyone in Acme**, a team's admins also find **Archive for Acme…** and **Remove from Acme…**, and they and the members whose own work on the branch the team reads find **Archive branch for Acme…** ([Teams](/platform/teams#archive-or-remove-work-for-the-team)).
+A project's menu (**⋯** on its row) has **New chat**, **New branch…**, **Chats** (the project's **Chats** page, with all its chats), **Manage in All chats** (the **All chats** table showing the project's chats, to mark, archive or delete several at once), **Branches** (the project's **Branches** page) and **Settings**; **Mark all as seen** (while one of its chats is unseen), **Pin**, **Change icon…**, **Share…**, [**Move to folder**](#folders) and **Move up or down**; then **Archive project…** and **Delete project…**. Its **+** starts a new chat in the project. A teammate's chat's menu has none of its owner's actions: **Open in** each of your teams that reads it, **Copy link**, **Archive for me** (key **E**), **Archive branch for me**, which takes your teammate's chats on that branch out of your lists, now and later (the project's **Branches** page lists them under **Archived for you**), and **Unarchive my branch…** while a branch of yours of that name is archived. Under **For everyone in Acme**, a team's admins also find **Archive for Acme…** and **Remove from Acme…**, and they and the members whose own work on the branch the team reads find **Archive branch for Acme…** ([Teams](/platform/teams#archive-or-remove-work-for-the-team)).
 
 ### Unseen chats
 
@@ -176,7 +195,7 @@ To search for `needs-you`, `unseen`, `seen`, `draft`, `asking`, `running`, `wait
 
 ### Working on several chats at once
 
-The list has no selection: a chat's row is a link, so Cmd-click (Ctrl-click on Windows and Linux) or middle-click opens the chat in a new tab, and Shift-click in a new window, as with any link. To act on several chats at once, use the **All chats** table or a project's **Chats** page ([A project's chats](#a-project’s-sessions)), where you can check chats and mark them as read or unread, archive them, or delete them. **Manage in All chats** in a project's menu opens **All chats** showing that project's chats.
+The list has no selection: a chat's row is a link, so Cmd-click (Ctrl-click on Windows and Linux) or middle-click opens the chat in a new tab, and Shift-click in a new window, as with any link. To act on several chats at once, use the **All chats** table or a project's **Chats** page ([A project's chats](#a-project’s-sessions)), where you can check chats and mark them as read or unread, archive them, move them to a [folder](#folders) or delete them. **Manage in All chats** in a project's menu opens **All chats** showing that project's chats.
 
 To delete branches, use **Delete branch…** in a chat's menu, or the project's **Branches** page, where you can check several. If a step of a branch's deletion fails, its chats show a red warning with the reason; **Retry deletion…** in their menu finishes it.
 
