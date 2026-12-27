@@ -1,17 +1,17 @@
 ---
 title: "Work queues"
-description: "Let sessions take turns at something they share: each job wakes or starts a session when it's its turn."
+description: "Let chats take turns at something they share: each job wakes or starts a chat when it's its turn."
 ---
 
-When several sessions need the same thing one at a time, such as a deployment, a staging environment or a machine, a work queue lines up their work. A queue holds jobs in order. One job at a time is in progress, and its session holds the queue until someone marks the job done. That hands the queue at once to the next job, whose session is woken or started.
+When several chats need the same thing one at a time, such as a deployment, a staging environment or a machine, a work queue lines up their work. A queue holds jobs in order. One job at a time is in progress, and its chat holds the queue until someone marks the job done. That hands the queue at once to the next job, whose chat is woken or started.
 
 Nothing moves a queue by itself: no timer, lease or outcome ends a job. Agents drive it with `otti` in their shell, and you can use it from your terminal and see it in the web app.
 
 ## When to use a queue
 
-A queue is for orchestrating several big tasks, across sessions, that compete for one shared thing or must follow each other: for example a series of changes that each deploy to the same environment, or work that needs the same machine.
+A queue is for orchestrating several big tasks, across chats, that compete for one shared thing or must follow each other: for example a series of changes that each deploy to the same environment, or work that needs the same machine.
 
-It isn't a tool for ordinary sequencing within one task. There, the agent does the next step itself, waits for its own command or subagent, or messages the other session directly with `otti session prompt`. Nothing uses a queue by itself: a queue is used only when you or an agent add a job to it, and agents aren't told to reach for one by default.
+It isn't a tool for ordinary sequencing within one task. There, the agent does the next step itself, waits for its own command or subagent, or messages the other chat directly with `otti session prompt`. Nothing uses a queue by itself: a queue is used only when you or an agent add a job to it, and agents aren't told to reach for one by default.
 
 ## Create a queue
 
@@ -21,22 +21,22 @@ otti queue set staging --ttl 45m
 otti queue list
 ```
 
-A queue belongs to your account, not to a project: any of your sessions can use it. Its name is 1 to 40 lowercase letters, digits and hyphens, starting and ending with a letter or digit. `--note` says what it is for. `--ttl` is the lease of the jobs added to it (60 minutes unless you set another).
+A queue belongs to your account, not to a project: any of your chats can use it. Its name is 1 to 40 lowercase letters, digits and hyphens, starting and ending with a letter or digit. `--note` says what it is for. `--ttl` is the lease of the jobs added to it (60 minutes unless you set another).
 
 Adding a job to a queue that doesn't exist is refused, so a mistyped name never makes a new queue.
 
 ## Add a job
 
-A job either wakes a session or starts one.
+A job either wakes a chat or starts one.
 
-**Wake a session.** `queue add` adds a job for the acting session: `-s SESSION_ID`, else `OTTI_SESSION_ID`, which an agent's shell sets to its own session. Give a message for the session to read at its turn, and `--kind` to say what it asks (`direction`, `question`, `answer`, `report` or `notification`):
+**Wake a chat.** `queue add` adds a job for the acting chat: `-s SESSION_ID`, else `OTTI_SESSION_ID`, which an agent's shell sets to its own chat. Give a message for the chat to read at its turn, and `--kind` to say what it asks (`direction`, `question`, `answer`, `report` or `notification`):
 
 ```bash
 otti queue add staging --note "Deploy the API change"
 otti -s SESSION_ID queue add staging --note "Check staging" --kind direction "Staging runs the new API: run the checks"
 ```
 
-**Start a session.** `session start --queue` adds a job whose turn starts a new session from the prompt, with the same target, model and parent options as a scheduled start:
+**Start a chat.** `session start --queue` adds a job whose turn starts a new chat from the prompt, with the same target, model and parent options as a scheduled start:
 
 ```bash
 otti -p my-project session start --worker laptop --worktree main --queue staging --note "Smoke test" \
@@ -51,12 +51,12 @@ Pass `--request-id UUID` to make a retry safe: a request ID adds its job once.
 
 A job added to a free queue is in progress at once. An agent that adds its own job to a free queue reads its turn in the command's answer and can go ahead.
 
-Otherwise the job waits. When the job in progress is marked done, the queue goes to the first waiting job whose session can take work:
+Otherwise the job waits. When the job in progress is marked done, the queue goes to the first waiting job whose chat can take work:
 
-- **A job that wakes a session:** the session gets a notice with the wake reason `queue_turn`. It names the job, its note and the message, says that the session holds the queue until the job is marked done, and gives the commands to mark the job done and to renew its lease. It ends the agent's `wait`, starts a run if the session is idle, or is read at the agent's next step.
-- **A job that starts a session:** the session starts with the job's prompt, followed in the same first message by the same note, so its first turn knows which job it holds.
+- **A job that wakes a chat:** the chat gets a notice with the wake reason `queue_turn`. It names the job, its note and the message, says that the chat holds the queue until the job is marked done, and gives the commands to mark the job done and to renew its lease. It ends the agent's `wait`, starts a run if the chat is idle, or is read at the agent's next step.
+- **A job that starts a chat:** the chat starts with the job's prompt, followed in the same first message by the same note, so its first turn knows which job it holds.
 
-A job whose session is stopped or archived, or whose worker is offline, keeps its place, and the jobs behind it go first meanwhile. It goes once it can, when the queue is free again. A job that can never go is removed, and whoever added it is told: its session was deleted, or the project, worktree or worker it starts a session on is gone.
+A job whose chat is stopped or archived, or whose worker is offline, keeps its place, and the jobs behind it go first meanwhile. It goes once it can, when the queue is free again. A job that can never go is removed, and whoever added it is told: its chat was deleted, or the project, worktree or worker it starts a chat on is gone.
 
 ## Mark a job done
 
@@ -64,19 +64,19 @@ A job whose session is stopped or archived, or whose worker is offline, keeps it
 otti queue done 'staging#4' --note "Deployed and checked"
 ```
 
-Marking the job in progress done is the only way a job ends, and it hands the queue to the next job at once. The session holding the queue marks its job done when its work is. Anyone in your account may do it for a session that can't, such as one that was stopped; the holder and whoever added the job are told who did it and the note.
+Marking the job in progress done is the only way a job ends, and it hands the queue to the next job at once. The chat holding the queue marks its job done when its work is. Anyone in your account may do it for a chat that can't, such as one that was stopped; the holder and whoever added the job are told who did it and the note.
 
-A job has no outcome of its own: done means someone marked it done, not that its work succeeded. Say how it went in the note, and open the session to check. Marking a done job done again changes nothing, so a retried command never ends the next job.
+A job has no outcome of its own: done means someone marked it done, not that its work succeeded. Say how it went in the note, and open the chat to check. Marking a done job done again changes nothing, so a retried command never ends the next job.
 
 ## Leases
 
-A job's lease is how long its session should hold the queue. The session renews it if it needs longer:
+A job's lease is how long its chat should hold the queue. The chat renews it if it needs longer:
 
 ```bash
 otti queue renew 'staging#4' --ttl 30m
 ```
 
-A lease that runs out only tells. The session holding the queue and whoever added the job get a notice once, with the wake reason `queue_job`, and the web app shows the job as overdue. The queue stays held, and the next job waits until the job is marked done. Leases run from 1 minute to 24 hours.
+A lease that runs out only tells. The chat holding the queue and whoever added the job get a notice once, with the wake reason `queue_job`, and the web app shows the job as overdue. The queue stays held, and the next job waits until the job is marked done. Leases run from 1 minute to 24 hours.
 
 ## Change the line
 
@@ -99,7 +99,7 @@ A queue has no approvals of its own, and adding a job is never permission to do 
 
 Open **Queued jobs** from the menu under your name in the sidebar (on a phone, the sidebar's **More** tab), or switch to it from **Scheduled jobs**. The page shows each queue:
 
-- the job in progress, the session holding the queue, and its lease, marked **Overdue** once it runs out;
+- the job in progress, the chat holding the queue, and its lease, marked **Overdue** once it runs out;
 - the waiting jobs in order, each with what it wakes or starts, who added it, and why it can't start now when it can't;
 - the latest finished jobs.
 
@@ -123,4 +123,4 @@ otti -s TESTER_SESSION_ID queue add release --note "Check staging" \
 otti queue add release --note "Promote to production"            # it asks you first, in its chat
 ```
 
-Each session marks its job done when its step is finished, and the next session is woken right away: no clock times, and no messages to say a step is over.
+Each chat marks its job done when its step is finished, and the next chat is woken right away: no clock times, and no messages to say a step is over.

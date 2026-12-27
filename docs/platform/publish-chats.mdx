@@ -3,7 +3,7 @@ title: "Publish a chat"
 description: "Publish a chat to the web so that anyone with its link reads it as a teammate does, signed in or not, read published chats with otti, and give one to another agent as text."
 ---
 
-You can publish any of your chats, a project chat or a [chat without a project](/platform/workspace-chats), to the web. Anyone with its link reads it **read-only**, as a teammate reads a chat you [share with a team](/platform/teams#share), without signing in or having an Octomerge account: the conversation and its subagents, live as the work goes on. Nobody can send it a message, answer its agent's questions, stop it or its commands, or change its code through it, not even a teammate you gave [prompt access](/platform/teams#prompt-access): they prompt it on its team page. To let only your teammates read a chat, share it with a team, or with [specific members](/platform/teams#share-with-specific-members) of it, instead.
+You can publish any of your chats, a project chat or a [chat without a project](/platform/workspace-chats), to the web. Anyone with its link reads it **read-only**, as a teammate reads a chat you [share with a team](/platform/teams#share), without signing in or having an Octomerge account: the chat and its subagents, live as the work goes on. Nobody can send it a message, answer its agent's questions, stop it or its commands, or change its code through it, not even a teammate you gave [prompt access](/platform/teams#prompt-access): they prompt it on its team page. To let only your teammates read a chat, share it with a team, or with [specific members](/platform/teams#share-with-specific-members) of it, instead.
 
 ## Publish
 
@@ -25,9 +25,9 @@ Only you publish your chats, in the app. Agents read published chats with `otti`
 
 ## What anyone with the link reads
 
-What a teammate reads of a chat you share with a team ([Reading a shared session](/platform/teams#reading-a-shared-session)):
+What a teammate reads of a chat you share with a team ([Reading a shared chat](/platform/teams#reading-a-shared-session)):
 
-- the whole conversation, every message, tool call and its output, the images the agent's model saw, and its subagents at any depth;
+- the whole chat, every message, tool call and its output, the images the agent's model saw, and its subagents at any depth;
 - what the agent was sent: its system prompt, with your account and project instructions, and its tool definitions, which `otti` shows ([below](#read-it-with-otti)) and the **Usage** tab's view of the latest request lists;
 - the files its messages link, attach or save, and those its agent's questions link, exactly as they were then ([Files](#files)), and the plan it shows;
 - the commands the agent and its subagents run, with their output as they run, and the workers they run on, as the chat's sidebar names them;
@@ -48,11 +48,11 @@ A published chat's subagents are published with it, at any depth, also the ones 
 
 ### Files
 
-A published chat's files open as they do for a team that reads the chat ([Files of a shared session](/platform/teams#files-of-a-shared-session)): the files its messages link, attach or save, and those its agent's questions link, when they are in its artifacts folder or one of its subagents', in its checkout and synchronized by the workspace, in `$OTTI_ROOT/plans/` or among its memory notes, each exactly as it was when the message linked it. A file that Octomerge couldn't record with its message doesn't open here. A file of another chat's artifacts folder opens only while that chat is published too. A link to any other file, such as one in `/tmp`, isn't readable.
+A published chat's files open as they do for a team that reads the chat ([Files of a shared chat](/platform/teams#files-of-a-shared-session)): the files its messages link, attach or save, and those its agent's questions link, when they are in its artifacts folder or one of its subagents', in its checkout and synchronized by the workspace, in `$OTTI_ROOT/plans/` or among its memory notes, each exactly as it was when the message linked it. A file that Octomerge couldn't record with its message doesn't open here. A file of another chat's artifacts folder opens only while that chat is published too. A link to any other file, such as one in `/tmp`, isn't readable.
 
 ## Read a published chat
 
-The link opens the chat read-only, for anyone, signed in or not, as a teammate's shared session opens: it follows the chat live, with its plan, its open questions, its queued messages and the commands it runs; on a large screen the chat's sidebar has **Plan**, **Commands**, **Agents**, **Files**, **Usage**, **Pinned** (its [pinned messages](/platform/workspace-chats#pin-a-message)) and the branch's **Git** and **Code**, and below a large screen the menu (**⋮**) has them. Its header names the project and branch, whose chat it is and that it is published, and its menu (**⋮**) has **Copy link** and **View text**, which opens the chat's text ([below](#give-it-to-another-agent)). The page has no message box. Signed out, **Sign in** signs you in and brings you back to the chat; signed in as its owner, **Open your chat** opens it in your workspace.
+The link opens the chat read-only, for anyone, signed in or not, as a teammate's shared chat opens: it follows the chat live, with its plan, its open questions, its queued messages and the commands it runs; on a large screen the chat's sidebar has **Plan**, **Commands**, **Agents**, **Files**, **Usage**, **Pinned** (its [pinned messages](/platform/workspace-chats#pin-a-message)) and the branch's **Git** and **Code**, and below a large screen the menu (**⋮**) has them. Its header names the project and branch, whose chat it is and that it is published, and its menu (**⋮**) has **Copy link** and **View text**, which opens the chat's text ([below](#give-it-to-another-agent)). The page has no message box. Signed out, **Sign in** signs you in and brings you back to the chat; signed in as its owner, **Open your chat** opens it in your workspace.
 
 ## Unpublish
 
@@ -68,7 +68,7 @@ curl -s https://octomerge.dev/p/SESSION_ID.txt
 
 The chat's own link works too in an agent whose web fetch asks for Markdown, as Claude Code's, Cursor's and OpenCode's do: to a request that prefers Markdown or plain text to HTML, the link answers with the same text. A browser and a link's preview still get the page, and so does curl unless you ask for text (`-H 'Accept: text/plain'`).
 
-The text starts with a short header: the chat's name, whose it is, its links, whether its agent is still at work, its project, branch and repository, and the text links of its subagents and, when it is published too, of the chat that started it. Then comes the transcript `otti conversation` prints: the agent's conversation as its model saw it, with every message, the agent's reasoning, its tool calls and their results. Add to the link:
+The text starts with a short header: the chat's name, whose it is, its links, whether its agent is still at work, its project, branch and repository, and the text links of its subagents and, when it is published too, of the chat that started it. Then comes the transcript `otti conversation` prints: the conversation as the agent's model saw it, with every message, the agent's reasoning, its tool calls and their results. Add to the link:
 
 - `?system` for its system prompt, with your account and project instructions;
 - `?tools` for its tool definitions;
@@ -78,7 +78,7 @@ as `otti conversation`'s `--system`, `--tools` and `--raw` do; both of the first
 
 ## Read it with otti
 
-`otti` reads a published chat by its link or its session ID, as it reads a teammate's shared session, also without signing in:
+`otti` reads a published chat by its link or its chat ID, as it reads a teammate's shared chat, also without signing in:
 
 ```bash
 otti conversation https://octomerge.dev/p/SESSION_ID --last

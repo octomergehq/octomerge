@@ -3,7 +3,7 @@ title: "Coordination claims"
 description: "Let sessions take turns on a task, a checkout or a shared host resource."
 ---
 
-When several sessions work on the same project, a claim records who is doing what. A claim is a named topic on one project branch, such as `checkout` or `db-migration`. One session holds it at a time. A session that tries to take a claim another session holds is refused, and told who holds it and until when.
+A session is what the app calls a chat, or a subagent of one. When several sessions work on the same project, a claim records who is doing what. A claim is a named topic on one project branch, such as `checkout` or `db-migration`. One session holds it at a time. A session that tries to take a claim another session holds is refused, and told who holds it and until when.
 
 Claims are advisory. They coordinate the sessions that check them, but they don't lock files, block commands or sandbox anything. Agents use claims through `otti` in their shell, and you can use them from your terminal too.
 
