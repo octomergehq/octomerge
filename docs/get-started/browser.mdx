@@ -141,7 +141,7 @@ The choice is saved for this environment and state directory, so later starts wi
 
 For a manual update:
 
-1. Press **Ctrl+C** in the terminal running `otti-browser`. Wait for the **Disconnected** message. The client finishes any browser action already running, then leaves Chrome open.
+1. Press **Ctrl+C** in the terminal running `otti-browser`. Wait for the **Disconnected** message. The client finishes any browser action already running, then leaves Chrome open. If a download or an agent's [performance recording](#performance-profiling) is still in progress, the terminal says so, and the client waits for it first: as long as it takes, at most 2 seconds for a download and 20 for a recording. The client exits right after **Disconnected**, so you can start it again at once.
 2. Run the install again, which gets Octomerge's current release:
 
    ```bash
@@ -240,6 +240,12 @@ On cooperating sites, WebMCP exposes structured site tools. The agent discovers 
 
 An update reconnects to Chrome without changing its launch flags. If Chrome was already open before these defaults were added, save your work, stop `otti-browser`, quit its dedicated Chrome, and start `otti-browser` again to apply them. The client does not restart Chrome automatically just to apply them.
 
+## Dark mode and accessibility settings
+
+Pages in the browser's Chrome follow your appearance and accessibility settings, such as macOS's dark appearance, Reduce Motion and Increase Contrast, whether or not `otti-browser` is connected, and agents read and screenshot them as you see them.
+
+To check how a page looks or behaves another way, an agent can show one tab in dark or light mode, with reduced motion, more contrast or forced colors. Your other tabs keep your settings. You see that tab the same way while it lasts: through the tab's navigations and the client's restarts, until the agent ends it, the tab closes or Chrome quits. When the agent hands the tab over to you, it ends, unless the agent keeps it to show you the page that way. An `otti-browser` from before this feature can't do it, and the agent is told to have it updated.
+
 ## Downloads
 
 Files that websites download in the browser's Chrome go to the client's own downloads folder, `downloads` in its state directory (`~/.local/share/otti-browser/<environment>/downloads` without `--root`), not your `~/Downloads`. Every [isolated session](#isolated-sessions) saves to it, and every chat that uses this browser sees the same folder.
@@ -286,4 +292,4 @@ When a page is slow, ask the agent to profile it in the tab you already use, sig
 - a **CPU profile** (`.cpuprofile`) samples the page's JavaScript;
 - a **performance trace** (`.json`) also records layout, painting, input and long tasks, measures how long each click or key press took to show its result, and can record a page that has stopped responding.
 
-Both open in Chrome DevTools' **Performance** panel (**Load profile**). A recording stops by itself after at most five minutes. Only one trace can run in the browser at a time, DevTools' own Performance recording included. Recordings include the tab's script addresses, function names and timings, with web address parameters hidden and no screenshots, request contents, headers or cookies. Another tab of the same site can appear when Chrome runs both in one process. Profiling slows the page slightly while it records.
+Both open in Chrome DevTools' **Performance** panel (**Load profile**). A recording stops by itself after at most five minutes. When the client stops or updates itself while a recording runs, it stops the recording and saves it first, and its terminal says so, so the agent can still get the result once the client is back. Only one trace can run in the browser at a time, DevTools' own Performance recording included. Recordings include the tab's script addresses, function names and timings, with web address parameters hidden and no screenshots, request contents, headers or cookies. Another tab of the same site can appear when Chrome runs both in one process. Profiling slows the page slightly while it records.
