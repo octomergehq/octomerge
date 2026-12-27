@@ -38,6 +38,31 @@ On a large screen, your chat's menu leaves **Usage & cost…** out: the **Usage*
 
 When viewing a [shared session](/platform/teams#reading-a-shared-session), **Usage & cost…** in the top bar's **⋮** menu shows the same breakdown for the session and the sub-agents your team can read, priced with your own model cost parameters (without exposing the owner's provider connection names or unshared sessions).
 
+## Octomerge Wrapped
+
+Octomerge Wrapped tells your year with your agents as a story, one card at a time: your tokens, messages, agent-hours, tool calls, top models and more. Choose **Your 2026 Wrapped**, named for the year it opens, in the menu under your name in the sidebar, on a phone in its **More** tab. In January it opens last year's. If your agents worked in more than one year, choose the year on the first card.
+
+Tap the card or press **→** to go on. Tap its left side or press **←** to go back. Hold the card or press **Space** to pause, and press **Esc** to close. The last card sums up the year, with **Share**, **Save image** and **Replay**.
+
+Wrapped counts tokens as [Usage](#token-and-model-usage) does, cached input included. Days and hours follow your browser's time zone. It shows no costs.
+
+### Share your Wrapped
+
+Only you see your Wrapped until you share it. On the last card, select **Share**, then:
+
+1. Under **Cards on the link**, turn off the cards you don't want on the page. Their numbers aren't on it at all.
+2. Turn on **Project names** if the page may name your top projects.
+3. Select **Create the link**, then **Copy**.
+
+Anyone with the link opens the page without signing in. It shows your name, handle and picture and the cards you chose, never the names of your conversations. It asks search engines not to list it.
+
+The page is a snapshot: what your agents do later doesn't change it. Once your Wrapped is shared, the last card's button reads **Shared: manage** and opens the same choices again:
+
+- **Update snapshot** puts your numbers as they are now, with the cards you chose, on the page. Its link stays the same.
+- **Stop sharing** takes the page down at once. Sharing that year again gives the same link. Pictures that people saved, and link previews that other apps keep, can remain.
+
+Only you can share your Wrapped, in the app. Your agents can't.
+
 ## Workspace and limits
 
 **Settings → Workspace & limits** shows what your account holds and runs against its limits, with the share of each limit in use. It updates by itself while it is open and links to **Token & model usage** at the top. A limit comes from your plan, from an administrator, or from Octomerge's defaults, and the page says which. The Standard plan and a team's [Team plan](/platform/teams#the-team-plan) give the defaults below; the Pro plan gives more.
@@ -80,7 +105,7 @@ Under **What uses your workspace**, each project lists what its branches hold to
 
 **Conversations** shows what your conversations hold: their messages, tool calls and results, the images and files stored for their models, and the output of their agents' commands, which Octomerge keeps once a command ends ([Command output](/platform/persistence#command-output)), at their full size, and the share of each. On a plan, they count toward the [storage](#storage) they share with your workspace. A conversation counts in full whatever its state: one you archived, and one whose history waits in [slower storage](/platform/persistence) because nobody opened it for a while. A sub-agent is a conversation of its own, and so is a fork, which holds its own copy of the history it was forked from. Records Octomerge keeps of each run and tool operation, and the [search index](/cli/otti#search-conversations), don't count. What a conversation adds counts within seconds.
 
-Your largest conversations are listed below the total, largest first, with where each one is and when it was last active. Open one from its name, or delete it from its **⋯** menu: deleting a conversation erases its messages, tool results, images, files and command output within minutes, and its size leaves the total at once. Its sub-agents stay, and so do files its agent saved on your workers ([Delete session…](/platform/workspace-chats)).
+Your largest conversations are listed below the total, largest first, with where each one is and when it was last active. Open one from its name, or delete it from its **⋯** menu: deleting a conversation erases its messages, tool results, images, files and command output within minutes, and its size leaves the total at once. Your workers delete its artifacts folder too, which never counts toward your storage. Its sub-agents stay ([Delete session…](/platform/workspace-chats)).
 
 `otti workspace status` shows the same total.
 
