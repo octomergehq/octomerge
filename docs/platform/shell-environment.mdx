@@ -1,9 +1,9 @@
 ---
 title: "Shell environment"
-description: "Run tools in a conversation's isolated workspace."
+description: "Run tools in a chat's isolated workspace."
 ---
 
-Agent tools, the Terminal tab, and `otti shell` use the conversation's workspace. Each environment has its own storage, working directories, credentials, and execution ownership.
+Agent tools, the Terminal tab, and `otti shell` use the chat's workspace. Each environment has its own storage, working directories, credentials, and execution ownership.
 
 Shells start with a small explicit environment: `PATH`, `LANG`, and `HOME` pointing to the workspace. Configured account and project credential bundles can add environment values and private files (see [Secrets](#secrets)). Private files are created for an admitted command and removed when it terminates. Host administration credentials are not inherited. Workers run with the permissions of the host account that starts them; a non-root account may have sudo access if you configured it on that host. Octomerge does not install Docker or grant sudo automatically.
 
@@ -16,7 +16,7 @@ Agent shells receive the exact `otti` version bundled with their running worker,
 - Open an entry you added to see, edit, or copy its value, as on a project's [environment variables](#project-environment-variables) page: a secret's value stays hidden until you choose **Show value**, which loads it (then **Copy value** copies it without showing it), and a secret file's contents stay hidden until you choose **Show**. Showing a secret's value asks you to [confirm it's you](/get-started/sign-in) when you last signed in more than 2 hours ago. Plain variables show their value directly. Change the value or the contents to replace them when you save, or choose **Keep the saved value**. You can switch an entry between **Secret** and **Variable** at any time. For secrets, only you can see values in Settings in your browser: agents, workers, and API keys get names and descriptions, never values, from `otti`.
 - A variable is set in the command's environment. A file is written privately for each command, and the variable with the entry's name holds its path, for example `KUBECONFIG`. The file is removed when the command ends normally; a worker crash can leave one behind.
 - A project's value overrides an account entry with the same name, and a value given to one command overrides both. Names that start with `OTTI_` are reserved for Octomerge, and `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` come from your [Git identity](#git-identity-and-attribution).
-- A conversation's own variables are `OTTI_ROOT`, `OTTI_SESSION_ID`, `OTTI_BASE_URL`, `OTTI_TOKEN` and the other `OTTI_` names, and its workspace paths start with `$OTTI_ROOT`.
+- A chat's own variables are `OTTI_ROOT`, `OTTI_SESSION_ID`, `OTTI_BASE_URL`, `OTTI_TOKEN` and the other `OTTI_` names, and its workspace paths start with `$OTTI_ROOT`.
 - An entry can have a **Lifetime**, chosen under its value: **Expires on a date** lists it as **Expired** from then and changes nothing else, so commands still receive it; **Delete on a date** deletes it then, with its name and description; **Delete after it's saved** deletes it a set time after each new value is saved, such as 10 minutes for a one-time code. The list shows a lifetime as one chip, such as **Expires Jan 31**, **Expired**, **Until Dec 1** or **9 min left**; hold the pointer over it for the exact time. From the moment an entry is deleted, new commands don't receive it and agents can't fill it.
 - Changes, **Revoke value** and **Delete entry** apply to commands started afterwards. Running commands keep the values they started with, and copies already made on machines remain: rotate a credential at its provider if it may have leaked.
 - Credentials already on your worker can be used without uploading them. Refer to secrets by name, never by value, in instructions and chats.
@@ -25,6 +25,20 @@ Agent shells receive the exact `otti` version bundled with their running worker,
 - Where your organization's administrators set up accounts, an administrator can give you entries too, such as a `KUBECONFIG` for its cluster. They are marked **Set by an administrator**. Your commands receive them like your own entries, but you can't edit, show, revoke or delete them, and a value you give an agent can't replace one: ask an administrator to change or remove it.
 
 `otti account env` and `otti account secrets` manage the same entries ([Use otti](/cli/otti#account-instructions-and-credentials)). Agents and scripts can list entry names, descriptions, and lifetimes without printing values using `otti account env list` and `otti account secrets list`.
+
+### Secrets in what others read
+
+Teammates who read a chat you share, and anyone who reads one you [publish](/platform/publish-chats), get the output of its commands with your secrets as `[redacted]`. That covers the secrets you have saved and those you changed or deleted since the command ran, also when the agent asked for unmasked output with `maskSecrets: false`. You see the whole output in the chat's **Commands**.
+
+To recognize a secret after you changed or deleted it, Octomerge keeps a fingerprint of it until you delete your account. The value can't be read back from the fingerprint.
+
+Some commands say **Output hidden because it may contain a secret** instead. They started before Octomerge kept fingerprints, and the chat doesn't show all of their output either. Only you can read it.
+
+Check a chat before you share or publish it all the same:
+
+- Octomerge finds a secret as you saved it. It doesn't find a part of it, another form of it, such as base64, or a value shorter than 12 bytes.
+- What you and the agent wrote stays as it is, in messages, command lines and files.
+- The chat shows a command's result as the agent read it. The results of commands it ran with `maskSecrets: false` are unmasked there, and an older chat can hold secrets from before Octomerge masked them.
 
 ### Deploy and cloud credentials
 
@@ -50,7 +64,7 @@ Set a **Lifetime** (`--expires-at`, `--delete-after`, or `--ttl`) on short-lived
 
 ### Project environment variables
 
-Open a project's **Settings → Environment variables** to manage values shared by its branches and sessions: on the [project's page](/platform/workspace-chats#a-project’s-page) (select the project's name in a branch's or a chat's header), choose **Settings** in its header, then **Environment variables**. **Settings** at the top of the section leads back to the list of the project's settings.
+Open a project's **Settings → Environment variables** to manage values shared by its branches and chats: on the [project's page](/platform/workspace-chats#a-project’s-page) (select the project's name in a branch's or a chat's header), choose **Settings** in its header, then **Environment variables**. **Settings** at the top of the section leads back to the list of the project's settings.
 
 Choose **Add secret** or **Add variable**, enter a name and description, and optionally supply a value. Expand an entry to edit it or switch it between **Secret** and **Variable**; long names wrap when expanded, secret values stay hidden until you choose **Show value**, which loads the value (and asks you to [confirm it's you](/get-started/sign-in) when you last signed in more than 2 hours ago), and plain variables show their value directly in the list and editor. An entry can have a **Lifetime**, as an account entry can ([Secrets](#secrets)), shown as a chip next to it. Additions, edits and removals remain unsaved until you choose **Save all changes**. This saves every pending environment change in the section, not just the open entry. Changes apply to newly started commands.
 
@@ -117,7 +131,7 @@ An agent's shell command runs until it exits or someone stops it. It has no time
 
 - **How long the agent waits for it.** The agent's shell call waits up to 30 seconds for its command: one that finishes sooner comes back with its output in the same call, and one that runs longer goes on while the agent reads its output later. The wait ends sooner when the command asks for input or when you send the agent a message. A command that runs until it is stopped, such as a dev server or a watcher, starts without the wait: its expanded call shows **wait: no**.
 - **Everything it starts ends with it.** Processes a command leaves running in the background when it exits (`&`, `nohup`, `timeout` or a subshell) are stopped with it, and its result lists them. An agent runs a dev server or another long job as a command of its own. A process that starts a session of its own (`setsid`, a daemon) is not tracked.
-- **Stopping processes is separate from stopping the agent.** Stopping an agent leaves its processes running. The banner above the composer lists the processes of the chat and of its subagents, with **Stop** and **Stop all**. **Settings → Workers → Worker processes** and `otti ps list` list them too, and `otti -s <session-id> ps stop --all --subagents` stops every process of a conversation and its subagents.
+- **Stopping processes is separate from stopping the agent.** Stopping an agent leaves its processes running. The banner above the composer lists the processes of the chat and of its sub-agents, with **Stop** and **Stop all**. **Settings → Workers → Worker processes** and `otti ps list` list them too, and `otti -s <session-id> ps stop --all --subagents` stops every process of a chat and its sub-agents.
 - **A stop the worker can't confirm holds one slot.** Now and then a worker can't confirm that a stopped command's processes are gone: the host refused the signal, or a process is still there after SIGKILL, for example one stuck on a hung disk. The command is then listed as **Stop unconfirmed** (`unresolved` in `otti ps list`) with the reason, and keeps its own slot until its processes are gone; every other command and terminal on the worker keeps starting. The worker sends the stop again every 30 seconds. **Stop** or `otti ps stop <run-id>` tries again at once, and `otti ps release <run-id> --confirm` releases the command without waiting: the worker stops tracking it and frees its slot, and whatever of it still runs keeps running.
 - **A full disk doesn't end it.** The command goes on, and its output can be read; once about 4 MB of it can't be saved, the command waits until there is room ([A worker whose disk is full](/get-started/add-worker#a-worker-whose-disk-is-full)).
 - **Moving the chat leaves it where it runs.** When the chat moves to another worker, its commands keep running on the worker they started on. The banner, **Settings → Workers** and `otti ps list` keep listing them with that worker, and the agent can still read their output, write to them and stop them there, while that worker is connected.
