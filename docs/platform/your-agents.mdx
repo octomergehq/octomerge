@@ -7,13 +7,9 @@ Bring the coding agents you already use to Octomerge: **Claude Code**, **Codex**
 
 **Otti Connect** brings them in: an open-source connector, built by Octomerge and the community, that you run on the computer where the agents are signed in. A computer that runs it is one of your **agent hosts**: the laptop you work on, or a computer that is always on, such as a home server ([in Docker](#run-it-in-docker-on-an-always-on-computer)).
 
-<Note>
-Claude Code, Codex and Antigravity are made by Anthropic, OpenAI and Google, which aren't affiliated with Octomerge or Otti Connect and don't endorse them. Each agent's own terms apply when you use it through Otti Connect ([Terms](#terms)).
-</Note>
-
 ## How it works
 
-- Otti Connect connects your computer to Octomerge by itself, over HTTPS: the computer needs no worker. It tells Octomerge which agents are installed there and whether each is signed in, then waits for your chats' turns.
+- Otti Connect connects your computer to Octomerge by itself, over HTTPS: the computer doesn't have to be one of your workers. It tells Octomerge which agents are installed there and whether each is signed in, then waits for your chats' turns.
 - When you send a message to one of your agents, Octomerge hands the turn to your first connected computer that has that agent ([Which computer a chat uses](#which-computer-a-chat-uses)). Otti Connect runs the agent there, with the agent's own sign-in, and carries the turn between the agent and the chat: your messages one way; the agent's answer, its thinking and its tool calls the other.
 - On your computer, the agent's own file and shell tools are off, and it works in an empty folder of its own. It works with Octomerge's tools instead: `shell`, `read`, `write`, `edit`, `grep`, `find` and `ls` run on the chat's worker, in its checkout, as they do for every agent, and the chat shows each call. It gets Octomerge's other tools too, such as questions to you, plans, web research and your [MCP servers](/get-started/mcp-servers).
 - The agent gets your account's and project's instructions and skills from Octomerge, as every agent does ([AGENTS.md and skills](/platform/agent-instructions-and-skills)).
@@ -26,6 +22,8 @@ So the chat's files can be on any worker, such as a VPS, a container or another 
 - A computer with macOS or Linux. On Windows, run Otti Connect in WSL, where it works as on Linux.
 - Node.js 18 or newer, with npm: they run Otti Connect and install the agents.
 - For each agent you want to use, an account with its maker that the agent signs in with: Claude for Claude Code, ChatGPT for Codex, Google for Antigravity.
+- A worker for your chats, where the agents' commands and file edits run, as for every agent ([Connect a worker](/get-started/add-worker)). It can be the same computer.
+- On octomerge.dev, a plan: agents run with one, your own agents too ([Signing up](/#signing-up)). Without one you can still connect your computer and see your agents in **Settings → Your agents** and in the model menu.
 
 ## Connect a computer
 
@@ -40,7 +38,7 @@ So the chat's files can be on any worker, such as a VPS, a container or another 
 
     **Settings → Your agents** shows the same command under **Connect a computer**. For an installation other than octomerge.dev, it adds `--base-url` with that installation's address. With `@latest`, running the command again runs the newest release of Otti Connect.
 
-    On its first start, Otti Connect installs the versions of Claude Code, Codex and Antigravity that Octomerge has tested, in a folder of its own, `~/.otti-connect/agents`: about 470 MB to download. This takes a few minutes, and it shows its progress. Later starts use them. Copies of the agents you installed yourself stay as they are, and both use the same sign-ins.
+    On its first start, Otti Connect installs the versions of Claude Code, Codex and Antigravity that Octomerge has tested, in a folder of its own, `~/.otti-connect/agents`: about 470 MB to download, 1.2 GB on disk. This takes a few minutes, and it shows its progress. Later starts use them. Copies of the agents you installed yourself stay as they are, and both use the same sign-ins.
 
   </Step>
   <Step title="Approve the code">
@@ -49,7 +47,7 @@ So the chat's files can be on any worker, such as a VPS, a container or another 
 
     The approval page says that Otti Connect asks to connect the computer as an **agent host**. That sign-in can connect an agent host and nothing else: it can't read your secrets or reach your workers. Otti Connect saves it in `~/.otti-connect`, readable only by you, and never prints it; later starts connect with it, without a code.
 
-    The computer then appears in **Settings → Your agents**, with its agents and whether each is signed in.
+    The computer then appears in **Settings → Your agents**, with its agents and whether each is signed in. If you have no default model yet, as on a new account, **Your agents** becomes your default on its first signed-in model; choose which models to offer and which one is your default in **Settings → Models**, or switch per chat in the model menu.
 
   </Step>
   <Step title="Sign in to each agent">
@@ -62,12 +60,12 @@ So the chat's files can be on any worker, such as a VPS, a container or another 
     agy acp --login     # Antigravity
     ```
 
-    An agent already signed in on the computer needs nothing more. When you haven't installed an agent yourself, its command isn't on your `PATH`: `otti-connect status` and **Settings → Your agents** show the command that signs in Otti Connect's copy.
+    An agent already signed in on the computer needs nothing more. When you haven't installed an agent yourself, its command isn't on your `PATH`: `otti-connect status` and **Settings → Your agents** show the command that signs in Otti Connect's copy. If none of your agents is signed in yet and you have no other models, the model button at the bottom of the composer reads **Select a model to start**: its **Log in to your agents** shows each agent's command for that computer, with a button that copies it; once you're signed in, the button offers the agent's models within seconds.
 
   </Step>
 </Steps>
 
-Leave Otti Connect running: your chats use the computer's agents while it runs. It prints a line when a turn starts and when it ends, never what the turn is about. It checks the agents' sign-ins every few minutes, so **Settings → Your agents** shows one you just made within a few minutes, or at once when you start Otti Connect again.
+Leave Otti Connect running: your chats use the computer's agents while it runs. It prints a line when a turn starts and when it ends, never what the turn is about. It checks the agents' sign-ins every few minutes, and at once when you open **Settings → Your agents** or come back to it, or choose **Check again** there: a sign-in you just made shows within seconds.
 
 **Ctrl+C** stops it: it ends the turns running there first, and the computer shows as **Offline** at once. Start it again with the same command; it connects with its saved sign-in. While the computer sleeps or Otti Connect is stopped, your chats use your next connected computer with the agent ([In a chat](#in-a-chat)).
 
@@ -77,7 +75,7 @@ One Otti Connect runs per sign-in: a second one on the same computer refuses to 
 
 The computer is named after its host name. To give it another name, start Otti Connect the first time with `--label`, for example `--label work-laptop`: letters, digits, dots, hyphens and underscores. Once it is connected, the name is Octomerge's: rename the computer in **Settings → Your agents**; a later `--label` doesn't change it.
 
-The names of your agent hosts are unique. A computer that connects with the name of an agent host that is connected is refused, and Otti Connect asks you to choose another name with `--label`. One that connects with the name of an agent host that has been offline for a minute takes that host's place, with its switches and its place in the order, and the old host's sign-in stops working: a reinstalled computer comes back as itself, not as a second one.
+The names of your agent hosts are unique. A computer that connects with the name of an agent host that is connected is refused, and Otti Connect asks you to choose another name with `--label`. One that connects with the name of an agent host that has been offline for a minute takes that host's place in the order, and the old host's sign-in stops working: a reinstalled computer comes back as itself, not as a second one.
 
 ## Run it in Docker on an always-on computer
 
@@ -121,10 +119,9 @@ docker run -d --name otti-connect --hostname home-server \
 
 ## Manage your agent hosts
 
-**Settings → Your agents** lists your agent hosts and their agents, and updates by itself.
+**Settings → Your agents** is for connecting your agent hosts and checking their CLI sign-ins, and updates by itself. Choose which models from **Your agents** and your other providers are enabled and which one is your default in **Settings → Models**. The page's first lines say what else a chat needs: a project, a worker and, on octomerge.dev, a plan, each linked to where you set it up.
 
-- **Agent hosts**: each computer with its name, **Connected** or **Offline** (with when it was last seen), its system and its Otti Connect version. Under it, each agent with its version and its sign-in: **Signed in** with Claude, ChatGPT or Google, with the models it offers; **Not signed in**, with the command that signs it in on that computer; or **Not installed**.
-- **A switch per agent** offers it from that computer. Turn it off to leave the agent out there: an agent turned off on every computer leaves the model menu.
+- **Agent hosts**: each computer with its name, **Connected** or **Offline** (with when it was last seen), its system and its Otti Connect version. Under it, each agent with its version and its sign-in: **Signed in** with Claude, ChatGPT or Google, with the models it offers; **Not signed in**, with the command that signs it in on that computer; or **Not installed**. Last, when Otti Connect last checked the agents, and **Check again**, which has it check them now. An Otti Connect too old to check when asked says so there instead; it updates itself when idle ([Updates](#updates)).
 - **Rename**, in the computer's **⋯** menu, changes the name chats and this page show.
 - **Forget**, in the same menu, removes the computer and revokes its sign-in: its agents leave the model menu, unless another computer offers them, and chats can't run them there. The agents stay installed and signed in on the computer. An Otti Connect still running there says its sign-in no longer works and shows a new code: approve it to connect the computer again, or stop it.
 - **Connect a computer** shows the command that starts Otti Connect and the steps above, and says when the new computer is connected.
@@ -132,15 +129,17 @@ docker run -d --name otti-connect --hostname home-server \
 
 ### Which computer a chat uses
 
-With two or more agent hosts, **Which computer a chat uses** orders them. The model menu lists each agent's models once, whichever computers offer it, and a turn runs on the first computer in this order that is connected and has the agent installed and turned on. Move a computer up or down to change the order; it applies from the next turn.
+With two or more agent hosts, **Which computer a chat uses** orders them. The model menu lists each signed-in agent's models once, whichever computers offer it, and a chat's first turn with an agent runs on the first computer in this order that is connected and has the agent installed and signed in. Move a computer up or down to change the order; it applies to the next chat. Every later turn of a chat runs on the computer its first turn ran on, where the agent keeps its session for the chat ([One session per chat](#one-session-per-chat)).
 
 ### Updates
 
-Otti Connect updates the agents together with itself: each release runs the agent versions Octomerge tested with it, and installs them when it starts. To update a computer, stop Otti Connect and start it again with the same command, which runs the newest release. In Docker, pull the newer image and start a new container on the same volume, [as above](#run-it-in-docker-on-an-always-on-computer). Copies of the agents you installed yourself are never updated by Otti Connect.
+Otti Connect updates itself and the tested agents automatically by default. When Octomerge offers a newer release of `@octomerge/otti-connect`, Otti Connect downloads the verified package from Octomerge's registry (`npm.octomerge.dev` for octomerge.dev) into its config folder, checks it, and restarts into the new release as soon as no turns are running — never interrupting a running turn. On restart, the new release installs any updated agent versions it requires, and later starts run that updated release until you start a newer one yourself.
+
+To turn automatic updates off for a computer, start Otti Connect once with `--no-auto-update` (saved in its config folder; start once with `--auto-update` to turn them back on) or set `OTTI_CONNECT_NO_AUTO_UPDATE=1`. In Docker, automatic updates are off: pull the newer image and start a new container on the same volume, [as above](#run-it-in-docker-on-an-always-on-computer). Copies of the agents you installed yourself are never updated by Otti Connect.
 
 ## In a chat
 
-Choose one of your agents in the model menu at the bottom of the composer, under **Your agents**: for example **Claude Code · Sonnet**, **Codex** or **Antigravity**. The effort you choose goes to the agent. Then work with it as with any model:
+Choose one of your agents in the model menu at the bottom of the composer, under **Your agents**: for example **Claude Code · Sonnet**, **Codex · GPT 6.2 Sol** or **Antigravity · Gemini 4 Neon**. Only agents signed in on a connected computer — and enabled in **Settings → Models** — appear in the model menu; signed-out agents remain visible in **Settings → Your agents** with their sign-in command. Choose which individual models are offered and which model is your account default in **Settings → Models**. The effort you choose goes to the agent. Then work with it as with any model:
 
 - The agent continues its own session from turn to turn, and keeps its own context, as it does in its own terminal.
 - A message you **Steer** while it works reaches it during its turn; one you **Queue** waits for the turn to end, as with any model.
@@ -148,9 +147,23 @@ Choose one of your agents in the model menu at the bottom of the composer, under
 - Images you attach to a message reach the agent with it.
 - Its commands and file edits show in the chat as calls of Octomerge's tools, on the chat's worker.
 
-If the computer goes away during a turn, because Otti Connect stopped or the computer slept or lost its network, the chat says so, for example "Codex could not finish the turn: Otti Connect on your agent host home-server stopped during the turn. Send a message to go on." Your next message carries on, on your next connected computer with that agent. An agent's session stays on the computer that ran it, so a turn on another computer starts a new session there, given the conversation so far. When none of your computers with the agent is connected, the chat says so and names the command that starts Otti Connect.
+### One session per chat
+
+Claude Code, Codex and Antigravity keep a chat in their own session on your computer, and only that session can continue it: Octomerge never gives one of your agents a summary or a copy of a chat it didn't run from the start. So:
+
+- A chat you start with one of your agents continues with that agent, with any of its models, for as long as you like.
+- You can switch such a chat to an API model at any time. That is for good: the agent's session doesn't have the API model's turns, so your agents can't continue the chat afterwards.
+- A chat that started with an API model, or that another of your agents worked in, can't switch to your agents: the model menu leaves them out and says why. Start a new chat for the agent.
+- In a chat your agent runs, **Continue from here** and **Edit message** aren't available: the agent's session can't go back to an earlier point. **Fork conversation from here** works, and the fork continues with an API model.
+- If the agent's computer no longer has its session for the chat (it was deleted there, or the agent cleaned up old sessions), the chat says so, and continues with an API model.
+
+If the computer goes away during a turn, because Otti Connect stopped or the computer slept or lost its network, the chat says so, for example "Codex could not finish the turn: Otti Connect on your agent host home-server stopped during the turn. Send a message to go on." Your next message carries on there: the agent's session for the chat lives on that computer only, so another computer can't continue it. While the computer is away, the chat says so: start Otti Connect there again (**Settings → Your agents** shows the command) and send the message again, or continue the chat with an API model. For a chat's first turn, when none of your computers with the agent is connected, the chat says so: start Otti Connect on one of them, then send the message again.
 
 Your plan's usage limits apply as they do in the agent's own terminal: when the agent reaches one, it says so in the chat.
+
+When a safety check of the agent's model provider stops a response and the agent goes no further, the chat stops with [what the check was about](/platform/workspace-chats#when-a-safety-check-stops-a-response), as far as the agent tells it. Your next message continues the agent's session.
+
+An agent that isn't signed in on the computer ends its turn with its own error. When Otti Connect reports it isn't signed in there, the chat first names the command that signs it in, the one **Settings → Your agents** shows, with the agent's own error below it: run the command in a terminal on that computer, then send the message again.
 
 ## Your sign-ins
 
@@ -177,31 +190,28 @@ In the Docker image, `otti-connect` is on the `PATH`: `docker exec otti-connect 
 
 | Command | |
 | --- | --- |
-| `otti-connect`, `otti-connect start` | Signs the computer in if it isn't, installs the tested agents, connects the computer and runs its turns until you stop it |
+| `otti-connect`, `otti-connect start` | Installs the tested agents it lacks, signs the computer in if it isn't, connects it and runs its turns until you stop it |
 | `otti-connect status` | The agents on this computer, with their versions and sign-ins, without connecting |
+| `otti-connect install` | Installs the tested agents, without connecting |
 | `otti-connect logout` | Forgets this computer's sign-in and revokes it in Octomerge: the computer leaves **Settings → Your agents** by itself |
+| `otti-connect --version` | Otti Connect's version, and the version of the connector protocol it speaks |
 
 | Option | |
 | --- | --- |
 | `--label <name>` | The computer's name when it first connects: letters, digits, dots, hyphens and underscores. Default: `$OTTI_CONNECT_LABEL`, else the host name. Afterwards, rename it in **Settings → Your agents** |
 | `--base-url <address>` | The Octomerge installation to connect to. Default: `$OTTI_CONNECT_BASE_URL`, else the one the computer signed in to, else `https://octomerge.dev` |
-| `--config-dir <folder>` | Where Otti Connect keeps its sign-in and the agents. Default: `~/.otti-connect` |
+| `--config-dir <folder>` | Where Otti Connect keeps its sign-in, and the agents unless `--agents-dir` names another folder. Default: `~/.otti-connect` |
+| `--agents-dir <folder>` | Where the agents are installed. Default: `$OTTI_CONNECT_AGENTS_DIR`, else `agents` in the config folder |
 | `--no-open` | Doesn't open the approval page in the browser |
+| `--auto-update` | Turns automatic idle updates on and saves that choice in the config folder (on by default for published releases) |
+| `--no-auto-update` | Turns automatic updates off and saves that choice in the config folder (`$OTTI_CONNECT_NO_AUTO_UPDATE=1` disables them for a single run, and in Docker) |
 
 ## Good to know
 
 - Each command and file operation of the agent goes from your computer through Octomerge to the chat's worker and back: quick enough for edits and commands, slower than an agent on the worker itself for many small reads.
 - The agent's computer has to stay on and connected while the agent works, even when the chat's files are on an always-on worker: a laptop that goes to sleep ends the turn it was running. For agents that keep working while your laptop sleeps, use an [always-on computer](#run-it-in-docker-on-an-always-on-computer).
-- Antigravity takes only so many tools from one connection, so Octomerge offers it the shell, file and conversation tools first, and leaves out some of the browser tools.
+- Antigravity takes only so many tools from one connection, so Octomerge offers it the shell, file and conversation tools first. The browser is two of those tools, one that looks up the browser's tools and one that calls them, so Antigravity gets all of it.
 
-## Terms
+## Open source
 
-Claude Code, Codex and Antigravity are made by Anthropic, OpenAI and Google, which aren't affiliated with Octomerge or Otti Connect and don't endorse them. Their names are their makers' trademarks, used here only to say which agents Otti Connect runs. Otti Connect runs each agent's own program, unmodified, as its maker publishes it, on your computer, with the sign-in you made there.
-
-Each agent's own terms apply when you use it through Otti Connect, and you're responsible for following them. Its maker decides how it may be used through other products, and those rules change: read them before you use an agent this way.
-
-- Claude Code: Anthropic's [Legal and compliance](https://code.claude.com/docs/en/legal-and-compliance) page for Claude Code
-- Codex: OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use/)
-- Antigravity: the [Google Antigravity Additional Terms of Service](https://antigravity.google/terms)
-
-Otti Connect is open source, under the Apache License 2.0. Its source, and its record of what each agent's terms allow, with sources, will be published.
+Otti Connect is open source, under the MIT License: its source is at [github.com/octomergehq/otti-connect](https://github.com/octomergehq/otti-connect), with [how it runs your agents](https://github.com/octomergehq/otti-connect/blob/main/HOW-IT-RUNS.md) and the connector protocol any connector can speak.
