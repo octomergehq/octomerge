@@ -1,0 +1,48 @@
+---
+title: "Several people on one server"
+description: "Connect the same Linux server to several Octomerge accounts, each person from a user account of their own."
+---
+
+A team can use one server together. Each person has a user account of their own on it and connects the server to their own Octomerge account. Their agents then run as that user, with their own files, secrets and sign-ins.
+
+## Before you start
+
+- A Linux server, and root access once, to create the user accounts.
+- Git 2.42 or newer and Node.js 18 or newer with npm, installed for everyone.
+- [Bun](https://bun.sh) 1.4 or newer, which each person installs for themselves.
+- An Octomerge account for each person.
+
+## Connect it for each person
+
+<Steps>
+  <Step title="Create the user accounts">
+    As root, with a home folder that the others can't open:
+
+    ```bash
+    adduser ann
+    adduser ben
+    chmod 700 /home/ann /home/ben
+    ```
+  </Step>
+  <Step title="Connect the server, each for yourself">
+    Sign in to the server as your own user. In your own Octomerge account, open **Settings → Workers**, choose **Add worker or remote**, and run the commands it shows ([Connect a worker](/get-started/add-worker)).
+
+    The worker can have the same name for everyone, since a name only has to be unique in your account.
+  </Step>
+  <Step title="Keep it running">
+    Set the worker up [as a service](/get-started/worker-service) for each person. With systemd, give each service a name of its own, such as `otti-worker-ann.service`, and that person as its `User=`.
+  </Step>
+</Steps>
+
+To use [your own Claude Code, Codex or Antigravity](/platform/your-agents) from the server, each person signs in to them and runs Otti Connect as their own user. The sign-ins stay in that person's home folder.
+
+## What is apart, and what is shared
+
+- **Workers.** In **Settings → Workers** you see only your own. When you stop yours, the others' commands go on.
+- **Files, secrets and sign-ins.** Your agents can't read those of the others, as long as the home folders are closed to them. Whoever has root on the server can read everything, and so can every user who may use Docker there.
+- **Work.** Each person's agents work in a copy of the project of their own. Changes reach the others through Git, and sessions when you [share them with your team](/platform/teams).
+- **CPU, memory and disk.** Everyone uses the same ones, so one person's agents can slow down the others'. Lower a worker's [command slots](/get-started/add-worker#command-slots) to run fewer of its commands at once.
+
+<Warning>
+  Don't connect several accounts from one user account on the server. It works, with a `--config` and a `--root` for each worker, but then everybody's agents can read everybody's files, secrets and sign-ins.
+</Warning>
