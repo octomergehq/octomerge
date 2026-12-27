@@ -107,7 +107,7 @@ Your browser's tab shows the chat's name, such as **Fix login redirect loop · O
 
 ### The chat menu
 
-Every session in the list has a menu (**⋯**); the chat's top bar has the same menu. On a phone it is always shown; on desktop it appears when you point at the row or reach it with the keyboard. A choice that can't be made now says why under it, such as **Delete branch…**: "The session is working. Stop it first." On a large screen, the top bar's menu leaves out **New session in same branch**, **Commands…**, **Usage & cost…** and **Files…**, which [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen) and the top bar have; it keeps **Compact context…**, which the sidebar's **Usage** tab also has as **Compact now…**. In a narrower window, the menu has what the sidebar shows there. On a phone, the top bar's menu leaves out **Sub-agents**, **Commands…**, **Usage & cost…** and **Files…** too, which the panel button beside it opens ([On a phone](#on-a-phone)). The menu has:
+Every session in the list has a menu (**⋯**); the chat's top bar has the same menu. On a phone it is always shown; on desktop it appears when you point at the row or reach it with the keyboard. A choice that can't be made now says why under it, such as **Delete branch…**: "The session is working. Stop it first." On a large screen, the top bar's menu leaves out **New session in same branch**, **Commands…**, **Usage & cost…**, **Files…** and **Pinned messages…**, which [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen) and the top bar have; it keeps **Compact context…**, which the sidebar's **Usage** tab also has as **Compact now…**. In a narrower window, the menu has what the sidebar shows there. On a phone, the top bar's menu leaves out **Sub-agents**, **Commands…**, **Usage & cost…** and **Files…** too, which the panel button beside it opens ([On a phone](#on-a-phone)). The menu has:
 
 - **Rename**: edit the name in place (in the top bar, in a dialog);
 - **Pin** or **Unpin**: keep the chat at the top of the list (project chats);
@@ -127,6 +127,7 @@ Every session in the list has a menu (**⋯**); the chat's top bar has the same 
 - **View text**: read the conversation as plain text in a new tab;
 - **Files…**: the chat's files, in two tabs. **Files** lists the files the agent worked with in the chat, each once, newest first, with its folder: the files its messages and its questions to you linked, your attachments, what its browser downloads and page exports saved, and the files of the chat's artifacts folder it uploaded to pages in the browser. Select one to open it as it is now. While no team reads the chat, **Share** beside a file shares that one file with a team without sharing the chat ([Share one file](/platform/teams#share-one-file)). Once a team reads the chat, it opens the chat's files too, and only a file it can't open, such as one in `/tmp`, is marked **Not shared**, with **Share** ([Files of a shared session](/platform/teams#files-of-a-shared-session)). **Viewed images** browses the images from the chat's recorded history, including file reads, browser screenshots, MCP images, and image attachments. Select a thumbnail to enlarge it; use the arrow buttons or left/right keys to browse, and **All images** or Escape to return to the gallery. **Load more images** includes older history without scrolling the conversation; **Refresh** checks for new images and retries previews that were unavailable. An image the agent viewed several times with the same contents shows once, with how many times it was viewed. Images show as the agent's model received them: Octomerge keeps that copy with the chat, so it shows even when the file was changed or deleted or its worker is offline, and a large image the model received downscaled has **Open original** for the full-size file on its worker. An image marked **Not seen by the model** was left out of the model's requests: it didn't fit the image budget of the agent's context, or it couldn't be loaded. Images from before Octomerge kept these copies show their original files as they are now on their worker, when it is connected. Previews are private to you and the teams you share the chat with. Your browser caches the images Octomerge kept, so browsing back and forth, reopening the gallery or reloading the page doesn't download them again; logging out doesn't remove them from that cache;
 - **Notify me on completion** (see [Email notifications](#email-notifications));
+- **Pinned messages…** (in the chat's top bar, while the chat has any): the messages pinned in the chat, to go to one ([Pin a message](#pin-a-message));
 - **Search conversation** (in the chat or preview's top bar): search its full history (**⌘⇧F** / **Ctrl+Shift+F** in the chat);
 - **Expand all tool work** (in the chat or preview's top bar): open every run of tool work and every tool call in the transcript, for example to follow an agent's work in detail. Your browser remembers it for all chats until you choose it again;
 - under the name of the chat's branch (project chats): **Code**, **Git** and **Shell**, which open the branch's pages, **Branch settings**, **Share…** to share the chat with a team or [specific members](/platform/teams#share-with-specific-members) of it, or its branch or project with a team, or to publish the chat to the web (on phones it says who can read the chat), **Archive branch…** and **Delete branch…**. Their dialogs say how many sessions go along with the branch. After a deletion failed, **Retry deletion…** takes the place of **Delete branch…**;
@@ -262,7 +263,7 @@ On a phone, in the iPhone app and in any browser, Octomerge shows one thing at a
 - **‹** at the top left goes to the page you came from, and from the first page to the sidebar. Octomerge opens in **New chat**, so the sidebar is one step away. The number beside **‹** counts your unseen sessions.
 - **A swipe from the left edge of the screen**, and your browser's Back, do the same. They close what is on top first: a dialog, a form you opened in the page, such as **Add secret** in a project's settings, or what a session opened over it. When you came to Octomerge from another site in your browser, they go back to that site from the first page, while **‹** goes to the sidebar.
 
-What opens beside a session on a wide screen opens over it on a phone: a file or a line that a message links, the plan, the commands, the subagents, the files, the usage, and the branch's **Git**, **Code**, **Shell** and **Settings**. They are tabs along the bottom, as in [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen); swipe the row of tabs to see the rest. Open them with the panel button in the session's top bar, at the tab you used last, or by selecting a link, the plan's banner or the running commands' banner. **‹** at the top goes back to what you opened before, and **×** closes all of it and shows the session where you left it.
+What opens beside a session on a wide screen opens over it on a phone: a file or a line that a message links, the plan, the commands, the subagents, the files, the usage, the [pinned messages](#pin-a-message), and the branch's **Git**, **Code**, **Shell** and **Settings**. They are tabs along the bottom, as in [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen); swipe the row of tabs to see the rest. Open them with the panel button in the session's top bar, at the tab you used last, or by selecting a link, the plan's banner or the running commands' banner. **‹** at the top goes back to what you opened before, and **×** closes all of it and shows the session where you left it.
 
 Links to another session, a project or a setting open in the app, over the page you are on. Long lines of code wrap.
 
@@ -278,14 +279,15 @@ The strip's tabs, from the top:
 - **Agents**: the chat's subagents at any depth, each under the subagent that started it, with its status, its model and cost, its branch and worker, and while it works the task of its plan and its commands. One that asks you something shows its question and **Answer**, which opens its chat. Select a subagent to open its chat; **Open in All sessions** shows them all in the **All sessions** table.
 - **Files**: the chat's files and the images its model viewed, as [**Files…**](#the-chat-menu) shows them. A file opens in the sidebar's **File** tab.
 - **Usage**: what the agent's context holds, as the [context meter](#what-the-agent’s-context-holds) shows it, with **Compact now…**, over the conversation's estimated cost with its subagents; **Details** opens [**Usage & cost…**](/platform/usage#session-and-sub-agent-usage).
+- **Pinned**, while the chat has pinned messages: who wrote each, when, and its first words ([Pin a message](#pin-a-message)). Select one to go to it.
 - **Git**, **Shell**, **Code** and **Settings** (project chats): the branch's views, as they open beside a chat in a narrower window ([A branch's header and pages](#a-branch’s-header-and-pages)), with **Expand** (⤢) for their pages.
 - **File** and **Command**, while they are open: the file you opened from the chat, by its name, and a command's whole output. Their **×**, or Delete on their tab, closes them and shows the tab you had open before.
 
-The tabs say what they hold while another tab is open or the sidebar is folded. **Questions** counts the questions you haven't answered yet, in violet. **Plan** draws the plan's progress around its icon (green once every task is done). **Commands** counts the commands that run, in cyan, and turns amber when a stop could not be confirmed. **Agents** counts the subagents, in cyan while one works and violet while one asks you something. **Usage** shows how full the context is. **Git** says what the header's **Git** says in a narrower window. Point at **Plan**, **Commands** or **Git** for the details in words, such as the plan's title and the task in progress, or which commands run. On the keyboard, the strip is one stop in the Tab order: the arrow keys, Home and End move between the tabs, and Enter or Space opens one.
+The tabs say what they hold while another tab is open or the sidebar is folded. **Questions** counts the questions you haven't answered yet, in violet. **Plan** draws the plan's progress around its icon (green once every task is done). **Commands** counts the commands that run, in cyan, and turns amber when a stop could not be confirmed. **Agents** counts the subagents, in cyan while one works and violet while one asks you something. **Usage** shows how full the context is. **Pinned** counts the pinned messages. **Git** says what the header's **Git** says in a narrower window. Point at **Plan**, **Commands** or **Git** for the details in words, such as the plan's title and the task in progress, or which commands run. On the keyboard, the strip is one stop in the Tab order: the arrow keys, Home and End move between the tabs, and Enter or Space opens one.
 
 The sidebar has one width for all its tabs: 40% of the page to start with, at least 360 pixels, leaving the chat at least 480. Drag its left edge, or focus the edge and use the arrow keys; double-click it for the default width. Fold the sidebar to its strip, and open it again, with the button at its top, by selecting the open tab again, or with **⌘⌥B** (**Ctrl+Alt+B** on Windows and Linux). Your browser remembers the width, whether the sidebar is folded, and the tab you used last, which another chat opens with. The chat's address keeps the tab open, so Back and reloading the chat show it again.
 
-On a large screen, a project chat's top bar has **New chat**, which opens New Chat with the chat's branch selected, and neither the views nor the subagents, which are tabs. Its menu leaves out **New session in same branch**, **Commands…**, **Usage & cost…** and **Files…**, which the sidebar and the top bar have, and keeps **Compact context…** and **Notify me on completion**. Neither the plan nor the running commands show above the chat input, and the agent's questions show there only as a one-line banner while their tab isn't open. A file link in a message or in an opened tool call ([below](#files-in-tool-calls)) opens the file in the **File** tab, and a link to a text file of the chat's branch opens it in the **Code** tab, both unfolding a folded sidebar; Cmd-click (Ctrl-click) still opens the file in a browser tab of its own.
+On a large screen, a project chat's top bar has **New chat**, which opens New Chat with the chat's branch selected, and neither the views nor the subagents, which are tabs. Its menu leaves out **New session in same branch**, **Commands…**, **Usage & cost…**, **Files…** and **Pinned messages…**, which the sidebar and the top bar have, and keeps **Compact context…** and **Notify me on completion**. Neither the plan nor the running commands show above the chat input, and the agent's questions show there only as a one-line banner while their tab isn't open. A file link in a message or in an opened tool call ([below](#files-in-tool-calls)) opens the file in the **File** tab, and a link to a text file of the chat's branch opens it in the **Code** tab, both unfolding a folded sidebar; Cmd-click (Ctrl-click) still opens the file in a browser tab of its own.
 
 A teammate's session you read has the same sidebar, read-only, with the branch's **Git** and **Code** only ([Reading a shared session](/platform/teams#reading-a-shared-session)).
 
@@ -499,7 +501,7 @@ While the agent waits for its model to respond, the **Working** line also says s
 
 The current position of the conversation, its **Head**, a point where it branches (‹ 1/2 ›) and a call without a result always show as their own row, so a folded line never hides them. One divider closes each turn: it names the model and effort the agent ran on, as the chat input's model chip shows them, and the worker it ran on, then when the turn ended and how long it took. Point at the model for its provider and model ID. A subagent's start row in the transcript names its model the same way, with the effort's name (**GPT Astra 6 · High**), and a session shared with you shows the display names its owner gave the models, without the workers it ran on ([Teams](/platform/teams#reading-a-shared-session)).
 
-The tool call, its result and each message have a menu (**⋮**) with **Continue from here** (on a result, **Continue from this result**), **Fork conversation from here** and **Copy reference**; your messages also have **Edit message**, and messages have **Copy message**. On a desktop the menu appears when you point at the message. **Copy reference** copies the link to that place in the chat, which opens the chat there. Paste it into a chat to point your agent at it: `otti conversation inspect-node` reads the message from the link alone.
+The tool call, its result and each message have a menu (**⋮**) with **Continue from here** (on a result, **Continue from this result**), **Fork conversation from here** and **Copy reference**; your messages also have **Edit message**, and messages have **Pin message** ([Pin a message](#pin-a-message)) and **Copy message**. On a desktop the menu appears when you point at the message. **Copy reference** copies the link to that place in the chat, which opens the chat there. Paste it into a chat to point your agent at it: `otti conversation inspect-node` reads the message from the link alone.
 
 On a wide screen, a vertically centered rail hugs the left edge of the chat pane, with evenly spaced marks for messages, final answers and questions (amber when outside the view). Every message visible above the composer has a darker mark; only the current mark is taller. The marks gently widen around the pointer, with a message preview beside the hovered mark. Expanding tool output does not stretch or move the marks; long outlines scroll within the rail. Point at a mark to preview the message and select it to jump there. The destination briefly pulses to show which message you selected (unless you prefer reduced motion). **Alt+↑** and **Alt+↓**, outside editable fields, step through the same marks on any screen.
 
@@ -939,6 +941,37 @@ shows loading, no-results, and retry states without downloading the full history
 Searching another branch only changes what you are viewing; it does not move
 the conversation head or change files. **Escape** closes search. Use the
 **Scroll to latest messages** button to return to the live chat.
+
+## Pin a message
+
+Pin a message to find it again, such as a decision, or the steps to release your
+app. Choose **Pin message** in its menu (**⋮**): your own messages have it, and so
+do the agent's and other agents'. A pinned message shows **Pinned** above it.
+**Unpin message**, in the same menu, takes the pin off.
+
+The chat lists its pinned messages, the newest first, with who wrote each, when,
+and its first words. Select one to go to it:
+
+- On a large screen, the list is the **Pinned** tab of
+  [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen).
+- In a narrower window and on a phone, **Pinned messages…** in the chat's menu
+  (**⋮**) opens it.
+
+A chat without pinned messages has neither.
+
+Everyone who reads the chat sees its pins: those you
+[share it with](/platform/teams#share), and anyone with the link of a
+[published chat](/platform/publish-chats). A teammate with
+[prompt access](/platform/teams#prompt-access) pins and unpins too, your pins
+included. Agents don't see the pins.
+
+When you [go back to an earlier step](#continue-from-an-earlier-step), the
+messages you leave behind keep their pins: the list shows them faded, as the chat
+does, and still takes you to them; the **Scroll to latest messages** button brings
+you back to the live chat. The new version of a message you edit isn't pinned. A
+fork starts with the pins of the messages it copied. An
+[archived](/platform/archiving) session keeps its pins; unarchive it to change
+them. A chat holds up to 100 pinned messages.
 
 ## Long conversations
 
