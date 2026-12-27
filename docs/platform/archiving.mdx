@@ -5,7 +5,7 @@ description: "Put work away and keep it: an archived session leaves your list an
 
 Archive a session you are done with to take it off your list, keep everything in it and have it back whenever you want. Archive a branch you no longer work on to also take it off your workers and out of your workspace limits without deleting it. Unarchive either when you need it again: it comes back as it was.
 
-**More → Archived** (`/archived`) lists what you archived, under **Sessions**, **Branches** and **Projects**.
+**Archived** (`/archived`), in the menu under your name in the sidebar (on a phone, the sidebar's **More** tab), lists what you archived, under **Sessions**, **Branches** and **Projects**.
 
 ## Archive a session
 
@@ -14,15 +14,15 @@ Archiving a session puts away the conversation: the session with all of its sub-
 | | While a session is archived |
 | --- | --- |
 | Your list | It is in no grouping, filter or **Pinned**. **Archived** lists it. |
-| **All sessions** and a project's **Sessions** page | Left out, unless the **Filter** names **Archived**. |
+| **All chats** and a project's **Sessions** page | Left out, unless the **Filter** names **Archived**. |
 | Its transcript, tool results, images and files | Kept, unchanged, and so is its [artifacts folder](/platform/artifact-storage) on your workers. Deleting the session deletes all of it. |
 | Its links | Still open it, read-only: commit trailers, pull requests, emails and team pages that point at it. |
 | Messages, answers and resumes | Refused, from you, an agent, a schedule and `otti session prompt` alike: an archived session takes nothing that would wake it. **Fork conversation** still works: the fork is a new session of its own. |
-| Unseen, the **Sessions** badge, **Needs you** and your phone's badge | It stops counting. Archiving marks it read. |
+| **Unseen**, **Needs you** and your phone's badge | It stops counting. Archiving marks it read. |
 | Emails and pushes | None. Its open questions and requests stay open, without a reminder, and are back in your list when you unarchive it. |
 | Work in progress | Stopped first (**Stop and archive**, below). |
 | Its schedules | Paused. Unarchiving resumes them from their next occurrence; one that came due meanwhile is skipped. |
-| Pins and tags | It leaves **Pinned** and comes back unpinned; its tags and its [pinned messages](/platform/workspace-chats#pin-a-message) are kept. |
+| Pins | It leaves **Pinned** and comes back unpinned; its [pinned messages](/platform/workspace-chats#pin-a-message) are kept. |
 | Shares with teams | Kept. Your archive is yours alone: your teammates keep it in their lists and on the team's page, **frozen** (read-only, marked archived), until the team archives it or they archive it for themselves ([Archiving with teams](#archiving-with-teams)). |
 | Search | `otti search` and the [Search](/platform/workspace-chats#search-your-sessions) page still find it, marked archived. |
 
@@ -31,7 +31,7 @@ Unarchiving brings it all back. The session returns to its place in your list by
 ### In the app
 
 - **The session's menu** (**⋯** on its row in the sidebar, and in the chat's top bar): **Archive session**, after **Mark as unread**, on your own sessions (a sub-agent archives with the session that started it). Its key is **E**, which also archives the session the keyboard is on in the list.
-- **All sessions** or a project's **Sessions** page: check sessions and select **Archive** in the bar at the bottom.
+- **All chats** or a project's **Sessions** page: check sessions and select **Archive** in the bar at the bottom.
 - **Archived** suggests the sessions that are done and haven't been touched for 14 days: **Review…** lists them all checked, so that one click archives them after a look. Nothing is archived by itself.
 
 A session that is idle, done or asking you something is archived at once, and the message at the bottom of the screen offers **Undo** and **Show in Archived**. When it was the last live session of a branch that is merged (its pull request merged, or its work is in the project's primary branch), the message offers **Archive branch…** instead, to put the branch away too. When a team reads the session, the message says **Archived for you**, names the teams that still list it, frozen, and offers **Also archive for Acme**, which archives it for that team too ([Archiving with teams](#archiving-with-teams)).
