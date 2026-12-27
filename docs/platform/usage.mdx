@@ -1,6 +1,6 @@
 ---
 title: "Usage and limits"
-description: "Track token and model usage with configurable cost estimates, and check what your account holds and runs against its limits: the storage your workspace and conversations share, your workspace's files and checkouts, your archive, project history and agents at once."
+description: "Track token and model usage with configurable cost estimates, and check what your account holds and runs against its limits: the storage your workspace and chats share, your workspace's files and checkouts, your archive, project history and agents at once."
 ---
 
 Octomerge tracks usage in two places:
@@ -12,11 +12,11 @@ Octomerge tracks usage in two places:
 
 Open **Usage** to inspect token consumption and estimated costs across your chats over **24h**, **7d**, **30d** or **90d**, filtered by project or model connection, and switched between **Cost** and **Tokens**.
 
-- **Overview and chart**: shows the headline cost or processed-token total, session and step counts, a ranked list of connections, and an hourly (`24h`) or daily (`7d`–`90d`) trend chart.
+- **Overview and chart**: shows the headline cost or processed-token total, how many chats and sub-agents it covers and how many steps they took, a ranked list of connections, and an hourly (`24h`) or daily (`7d`–`90d`) trend chart.
 - **Token and effort breakdowns**: breaks usage down into cached input, uncached input, cache write and output tokens — with prompt-cache hit rate and estimated cache savings — plus reasoning effort (`low`, `medium`, `high`, `xhigh`, `max`).
 - **Model, Project and Day tabs**: inspect per-model, per-project and daily totals; select a model row to open its detail view and jump straight to its rate settings.
 
-Steps count every request to a model: the agents' steps, and the requests that write the summary when a chat's context is compacted ([long conversations](/platform/workspace-chats#long-conversations)). Historical usage survives deleting a chat so past totals remain accurate.
+Steps count every request to a model: the agents' steps, and the requests that write the summary when a chat's context is compacted ([long chats](/platform/workspace-chats#long-conversations)). Historical usage survives deleting a chat so past totals remain accurate.
 
 ### Model cost parameters and presets
 
@@ -24,19 +24,19 @@ Cost figures are **estimated API-equivalent rates** (USD per 1M input, output, c
 
 - **Built-in presets** cover Open LLM Router models, Otti Connect (**Your agents**) models, and standard Anthropic, OpenAI, Bedrock and Gemini API models. Models without a preset appear as **Unpriced** with an amber indicator until you set a rate.
 - **Cache writes kept for an hour** can cost more than ones kept for five minutes. When a provider reports how long it keeps each prompt-cache write, Octomerge counts each at its own price, and a model's detail view lists both, such as **$2.75 cache write ($4.40 for 1 hour)**. Claude Code in [Your agents](/platform/your-agents) is counted the same way: by default it keeps its writes for an hour within your Claude plan's included usage, and for five minutes otherwise. A cache-write rate you set yourself applies to every write.
-- **Custom overrides** apply retroactively across historical charts and session dialogs, and are kept separate from provider model catalogs so refreshing models never overwrites your rates. Explicit `$0` rates count as priced (not unpriced).
+- **Custom overrides** apply retroactively across historical charts and every chat's usage, and are kept separate from provider model catalogs so refreshing models never overwrites your rates. Explicit `$0` rates count as priced (not unpriced).
 - **Set subscription models to $0** zeroes estimated costs for subscription-backed connections, and **Reset all to presets** restores default rates.
 
-### Session and sub-agent usage
+### Chat and sub-agent usage {#session-and-sub-agent-usage}
 
-Open any conversation's **⋯** / **⋮** menu and select **Usage & cost…** (which previews the tree's estimated cost and token count directly in the menu) to inspect that chat together with its entire descendant sub-agent tree:
+Open any chat's **⋯** / **⋮** menu and select **Usage & cost…** (which previews the tree's estimated cost and token count directly in the menu) to inspect that chat together with all of its sub-agents, at any depth:
 
-- Total estimated cost split between the session itself and its sub-agents, plus processed tokens, cache hit rate and cache savings. When the chat or its sub-agents compacted their context, a line under the totals says how many summary requests the totals include and what they cost.
-- A nested tree of the session and its sub-agents with status, model, effort, steps, cache hit rate, tokens and estimated cost — select any sub-agent row to open its chat. Opened on a sub-agent, a banner links back to the root conversation.
+- Total estimated cost split between the main agent and its sub-agents, plus processed tokens, cache hit rate and cache savings. When the chat or its sub-agents compacted their context, a line under the totals says how many summary requests the totals include and what they cost.
+- A nested tree of the main agent and its sub-agents with status, model, effort, steps, cache hit rate, tokens and estimated cost — select any sub-agent row to open its chat. Opened on a sub-agent, a banner links back with **Open main chat**.
 
 On a large screen, your chat's menu leaves **Usage & cost…** out: the **Usage** tab of [the chat's sidebar](/platform/workspace-chats#the-chat’s-sidebar-on-a-large-screen) keeps the totals and the cost by model open beside the chat, under what the agent's context holds, and **Details** opens the tree.
 
-When viewing a [shared session](/platform/teams#reading-a-shared-session), **Usage & cost…** in the top bar's **⋮** menu shows the same breakdown for the session and the sub-agents your team can read, priced with your own model cost parameters (without exposing the owner's provider connection names or unshared sessions).
+When viewing a [shared chat](/platform/teams#reading-a-shared-session), **Usage & cost…** in the top bar's **⋮** menu shows the same breakdown for the chat and the sub-agents your team can read, priced with your own model cost parameters (without exposing the owner's provider connection names or unshared chats).
 
 ## Octomerge Wrapped
 
@@ -54,7 +54,7 @@ Only you see your Wrapped until you share it. On the last card, select **Share**
 2. Turn on **Project names** if the page may name your top projects.
 3. Select **Create the link**, then **Copy**.
 
-Anyone with the link opens the page without signing in. It shows your name, handle and picture and the cards you chose, never the names of your conversations. It asks search engines not to list it.
+Anyone with the link opens the page without signing in. It shows your name, handle and picture and the cards you chose, never the names of your chats. It asks search engines not to list it.
 
 The page is a snapshot: what your agents do later doesn't change it. Once your Wrapped is shared, the last card's button reads **Shared: manage** and opens the same choices again:
 
@@ -71,29 +71,29 @@ Only you can share your Wrapped, in the app. Your agents can't.
 | --- | --- | --- | --- |
 | [Agents at once](#agents-at-once) | 3 | 10 | 25 |
 | Agents waiting to start | 100 | no limit | no limit |
-| [Storage](#storage): workspace and conversations together | 1 GiB | 10 GiB | 50 GiB |
+| [Storage](#storage): workspace and chats together | 1 GiB | 10 GiB | 50 GiB |
 | [Files in your workspace](#workspace) | 50,000 | 200,000 | 1,000,000 |
 | [Projects](#projects) | 20 | no limit | no limit |
 | [Each project's history](#project-history) | 1 GiB | 1 GiB | 2 GiB |
 | [Archive](#archive) | 1 GiB | 50 GiB | 250 GiB |
 
-How many sessions a team shares at a time depends on the team's plan ([Share without the Team plan](/platform/teams#share-without-the-team-plan)).
+How many chats a team shares at a time depends on the team's plan ([Share without the Team plan](/platform/teams#share-without-the-team-plan)).
 
 When your account holds more than its plan allows, for example because a paid plan ended, nothing is deleted for you.
 
 ## Storage
 
-On a plan, your storage holds your [workspace](#workspace) and your [conversations](#conversations) together: 1 GiB on Free, 10 GiB on the Standard plan and for each member of a team's Team plan, 50 GiB on the Pro plan. An administrator may set another limit for your account. **Storage** shows what each of them holds of it, and where the limit comes from.
+On a plan, your storage holds your [workspace](#workspace) and your [chats](#conversations) together: 1 GiB on Free, 10 GiB on the Standard plan and for each member of a team's Team plan, 50 GiB on the Pro plan. An administrator may set another limit for your account. **Storage** shows what each of them holds of it, and where the limit comes from.
 
-From 80% of your storage the page warns you. Once your workspace and your conversations fill it:
+From 80% of your storage the page warns you. Once your workspace and your chats fill it:
 
-- Agents take no new work: new messages, new sessions, sub-agents and scheduled sessions are refused, saying what holds your storage and what frees it. A response that is being written when your storage fills up finishes, and so does work already under way, such as a sub-agent finishing its task.
+- Agents take no new work: new messages, new chats, sub-agents and scheduled jobs are refused, saying what holds your storage and what frees it. A response that is being written when your storage fills up finishes, and so does work already under way, such as a sub-agent finishing its task.
 - Your workspace can't grow: a worker with new files stops for review, and new branches can't be created, as when your workspace is full.
 - Reading, deleting and archiving keep working, and nothing is deleted for you.
 
-To free space, delete conversations you no longer need (the largest are listed under [Conversations](#conversations)), archive or delete branches you no longer need, or remove files from your workspace. What you delete leaves your storage at once, and agents run again as soon as it is under its limit.
+To free space, delete chats you no longer need (the largest are listed under [Chats](#conversations)), archive or delete branches you no longer need, or remove files from your workspace. What you delete leaves your storage at once, and agents run again as soon as it is under its limit.
 
-Where neither a plan nor an administrator sets your limit, your workspace holds it alone, and your conversations count toward no limit.
+Where neither a plan nor an administrator sets your limit, your workspace holds it alone, and your chats count toward no limit.
 
 ## Workspace
 
@@ -105,21 +105,21 @@ Your workspace is the files your workers synchronize: every branch's checkout, a
 | Storage: the size of those files | 10 GiB | 1 GiB | 50 GiB |
 | Checkouts: one per branch | 5,000 | 5,000 | 5,000 |
 
-Each file counts once, however many branches hold it: a new branch counts only the files no other branch holds, so a branch made from another costs only what it changes. Identical files count once too, wherever they are. The page also shows what your workspace holds counting every branch's copy. On a plan, the size of your files counts toward the [storage](#storage) your workspace shares with your conversations, and the page shows it there. Sizes are binary (1 GiB is 1,024 MiB).
+Each file counts once, however many branches hold it: a new branch counts only the files no other branch holds, so a branch made from another costs only what it changes. Identical files count once too, wherever they are. The page also shows what your workspace holds counting every branch's copy. On a plan, the size of your files counts toward the [storage](#storage) your workspace shares with your chats, and the page shows it there. Sizes are binary (1 GiB is 1,024 MiB).
 
 From 80% of a limit the page warns you. Only growth past a limit is refused: once your workspace is full, a worker with new files stops for review (a workspace remediation chat explains what it holds back, and the worker publishes by itself once there is room again), and new branches can't be created, until the workspace is under its limit again. Editing and deleting files, and archiving, keep working.
 
 ### What uses your workspace
 
-Under **What uses your workspace**, each project lists what its branches hold together, each file once, largest first, and your account's own files follow. Open a project to see what each of its branches adds, largest first: the files no other branch holds, which is what archiving or deleting the branch frees, with the size of its whole checkout under its name. **Primary**, **Merged** (into the primary branch) and **Idle** (no conversation for 30 days) show next to their names. A branch's **⋯** menu opens its files, or archives it: [archiving](/platform/archiving) takes the branch off your workers and out of your workspace limits, and keeps it on Octomerge until you unarchive it. The primary branch is archived only with its project.
+Under **What uses your workspace**, each project lists what its branches hold together, each file once, largest first, and your account's own files follow. Open a project to see what each of its branches adds, largest first: the files no other branch holds, which is what archiving or deleting the branch frees, with the size of its whole checkout under its name. **Primary**, **Merged** (into the primary branch) and **Idle** (no chat was active on it for 30 days or more) show next to their names. A branch's **⋯** menu opens its files, or archives it: [archiving](/platform/archiving) takes the branch off your workers and out of your workspace limits, and keeps it on Octomerge until you unarchive it. The primary branch is archived only with its project.
 
 `otti workspace status` shows the same totals against your limits, and what your workspace holds counting every branch's copy.
 
-## Conversations
+## Chats {#conversations}
 
-**Conversations** shows what your conversations hold: their messages, tool calls and results, the images and files stored for their models, and the output of their agents' commands, which Octomerge keeps once a command ends ([Command output](/platform/persistence#command-output)), at their full size, and the share of each. On a plan, they count toward the [storage](#storage) they share with your workspace. A conversation counts in full whatever its state: one you archived, and one whose history waits in [slower storage](/platform/persistence) because nobody opened it for a while. A sub-agent is a conversation of its own, and so is a fork, which holds its own copy of the history it was forked from. Records Octomerge keeps of each run and tool operation, and the [search index](/cli/otti#search-conversations), don't count. What a conversation adds counts within seconds.
+**Chats** shows what your chats hold: their messages, tool calls and results, the images and files stored for their models, and the output of their agents' commands, which Octomerge keeps once a command ends ([Command output](/platform/persistence#command-output)), at their full size, and the share of each. On a plan, they count toward the [storage](#storage) they share with your workspace. A chat counts in full whatever its state: one you archived, and one whose history waits in [slower storage](/platform/persistence) because nobody opened it for a while. Each sub-agent counts on its own, and so does a fork, which holds its own copy of the history it was forked from. Records Octomerge keeps of each run and tool operation, and the [search index](/cli/otti#search-conversations), don't count. What a chat adds counts within seconds.
 
-Your largest conversations are listed below the total, largest first, with where each one is and when it was last active. Open one from its name, or delete it from its **⋯** menu: deleting a conversation erases its messages, tool results, images, files and command output within minutes, and its size leaves the total at once. Your workers delete its artifacts folder too, which never counts toward your storage. Its sub-agents stay ([Delete session…](/platform/workspace-chats)).
+Your largest chats and sub-agents are listed below the total, largest first, with where each one is and when it was last active. Open one from its name, or delete it from its **⋯** menu: deleting a chat erases its messages, tool results, images, files and command output within minutes, and its size leaves the total at once. Your workers delete its artifacts folder too, which never counts toward your storage. Its sub-agents stay ([Delete chat…](/platform/workspace-chats)).
 
 `otti workspace status` shows the same total.
 
