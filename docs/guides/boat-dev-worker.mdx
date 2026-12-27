@@ -157,7 +157,7 @@ boat keeps a stopped sandbox's disk for at least 14 days. To keep it longer, sav
 
 ## Keep it running while you use it
 
-boat's auto-stop doesn't know about Octomerge: at its time, boat stops the sandbox even while agents work there. A chat in **Chats** on the worker can watch it for you with the `boat-keepalive` skill below. Ten minutes before each auto-stop time, the chat checks the worker:
+boat's auto-stop doesn't know about Octomerge: at its time, boat stops the sandbox even while agents work there. A chat without a project on the worker can watch it for you with the `boat-keepalive` skill below. Ten minutes before each auto-stop time, the chat checks the worker:
 
 - **In use**: an agent works there, a command runs for an agent (also a background process such as a dev server), or a terminal runs a command or printed something in the last 30 minutes. The chat moves the auto-stop time to an hour from then and says why in one line, such as *Extended to 15:42 UTC: 2 agents working, dev server on :3000*.
 - **A terminal idle for more than 30 minutes** doesn't count: the chat closes it and says so.
@@ -169,8 +169,8 @@ If a check fails, for example because your model provider is down, the sandbox s
 
 1. **A boat API key.** In boat's dashboard, open **API keys**, choose **Custom** and select only `sandbox.read`, `sandbox.update` and `sandbox.stop`. Under **Restrict to specific sandboxes or environments**, select your Octomerge sandboxes (left empty, the key covers all your sandboxes), then give it an expiry and create it. The key can only read, extend and stop sandboxes.
 2. **An account secret.** In Octomerge, open **Settings → Secrets** and add the key as the environment variable `BOAT_API_KEY` ([Secrets](/platform/shell-environment#secrets)). Every agent of your account can use it in its commands; agents never see secrets in chat.
-3. **The skill.** Open **Skills** from the sidebar's **More** tab, choose **New skill**, name it `boat-keepalive` and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
-4. **The chat.** In the sidebar's list, point at **Chats** and choose its **+**, choose the boat worker in the composer's worker menu, and send:
+3. **The skill.** Open **Skills** from the menu under your name in the sidebar (on a phone, the sidebar's **More** tab), choose **New skill**, name it `boat-keepalive` and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
+4. **The chat.** In the sidebar's list, point at **No project** and choose its **+**, choose the boat worker in the composer's worker menu, and send:
 
    > Use the boat-keepalive skill to keep this worker (boat-1) alive while it's in use, and let boat stop it when it's idle.
 
