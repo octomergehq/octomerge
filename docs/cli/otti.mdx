@@ -123,7 +123,7 @@ A list spans your projects and workers unless `-p` or `--worker` narrows it, als
 
 ### View scheduled jobs in the web app
 
-Open **Scheduled jobs** from the sidebar's **More** tab, or visit `/schedules` on your installation. The read-only viewer lists your persisted schedules across projects and refreshes every five seconds while open. Filter by project or worker; filter choices come from saved schedules, not just currently connected workers.
+Open **Scheduled jobs** from the menu under your name in the sidebar (on a phone, the sidebar's **More** tab), or visit `/schedules` on your installation. The read-only viewer lists your persisted schedules across projects and refreshes every five seconds while open. Filter by project or worker; filter choices come from saved schedules, not just currently connected workers.
 
 Select a job to inspect its saved prompt, schedule ID, creation time, project, worker, worktree, model and effort (or the branch's default), timing/timezone, status and next run. Its last result, last run time and linked session show what happened at dispatch. `launched` (or `completed` for a one-off) means the prompt was accepted, **not that the task finished successfully**. Open the linked session to check execution and results; a session ID during a retry can refer to an empty session before prompt acceptance. A job whose latest occurrence was skipped shows **Skipped**; when the previous launch's session held it back, its details say what that session was doing, and the linked session is that one.
 
@@ -185,7 +185,7 @@ otti teams sessions acme priya/notes --status running
 # Equivalent long form:
 otti projects sessions list my-project --branch main
 
-# Recent active sessions across projects and Chats:
+# Recent active sessions, with and without a project:
 otti sessions recent --limit 30
 otti --json sessions recent --worker WORKER_LABEL --limit 30
 
@@ -246,7 +246,7 @@ otti --json sessions children PARENT_SESSION_ID
 
 `--no-headers` suppresses the header. Empty lists succeed, print a notice on stderr, and leave stdout with just the header (or nothing with `--no-headers`). JSON empty results are `[]` without the notice. A missing, deleted, internal, or inaccessible parent fails with `Conversation not found`, rather than pretending it has no children. Listing and the conversation-reading commands above are read-only: they never wake or resume an agent and do not require its worker to be online.
 
-`otti sessions recent [--limit N] [--worker WORKER_LABEL]` lists your recent non-archived conversations across projects and **Chats**, ordered by recent activity (`lastActivityAt` descending). Each entry includes the session's `workerLabel`, live `runState` and `lastActivityAt`. Pass `--worker WORKER_LABEL` to see only sessions currently assigned to that worker.
+`otti sessions recent [--limit N] [--worker WORKER_LABEL]` lists your recent non-archived conversations across projects and your chats without one, ordered by recent activity (`lastActivityAt` descending). Each entry includes the session's `workerLabel`, live `runState` and `lastActivityAt`. Pass `--worker WORKER_LABEL` to see only sessions currently assigned to that worker.
 
 ## Search conversations
 
@@ -300,7 +300,7 @@ otti session resume SESSION_ID --confirm
 
 Choose an available worker in **Settings → Workers**. Without `--model`, `session start` runs on the project and branch's default model (or your account's default model for `--workspace`) at its default effort; to choose a model and effort, see [models](#models).
 
-Pass `--workspace` (without `-p`/`--project` or `--worktree`) to start a [chat without a project](/platform/workspace-chats), in **Chats**, directly from the terminal. `--worker WORKER_LABEL` is optional with `--workspace`: when omitted, Octomerge chooses your default worker or your sole eligible live worker. The command prints the session ID and chat URL (`--json` returns the full response), and `-f`/`--follow`/`--watch` attaches to stream the session. If the model fails or a safety check stops its response while you follow, the reason goes to stderr after what had streamed. `--workspace` cannot be combined with `-p`/`--project`, `--worktree`/`--new-worktree`, or scheduling flags (`--delay`, `--schedule`, `--cron`).
+Pass `--workspace` (without `-p`/`--project` or `--worktree`) to start a [chat without a project](/platform/workspace-chats) directly from the terminal. `--worker WORKER_LABEL` is optional with `--workspace`: when omitted, Octomerge chooses your default worker or your sole eligible live worker. The command prints the session ID and chat URL (`--json` returns the full response), and `-f`/`--follow`/`--watch` attaches to stream the session. If the model fails or a safety check stops its response while you follow, the reason goes to stderr after what had streamed. `--workspace` cannot be combined with `-p`/`--project`, `--worktree`/`--new-worktree`, or scheduling flags (`--delay`, `--schedule`, `--cron`).
 
 `session prompt` reaches the session on the worker it runs on now, which `session status` shows, and never moves it, whether you or an agent sends it. The output names that worker. Two flags name a worker:
 
@@ -741,4 +741,4 @@ The credential has no expiry of its own. It works for as long as its chat exists
 
 What an agent does stays marked as the agent's: a chat it messages sees its chat and worker as the sender, and when it answers another agent's questions or environment request, the asking agent and the chat say which agent answered ([when the agent asks you something](/platform/workspace-chats#when-the-agent-asks-you-something)).
 
-A few things only the chat page does, and no `otti` command: sending a draft, queued messages, a chat's context and notification setting, the files you attach or delete in the composer, and your chat tags and which chats you have seen. Agents can't change them. An MCP server's request for your input is answered only in the chat, and revealing a provider's saved header and signing in to an MCP server need your browser.
+A few things only the chat page does, and no `otti` command: sending a draft, queued messages, a chat's context and notification setting, the files you attach or delete in the composer, and which chats you have seen. Agents can't change them. An MCP server's request for your input is answered only in the chat, and revealing a provider's saved header and signing in to an MCP server need your browser.
