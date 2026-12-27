@@ -67,7 +67,7 @@ So the chat's files can be on any worker, such as a VPS, a container or another 
 
 Leave Otti Connect running: your chats use the computer's agents while it runs. It prints a line when a turn starts and when it ends, never what the turn is about. It checks the agents' sign-ins every few minutes, and at once when you open **Settings → Your agents** or come back to it, or choose **Check again** there: a sign-in you just made shows within seconds.
 
-**Ctrl+C** stops it: it ends the turns running there first, and the computer shows as **Offline** at once. Start it again with the same command; it connects with its saved sign-in. While the computer sleeps or Otti Connect is stopped, your chats use your next connected computer with the agent ([In a chat](#in-a-chat)).
+**Ctrl+C** stops it: it ends the turns running there first, and the computer shows as **Offline** at once. Start it again with the same command; it connects with its saved sign-in. While a turn runs there, the computer doesn't go to sleep by itself ([Keep the computer awake](/get-started/add-worker#keep-the-computer-awake)). While it sleeps all the same or Otti Connect is stopped, your chats use your next connected computer with the agent ([In a chat](#in-a-chat)).
 
 One Otti Connect runs per sign-in: a second one on the same computer refuses to start. To connect the computer to another Octomerge installation too, give that one a folder of its own with `--config-dir`.
 
@@ -205,11 +205,14 @@ In the Docker image, `otti-connect` is on the `PATH`: `docker exec otti-connect 
 | `--no-open` | Doesn't open the approval page in the browser |
 | `--auto-update` | Turns automatic idle updates on and saves that choice in the config folder (on by default for published releases) |
 | `--no-auto-update` | Turns automatic updates off and saves that choice in the config folder (`$OTTI_CONNECT_NO_AUTO_UPDATE=1` disables them for a single run, and in Docker) |
+| `--no-keep-awake` | Lets the computer go to sleep by itself while agents work on it, for all of Octomerge's programs there ([Keep the computer awake](/get-started/add-worker#keep-the-computer-awake)) |
+| `--keep-awake` | Keeps it awake while they do, which is the default |
 
 ## Good to know
 
 - Each command and file operation of the agent goes from your computer through Octomerge to the chat's worker and back: quick enough for edits and commands, slower than an agent on the worker itself for many small reads.
-- The agent's computer has to stay on and connected while the agent works, even when the chat's files are on an always-on worker: a laptop that goes to sleep ends the turn it was running. For agents that keep working while your laptop sleeps, use an [always-on computer](#run-it-in-docker-on-an-always-on-computer).
+- The agent's computer has to stay on and connected while the agent works, even when the chat's files are on an always-on worker. It doesn't go to sleep by itself meanwhile, but closing a laptop's lid still puts it to sleep, which ends the turn it was running ([Keep the computer awake](/get-started/add-worker#keep-the-computer-awake)). For agents that keep working while your laptop is closed, use an [always-on computer](#run-it-in-docker-on-an-always-on-computer).
+- A turn whose chat only waits, for you or for another agent, doesn't keep the computer awake. If the computer sleeps when the chat is to go on, the chat stops and names the computer it needs: wake it, then send a message.
 - Antigravity takes only so many tools from one connection, so Octomerge offers it the shell, file and conversation tools first. The browser is two of those tools, one that looks up the browser's tools and one that calls them, so Antigravity gets all of it.
 
 ## Open source

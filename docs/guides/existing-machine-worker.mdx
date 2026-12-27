@@ -5,7 +5,7 @@ description: "Connect a Mac or Linux computer you already own — locally with p
 
 Using hardware you already own costs $0 extra and gives agents direct access to your local tools, caches, GPUs, or LAN services.
 
-- **Local Mac or Linux laptop/desktop:** fast to set up with paired interactive sign-in and `launchd` / `systemd`. Note that when a laptop sleeps or loses Wi-Fi, chats on it pause until it wakes — if you want agents running while your laptop is closed, consider an always-on [~$7/mo Hetzner Cloud VPS](/guides/hetzner-vps-worker).
+- **Local Mac or Linux laptop/desktop:** fast to set up with paired interactive sign-in and `launchd` / `systemd`. While agents work on it, the computer doesn't go to sleep by itself ([Keep the computer awake](/get-started/add-worker#keep-the-computer-awake)). Closing a laptop's lid still puts it to sleep, and its chats then pause until it wakes, as they do while it is offline — if you want agents running while your laptop is closed, consider an always-on [~$7/mo Hetzner Cloud VPS](/guides/hetzner-vps-worker).
 - **Home server or existing Linux SSH box:** stays awake continuously and authorizes cleanly over SSH with non-blocking two-step auth (`otti-worker auth start` / `finish`).
 
 ## Prerequisites
