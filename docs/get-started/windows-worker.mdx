@@ -70,6 +70,7 @@ The worker does with your files what Git for Windows does, so `git status` shows
 - **Symbolic links** are small text files that hold the path they point to. A link you change this way is still a link on your other workers. Junctions aren't synchronized.
 - **Names Windows can't hold**, such as `a:b`, `aux.ts` or a name that ends with a dot, stay on your other workers. A branch that has such a file in its commits, or such a name itself (`fix|login`, `con`), has no checkout on Windows: choose another worker for its chats.
 - **Files open in another program.** Windows doesn't let one program replace a file that another keeps open, as some editors, databases and running programs do. The worker leaves the file as it is and tries again until it is closed. It is never overwritten in between.
+- **Files your virus scanner blocks.** The worker leaves such a file out and tries again; `otti workspace status` names it. If the scanner deletes a file that is already in your workspace, it is deleted on your other workers too, as if you had deleted it. To get it back, allow it in your scanner, then restore it from Git.
 - **A project you rename**, or a branch you delete, while a program or a terminal works in its folder keeps that folder until it is free.
 
 `otti workspace status` lists the names, the open files and the folders that wait.
