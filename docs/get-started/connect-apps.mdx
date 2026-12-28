@@ -53,7 +53,7 @@ The tools are otti's commands, named after them:
 
 A typical flow: the app lists your projects and branches, starts an agent with `session_start`, follows it with `session_status` and `conversation_last`, and continues the chat with `session_prompt`. Messages an app sends to a chat are labelled with the app's name. `session_start` links the chat's page, so you can open it in Octomerge.
 
-`shell` runs a command in a branch's checkout on one of your workers, without a terminal, for at most five minutes; longer work is better handed to an agent.
+`shell` runs a command in a branch's checkout on one of your workers, without a terminal, for at most five minutes; longer work is better handed to an agent. If the app names no worker, the command runs on the one the branch's latest chat uses, or on your only connected worker.
 
 An app can't approve sign-ins, manage API keys or connected apps, read or set secret values, delete or archive projects, branches or chats, or remove workers or browsers. Connect it with **Read only** if it only needs to look.
 
