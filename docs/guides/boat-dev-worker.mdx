@@ -273,10 +273,10 @@ change the worker's setup.
 
 ## Delete it
 
-While the sandbox still runs, remove the worker with **Shut down or remove…** in its settings under **Settings → Workers** (**Remove it**), or `otti account workers remove boat-1`: it publishes what it hasn't published yet, stops, deletes its files, leaves your lists and loses its sign-in (listed under **Settings → CLI & API → Authorized devices** as **Only boat-1**). When it can't publish everything, it changes nothing and says what is missing. Once the worker is removed, delete the sandbox with **Delete permanently** in its menu in boat's dashboard, or `boat delete <sandbox>`, which deletes its disk and snapshots. Removed while the sandbox is stopped, the worker can't publish anything first. Then, in Octomerge and boat:
-
-- stop or delete its keep-alive chat;
-- revoke the boat API key in boat's dashboard once no sandbox needs it.
+1. **Start the sandbox** if it is stopped, and wait until **Settings → Workers** shows the worker as connected. Removed while it isn't, the worker can't publish anything first.
+2. **Remove the worker** with **Shut down or remove…** in its settings there (**Remove it**), or `otti account workers remove boat-1`. It publishes what it hasn't published yet, stops, deletes its files, leaves your lists and loses its sign-in (listed under **Settings → CLI & API → Authorized devices** as **Only boat-1**). When it can't publish everything, it changes nothing and says what is missing.
+3. **Delete the sandbox** once the worker is removed, with **Delete permanently** in its menu in boat's dashboard, or `boat delete <sandbox>`, which deletes its disk and snapshots.
+4. **Clean up:** stop or delete the worker's keep-alive chat, and revoke the boat API key in boat's dashboard once no sandbox needs it.
 
 ## If something goes wrong
 
