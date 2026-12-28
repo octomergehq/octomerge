@@ -17,14 +17,14 @@ Because a browser stays signed in while you use it, Octomerge asks you to sign i
 
 - showing a secret's value: in **Settings → Secrets & variables**, a project's environment variables, and a model connection's saved headers;
 - creating credentials: API keys, worker enrollment tokens, and a team's API keys and webhooks;
-- approving a sign-in (`otti`, a worker, a browser, Otti Desktop, Otti Connect or the iPhone app) or an app's access over MCP;
+- approving a sign-in (the command line, a worker, a browser, the desktop app, Octomerge Connect or the iPhone app) or an app's access over MCP;
 - deleting your account.
 
 **Confirm it's you** offers the ways your account signs in: Google, Apple or GitHub. You sign in there again and come back to the same page, which finishes what you started where it can, such as showing the value or opening the new API key. The new sign-in counts for 2 hours. In the iPhone app, the app's sign-in sheet opens and closes by itself.
 
 If that browser is still signed in at Google or GitHub, they may let you through without asking for your password. Signing in again still proves that this browser can sign in as you there, which a copy of Octomerge's own sign-in cookie can't.
 
-`otti`, API keys and agents aren't asked: they do what the access you gave them allows. Otti Desktop signs in with your computer's sign-in, so it isn't asked either. Adding a sign-in method has its own check at auth.octomerge.dev ([below](#one-account-several-ways-to-sign-in)).
+The command line, API keys and agents aren't asked: they do what the access you gave them allows. The desktop app signs in with your computer's sign-in, so it isn't asked either. Adding a sign-in method has its own check at auth.octomerge.dev ([below](#one-account-several-ways-to-sign-in)).
 
 ## Signing in with Apple
 
@@ -60,7 +60,7 @@ Signing in with GitHub only identifies you: it gives Octomerge no access to your
 
 ## Signing out
 
-**Log out** (in the menu under your name in the sidebar, on a phone in its **More** tab, and in **Settings → Sign-in sessions**) also ends your sign-in at auth.octomerge.dev in that browser, so the next sign-in goes to Google, Apple or GitHub again. **Sign out all devices** does the same and also ends your Octomerge sessions in every other browser. Neither touches your `otti` credentials or API keys, nor your sign-in at Google, Apple or GitHub itself.
+**Log out** (in the menu under your name in the sidebar, on a phone in its **More** tab, and in **Settings → Sign-in sessions**) also ends your sign-in at auth.octomerge.dev in that browser, so the next sign-in goes to Google, Apple or GitHub again. **Sign out all devices** does the same and also ends your Octomerge sessions in every other browser. Neither touches the devices and API keys under **Settings → CLI & API**, nor your sign-in at Google, Apple or GitHub itself.
 
 ## Deleting your account
 
@@ -68,7 +68,7 @@ Signing in with GitHub only identifies you: it gives Octomerge no access to your
 
 - your projects, with their branches, chats, files and history at Octomerge (your repositories at GitHub and other Git hosts aren't touched);
 - your chats without a project; running agents are stopped first;
-- your workspace's files, instructions and skills, secrets, model connections, MCP servers, the enrollments of your workers and browsers, and your `otti` devices and API keys;
+- your workspace's files, instructions and skills, secrets, model connections, MCP servers, the enrollments of your workers and browsers, and your signed-in devices and API keys;
 - your teams: a team only you are in is deleted, a team whose only admin you are gets its longest-standing other member as admin, and you leave the others.
 
 Your [Open LLM Router](/platform/open-llm-router) account, if you have one, isn't deleted: Open LLM Router is a separate service with its own account.
@@ -83,4 +83,4 @@ Three things stop a deletion until you change them:
 - **A team's [Team plan](/platform/teams#the-team-plan) that still renews, for a team only you are in** (the team goes with your account). Cancel it on the team's **Billing** tab first.
 - **Being the installation's only administrator.** Another account has to become an administrator first.
 
-Deleting needs a browser signed in to the account, with a sign-in from the last 2 hours: `otti`, API keys and agents can't delete it.
+Deleting needs a browser signed in to the account, with a sign-in from the last 2 hours: the command line, API keys and agents can't delete it.
