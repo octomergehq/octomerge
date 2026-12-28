@@ -162,7 +162,7 @@ Sub-agents start on the worker of the chat that starts them, so the slots also s
 
 Choose the number for each worker in its [settings](#a-machine’s-settings) (the cog next to it in a worker menu or in **Settings → Workers**), or with `otti account workers set my-laptop --command-slots 32`: from 1 to 100, or `default` for 16. The worker applies it within seconds. Commands that already run are not affected: with fewer slots than running commands, new commands are refused until enough of them have ended. A worker whose shells still belong to a keeper of an earlier release (see [Automatic updates](#automatic-updates)) applies the new number once that keeper is replaced, the next time the worker starts while nothing runs; Settings says so until then. Agents can change command slots too, with `otti` in their shell.
 
-Each worker reports the load of its machine beside its slots: the CPU load average and how many CPUs it may use, the memory in use (a container's own limit when it runs in one), and the space on the disk that holds its root. Memory in use is what the system cannot give to new work without swapping: on Linux, all but what the kernel reports available; on a Mac, its wired and compressed memory, the share that `memory_pressure` does not count as free, since macOS makes room for new work by dropping caches and compressing app memory. **Settings → Workers** and the chat's worker menu show them with the slots in use (the menu as small bars, with the numbers when you point at them), so you can tell whether a machine has room for more commands before you raise its slots, and which worker has free slots before you send a prompt. `otti account workers list` shows them too, and agents read them there when they choose a worker.
+Each worker reports the load of its machine beside its slots: the CPU load average and how many CPUs it may use, the memory in use (a container's own limit when it runs in one), and the space on the disk that holds its root. Memory in use is what the system cannot give to new work without swapping: on Linux, all but what the kernel reports available; on a Mac, its wired and compressed memory, the share that `memory_pressure` does not count as free, since macOS makes room for new work by dropping caches and compressing app memory. **Settings → Workers** and the chat's worker menu show them with the slots in use (the menu as small bars, with the numbers when you point at them), so you can tell whether a machine has room for more commands before you raise its slots, and which worker has free slots before you send a prompt. `otti account workers list` shows them too, with how much memory is free, and agents read them there when they choose a worker.
 
 ### Keep the computer awake
 
@@ -211,6 +211,16 @@ When the disk that holds the worker's files is full, the worker can't save what 
 What commands printed while the disk was full is lost only if the worker stops, or its machine does, before there is room. A worker can't start on a full disk, but starts by itself as soon as there is room.
 
 If the worker can't write its own files for another reason, such as wrong permissions, it starts a second keeper (the process that runs its commands) for new commands. Commands that already run stay with the first one.
+
+#### A worker whose memory runs out
+
+Two agents' commands can each fit on a machine and still be too much for it together. Without memory left, a machine can stand still until someone restarts it. So before that happens, the worker ends the agent's command that uses the most memory, with everything the command started. A [remote](/get-started/add-remote) does the same.
+
+It acts when less than 5% of the memory is free (at most 1 GB) and the machine won't recover by itself: its swap is running out too, or its programs already wait for memory. On a Mac it goes by macOS' own memory pressure. In a container with a memory limit, that limit counts.
+
+- **The command says why.** Its row in the chat reads **out of memory**, and its output ends with how much memory was left and how much the command used. Its agent is told too, also after its turn ended, so that it can run the command on another machine or make it use less.
+- **Everything else goes on**: the other commands, your terminals, and the programs and containers that the worker didn't start. When the agents' commands use too little for it to help, none is ended.
+- **Agents hear it before.** While less than 10% of the memory is free, the results of agents' commands on that machine say so.
 
 #### A worker that takes no work
 
