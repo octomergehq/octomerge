@@ -63,7 +63,7 @@ https://octomerge.dev/launch?url=https://github.com/acme/api/issues/42&title=Fix
 | `branch` | With `from`: a new branch with this name. Alone: work on this branch. It is your Octomerge branch if you have it, otherwise it is created from the repository's branch of that name, keeping the name, otherwise a new branch from the default branch. |
 | `from` | Where a new branch starts: an Octomerge branch or a branch of the repository. Without it, the project's default branch. |
 | `url`, `title` | One work item: an issue, a pull request or any other http(s) URL, and its title. A GitHub issue or pull request is shown as `acme/api#42`, any other URL as its host and path. |
-| `prompt` | The prompt: the start of the first message. |
+| `prompt` | The prompt: the start of the first message, at most 200,000 characters. |
 | `model` | A model ID, as `otti get models` lists them ([models and efforts](/#models-and-efforts)). The dialog preselects it on the provider that offers it. |
 | `effort` | One of the model's efforts: `none`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`. Without it, the model's default effort. |
 | `worker` | One of your workers. The dialog preselects it when it is connected. |
