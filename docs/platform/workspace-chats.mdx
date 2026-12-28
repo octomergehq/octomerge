@@ -13,18 +13,20 @@ The sidebar shows your chats, by project. Over them is what you start from:
 - **Search** (`/search`, shortcut **⌘K** / **Ctrl+K**) finds chats by what was said in them ([Search your chats](#search-your-sessions)).
 - **Needs you** says how many of your chats wait for you: they ask you something, have a result you haven't seen, or stopped until you resume them. Select it to show only those, and again to show every chat.
 
-Under them is your account, with **Settings** beside it. Select your name to open every other page:
+Under them is a bar with the pages you may want at any time. They open beside your chats:
 
 - **Usage** (shortcut **⌘U** / **Ctrl+U**): your [token and model usage](/platform/usage#token-and-model-usage) dashboard.
-- **Teams** (`/teams`): pending team invitations (accept or decline in place), your teams with quick navigation and per-team actions, and **Create team** ([Teams](/platform/teams)). A dot on your picture means that a team invitation waits for you.
-- **All projects** (`/projects`): every project of yours, one line each ([Projects](#projects)).
-- **All chats** (`/sessions`): every chat in one table, to search and filter them and act on several at once ([A project's chats](#a-project’s-sessions)).
-- **Branches** (`/branches`): every live branch across your projects, with project, review and Git filters, search, sorting, **New chat**, and bulk archive or delete.
-- **Archived** (`/archived`): what you archived ([Archiving](/platform/archiving)).
-- **Scheduled jobs** ([Scheduled chats](/cli/otti#scheduled-sessions)), **Queued jobs** ([Work queues](/platform/work-queues)) and **Skills** ([Skills](/platform/agent-instructions-and-skills)).
-- **Set up your workspace** (the setup checklist) and your year's [Wrapped](/platform/usage#octomerge-wrapped).
-- **Help**: **Manual** opens this manual, **Community on Discord** opens Octomerge's community on Discord, where you can ask a question, see what others build with their agents and share yours, and **Report a problem** opens a new issue in Octomerge's public issue tracker, [octomergehq/octomerge](https://github.com/octomergehq/octomerge/issues), each in a new tab. Issues and the community are public, so leave out secrets and private code. An Octomerge installed by your company may have neither **Community on Discord** nor **Report a problem**: ask its administrator instead.
-- **Log out**.
+- **Teams** (`/teams`): pending team invitations (accept or decline in place), your teams with quick navigation and per-team actions, and **Create team** ([Teams](/platform/teams)). A dot on it means that a team invitation waits for you.
+- **Settings** (`/settings`).
+- **More**, a menu with the other pages and your account:
+  - **All projects** (`/projects`): every project of yours, one line each ([Projects](#projects)).
+  - **All chats** (`/sessions`): every chat in one table, to search and filter them and act on several at once ([A project's chats](#a-project’s-sessions)).
+  - **Branches** (`/branches`): every live branch across your projects, with project, review and Git filters, search, sorting, **New chat**, and bulk archive or delete.
+  - **Archived** (`/archived`): what you archived ([Archiving](/platform/archiving)).
+  - **Scheduled jobs** ([Scheduled chats](/cli/otti#scheduled-sessions)), **Queued jobs** ([Work queues](/platform/work-queues)) and **Skills** ([Skills](/platform/agent-instructions-and-skills)).
+  - **Set up your workspace** (the setup checklist) and your year's [Wrapped](/platform/usage#octomerge-wrapped).
+  - **Help**: **Manual** opens this manual, **Community on Discord** opens Octomerge's community on Discord, where you can ask a question, see what others build with their agents and share yours, and **Report a problem** opens a new issue in Octomerge's public issue tracker, [octomergehq/octomerge](https://github.com/octomergehq/octomerge/issues), each in a new tab. Issues and the community are public, so leave out secrets and private code. An Octomerge installed by your company may have neither **Community on Discord** nor **Report a problem**: ask its administrator instead.
+  - **Log out**.
 
 While a page of **Settings** is open, Settings' pages take the place of your chats in the sidebar: **Overview** and every area, grouped by topic. Press `/` to find one by name. **Back to chats** returns to the page you came from.
 
@@ -49,7 +51,7 @@ An unseen chat has a dot on its icon, and the chat you have open a tinted backgr
 
 Your chats' menu (**⋯**) has **Archive chat**: it takes the chat, with its sub-agents, out of your list, keeps everything in it and makes it read-only until you unarchive it; **E** does the same for the chat the keyboard is on. The message at the bottom of the screen offers **Undo** and **Show in Archived**; when it was the last live chat of a merged branch, **Archive branch…** instead. A chat that is still at work asks first: **Stop and archive** ([Archiving](/platform/archiving#archive-a-session)). An archived chat you have open keeps its row while it is open, dimmed, with the archive icon and **Archived**, and its menu has **Unarchive chat**.
 
-A branch is not a row of its own. Its name is in its chats' cards and top bars, and in the grouping by branch. **Code**, **Git**, **Shell**, **Branch settings**, **Open pull request** (or the host's word for its review, such as **Open merge request**), **Share…**, **Archive branch…** and **Delete branch…** are in the menu of each of its chats, under the branch's name. When a project has no chats yet, opening it shows **Start a new chat**, which opens **New Chat** with that project selected. Archived work isn't in the list: **Archived**, in the menu under your name (on a phone under **More**), holds your archived chats, branches and projects ([Archiving](/platform/archiving)).
+A branch is not a row of its own. Its name is in its chats' cards and top bars, and in the grouping by branch. **Code**, **Git**, **Shell**, **Branch settings**, **Open pull request** (or the host's word for its review, such as **Open merge request**), **Share…**, **Archive branch…** and **Delete branch…** are in the menu of each of its chats, under the branch's name. When a project has no chats yet, opening it shows **Start a new chat**, which opens **New Chat** with that project selected. Archived work isn't in the list: **Archived**, under **More**, holds your archived chats, branches and projects ([Archiving](/platform/archiving)).
 
 Pin a chat or a project with **Pin** in its menu to keep it at the top of the list, under **Pinned**, whatever the grouping. A pinned chat shows its project's icon at its end, and stays in its project's list too.
 
@@ -101,7 +103,7 @@ The list is one stop in the Tab order. Up and Down move through its rows, and Ho
 
 ### Projects
 
-**All projects**, in the menu under your name (on a phone, the sidebar's **Projects** tab), lists every project of yours, one line each: its icon, its name (the **Project name** you gave it on **New project** or renamed it to in its settings, which `otti -p` takes too, and not its repository's), when you last worked in it (**now**, **12m**, **2h**, **3d**, then a date), and at its end what it holds of your own work: the question icon when one of its chats asks you something, else a spinner while one works, else a dot when one is unseen. Select a project to open its page at **Chats**, an archived one at what was put away; its line stays marked while a page of the project is open.
+**All projects**, under **More** (on a phone, the sidebar's **Projects** tab), lists every project of yours, one line each: its icon, its name (the **Project name** you gave it on **New project** or renamed it to in its settings, which `otti -p` takes too, and not its repository's), when you last worked in it (**now**, **12m**, **2h**, **3d**, then a date), and at its end what it holds of your own work: the question icon when one of its chats asks you something, else a spinner while one works, else a dot when one is unseen. Select a project to open its page at **Chats**, an archived one at what was put away; its line stays marked while a page of the project is open.
 
 Pinned projects come first, in their order under **Pinned** in the list. The others follow under **This week** and **Earlier**, the one you last worked in first: a chat created, a message sent, or an agent starting or finishing a run counts. Projects you haven't worked in this week have a lighter name. **Recent** at the top sorts them by **Name** instead. **Archived projects** come last, closed until you open them, with **All archived work…**: an archived project opens its branches, and its menu has **Unarchive project…** and **Delete project…**. **New project** is the last line. Your browser remembers the order and whether the archived projects are open.
 
@@ -115,7 +117,7 @@ Pointing at a project shows **+**, a new chat in the project, and its menu (**�
 - **Mark all as seen**, while one of its chats is unseen; **Pin** or **Unpin**, and **Share…**;
 - **Archive project…** and **Delete project…**.
 
-On a phone, **+** and the menu button always show. The keyboard works as in the list: Tab reaches the projects, Up and Down move through them, Enter opens one and the menu key or Shift+F10 opens its menu.
+On a phone or a tablet, **+** and the menu button always show. The keyboard works as in the list: Tab reaches the projects, Up and Down move through them, Enter opens one and the menu key or Shift+F10 opens its menu.
 
 ### The chat's top bar
 
@@ -137,7 +139,7 @@ Your browser's tab shows the chat's name, such as **Fix login redirect loop · O
 
 ### The chat menu
 
-Every chat in the list has a menu (**⋯**); the chat's top bar has the same menu. On a phone it is always shown; on desktop it appears when you point at the row or reach it with the keyboard. A choice that can't be made now says why under it, such as **Delete branch…**: "The agent is working. Stop it first." On a large screen, the top bar's menu leaves out **New chat in same branch**, **Commands…**, **Usage & cost…**, **Files…** and **Pinned messages…**, which [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen) and the top bar have; it keeps **Compact context…**, which the sidebar's **Usage** tab also has as **Compact now…**. In a narrower window, the menu has what the sidebar shows there. On a phone, the top bar's menu leaves out **Sub-agents**, **Commands…**, **Usage & cost…** and **Files…** too, which the panel button beside it opens ([On a phone](#on-a-phone)). The menu has:
+Every chat in the list has a menu (**⋯**); the chat's top bar has the same menu. On a phone or a tablet it is always shown; on a computer it appears when you point at the row or reach it with the keyboard. A choice that can't be made now says why under it, such as **Delete branch…**: "The agent is working. Stop it first." On a large screen, the top bar's menu leaves out **New chat in same branch**, **Commands…**, **Usage & cost…**, **Files…** and **Pinned messages…**, which [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen) and the top bar have; it keeps **Compact context…**, which the sidebar's **Usage** tab also has as **Compact now…**. In a narrower window, the menu has what the sidebar shows there. On a phone, the top bar's menu leaves out **Sub-agents**, **Commands…**, **Usage & cost…** and **Files…** too, which the panel button beside it opens ([On a phone](#on-a-phone)). The menu has:
 
 - **Rename**: edit the name in place (in the top bar, in a dialog);
 - **Pin** or **Unpin**: keep the chat at the top of the list (project chats);
@@ -409,7 +411,7 @@ Where the window is narrow, the views show their icons only, then **New chat** l
 
 ### A project's chats {#a-project’s-sessions}
 
-A project's **Chats** page lists every chat that works in the project: your chats and your teammates' shared ones, sub-agents included, whichever project's chat started them. **All chats**, in the menu under your name (on a phone at the top of the sidebar) and at the end of a project's **Chats** toolbar, is the same across all your projects and your chats without one, with a **Project** column.
+A project's **Chats** page lists every chat that works in the project: your chats and your teammates' shared ones, sub-agents included, whichever project's chat started them. **All chats**, under **More** (on a phone at the top of the sidebar) and at the end of a project's **Chats** toolbar, is the same across all your projects and your chats without one, with a **Project** column.
 
 Sub-agents are listed under the chat that started them, as a tree. A chat with sub-agents has an arrow before its status and shows how many it has at any depth after its name, in the sidebar's colours: select either to open or close its sub-agents, and **Alt**-select (**Option** on a Mac) to open or close every level below it. Groups start closed and your browser remembers the ones you opened. A long group lists its first sub-agents, with **Show more** for the rest. A sub-agent whose parent isn't on the page (it works in another project, or the chat that started it is gone) is a row of its own and names that chat under its name. A chat sits by the latest activity of it or any of its sub-agents, so a chat whose sub-agent works now comes up, and its time says when.
 

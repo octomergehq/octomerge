@@ -169,7 +169,7 @@ If a check fails, for example because your model provider is down, the sandbox s
 
 1. **A boat API key.** In boat's dashboard, open **API keys**, choose **Custom** and select only `sandbox.read`, `sandbox.update` and `sandbox.stop`. Under **Restrict to specific sandboxes or environments**, select your Octomerge sandboxes (left empty, the key covers all your sandboxes), then give it an expiry and create it. The key can only read, extend and stop sandboxes.
 2. **An account secret.** In Octomerge, open **Settings → Secrets** and add the key as the environment variable `BOAT_API_KEY` ([Secrets](/platform/shell-environment#secrets)). Every agent of your account can use it in its commands; agents never see secrets in chat.
-3. **The skill.** Open **Skills** from the menu under your name in the sidebar (on a phone, the sidebar's **More** tab), choose **New skill**, name it `boat-keepalive` and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
+3. **The skill.** Open **Skills** under **More** in the sidebar, choose **New skill**, name it `boat-keepalive` and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
 4. **The chat.** In the sidebar's list, point at **No project** and choose its **+**, choose the boat worker in the composer's worker menu, and send:
 
    > Use the boat-keepalive skill to keep this worker (boat-1) alive while it's in use, and let boat stop it when it's idle.

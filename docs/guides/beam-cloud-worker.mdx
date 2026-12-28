@@ -175,7 +175,7 @@ If a check fails (for example because your model provider is down), Beam's idle 
 
 1. **A Beam API token.** In Beam's dashboard, create a workspace API token.
 2. **An account secret.** In Octomerge, open **Settings → Secrets** and add the token as `BEAM_TOKEN` ([Secrets](/platform/shell-environment#secrets)). Every agent of your account can use it in its commands; agents never see secret values in chat.
-3. **The skill.** Open **Skills** from the menu under your name in the sidebar (on a phone, the sidebar's **More** tab), choose **New skill**, name it `beam-keepalive`, and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
+3. **The skill.** Open **Skills** under **More** in the sidebar, choose **New skill**, name it `beam-keepalive`, and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
 4. **The chat.** Start a chat with **No project**, select your Beam worker in the composer's worker menu, and send:
 
    > Use the beam-keepalive skill to keep this worker (beam-1) alive while it's in use, and stop it when it's idle.
