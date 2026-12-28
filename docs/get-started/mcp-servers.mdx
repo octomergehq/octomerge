@@ -13,7 +13,7 @@ To use Octomerge itself from another AI app, such as ChatGPT or Claude, see [Con
 2. Enter a name, a slug, and the server's MCP endpoint URL, such as `https://mcp.example.com/mcp`. The slug is the short name agents call the server's tools by. Octomerge connects over HTTPS with Streamable HTTP (or the older HTTP+SSE transport) and supports servers built for both the current and earlier MCP revisions.
 3. Choose how Octomerge authenticates:
    - **OAuth**: add the server, then select **Connect** and sign in to the service in the window that opens. Octomerge refreshes the access token when it expires. If the service needs you to sign in again, the server shows **Authorization required**; select **Reconnect**.
-   - **Bearer token**: paste a token the service gave you. Octomerge sends it in the `Authorization` header and never shows it again.
+   - **Bearer token**: paste a token the service gave you. Octomerge sends it in the `Authorization` header and never shows it again. It is only sent to the address it was saved for: with another scheme, host or port in the server's URL, enter the token again.
    - **No authentication**: for servers that need none.
 4. Choose **All projects** or **Selected projects only**. Chats without a project use servers available in all projects.
 
