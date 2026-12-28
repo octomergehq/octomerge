@@ -35,16 +35,18 @@ Signing out (**Settings → This computer**) signs out `otti`, `otti-worker` and
 
 ## Set up this computer
 
-The first time you sign in, the app opens **Set up your workspace**. On a Mac or a Linux computer, each step has one button, and you leave the app only to approve something in your browser. It takes about five minutes.
+The first time you sign in, the app opens **Set up your workspace**. On a Mac or a Linux computer you need no terminal, and you leave the app only to approve something in your browser. It takes about five minutes.
+
+If you approved your agents with the sign-in, the app then asks once: **Let your agents work on this computer?** Choose **Allow**, and your agents and this computer connect by themselves. Your agents can then run commands on this computer and use its files, as you can. With **Not Now** nothing is installed, and each step has its own button.
 
 <Steps>
   <Step title="Your agents">
-    The agents you approved when you signed in connect by themselves. If you left them out, choose **Connect your agents** and approve them in your browser. The app asks before it installs [Octomerge Connect](/platform/your-agents), which downloads its own copy of each agent you use on this computer, once: about 190 MB for Claude Code, 180 MB for Codex and 100 MB for Antigravity's CLI. You don't have to wait for it: **Continue** opens the next step.
+    After **Allow** they connect by themselves. Otherwise choose **Connect your agents**, and approve them in your browser if you left them out when you signed in. The app runs [Octomerge Connect](/platform/your-agents) for them, which downloads its own copy of each agent you use on this computer, once: about 190 MB for Claude Code, 180 MB for Codex and 100 MB for Antigravity's CLI. You don't have to wait for it: **Continue** opens the next step.
 
     The step then shows which of your agents are signed in on this computer. **Sign in** beside one that isn't gives you its own sign-in command to run in a terminal; the step shows it within seconds. One that wasn't found on this computer has **Download** beside it. To use an API key instead, choose **Add an API key**.
   </Step>
   <Step title="Where your agents work">
-    Choose **Use this computer**. The app asks before it installs its worker, where your agents run their commands and which keeps your projects. When Git is missing or old, the step says what to do. To let your agents work on a server or another computer, open **Use a server or another computer**.
+    After **Allow** this computer connects by itself, and the setup goes past this step. Otherwise choose **Use this computer**. The app runs a worker here, where your agents run their commands and which keeps your projects. When Git is missing or old, the step says what to do. To let your agents work on a server or another computer, open **Use a server or another computer**.
   </Step>
   <Step title="Browser (optional)">
     Choose **Connect Google Chrome** to give your agents a Google Chrome of their own on this computer, or **Skip for now**.
@@ -54,7 +56,7 @@ The first time you sign in, the app opens **Set up your workspace**. On a Mac or
   </Step>
 </Steps>
 
-What you connect here also starts with the app from then on. Turn that off for each in **Settings → This computer**.
+The app always asks before it installs something here. What a server may install is in **Settings → This computer**, where you can take it back. What you connect here also starts with the app from then on. Turn that off for each in **Settings → This computer**.
 
 On Windows, Claude Code, Codex and Antigravity connect from WSL, and your projects need a computer with Linux or macOS: [WSL on the same computer](/get-started/windows-worker) or [a server](/get-started/cloud-server). The setup shows the commands for both.
 
