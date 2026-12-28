@@ -350,7 +350,7 @@ otti session detach SESSION_ID
 
 ### Drafts
 
-A draft is a message saved in a chat instead of sent: you see it as a chip above the chat input, where you read it, edit it, send it or discard it ([Drafts](/platform/workspace-chats#drafts)). Agents save drafts for you with these commands, and so can you. Nothing runs until you send a draft from the chat, and only you send one: once sent, it is your message.
+A draft is a message saved in a chat instead of sent: you see it as a chip above the chat input, where you read it, edit it, send it or discard it ([Drafts](/platform/workspace-chats#drafts)). Agents save drafts for you with these commands, and so can you. Nothing runs until you send a draft from the chat, or a teammate you gave [prompt access](/platform/teams#prompt-access) does: once sent, it is that person's message.
 
 ```bash
 otti session draft --prompt-file - SESSION_ID <<'EOF'
@@ -367,7 +367,7 @@ otti -p my-app session start --worker laptop --worktree main --draft "Look into 
 - `session drafts` lists a chat's drafts, newest first: each one's ID, who saved it and when, the model and worker it names and its first line.
 - `session start --draft`, with a project or with `--workspace`, creates the session with its prompt as its draft instead of sending it, so the new chat waits for you; it is named after the draft. It can't be combined with `--follow`, `--tools` or a schedule, and an `--effort` needs its `--model`.
 
-An agent replaces or withdraws only the drafts it saved, and only until you change them: your change makes a draft yours. A chat holds up to 50 drafts of at most 256,000 characters each. A call whose outcome is unknown prints the draft's request ID: check `session drafts`, then repeat the identical command with `--request-id`, which saves the draft once. In `@octomerge/api`, `client.sessions.drafts`, `saveDraft` and `discardDraft` do the same ([API client](/cli/api-client)).
+An agent replaces or withdraws only the drafts it saved, and only until you or a teammate with prompt access change them: the draft is then yours or theirs. A chat holds up to 50 drafts of at most 256,000 characters each. A call whose outcome is unknown prints the draft's request ID: check `session drafts`, then repeat the identical command with `--request-id`, which saves the draft once. In `@octomerge/api`, `client.sessions.drafts`, `saveDraft` and `discardDraft` do the same ([API client](/cli/api-client)).
 
 ### Stop and continue choices
 
