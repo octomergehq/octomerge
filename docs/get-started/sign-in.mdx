@@ -9,7 +9,7 @@ The first time you sign in, Octomerge creates your account: you choose your **ha
 
 auth.octomerge.dev keeps you signed in for seven days, so other apps that sign in with it don't ask again in that browser.
 
-Octomerge keeps a browser signed in while you use it: after 30 days without use, it asks you to sign in again. **Settings → Sign-in sessions** signs out this browser, or every browser at once.
+Octomerge keeps a browser signed in while you use it: after 30 days without use, it asks you to sign in again. A link to a chat or another page, such as the one in an email, also works in a browser that isn't signed in: you sign in first, and then the page opens. **Settings → Sign-in sessions** signs out this browser, or every browser at once.
 
 ## Confirming it's you
 
@@ -24,7 +24,29 @@ Because a browser stays signed in while you use it, Octomerge asks you to sign i
 
 If that browser is still signed in at Google or GitHub, they may let you through without asking for your password. Signing in again still proves that this browser can sign in as you there, which a copy of Octomerge's own sign-in cookie can't.
 
-`otti`, API keys and agents aren't asked: they do what the access you gave them allows. Otti Desktop signs in with your computer's sign-in, so it isn't asked either. Adding a sign-in method has its own check at auth.octomerge.dev ([below](#one-account-several-ways-to-sign-in)).
+`otti`, API keys and agents aren't asked to sign in again. What gives lasting access to your account waits for you instead ([below](#requests-that-wait-for-you)). Adding a sign-in method has its own check at auth.octomerge.dev ([below](#one-account-several-ways-to-sign-in)).
+
+## Requests that wait for you
+
+An agent, an API key or `otti` can't create lasting access to your account by itself, so that nobody who gets an agent or a computer of yours to do something keeps a way in. These requests wait until you approve them:
+
+- a new API key;
+- the sign-in of a computer, a browser or an app;
+- a team's API key or webhook;
+- an invitation to a team, and making a member an admin;
+- giving [prompt access](/platform/teams#prompt-access) with `otti` or an API key (an agent can't give it at all);
+- sharing a chat, a branch or a project, and publishing a chat. An agent shares its own chat by itself.
+
+You hear of a request at once: as a notification on your phone, if you use the iPhone app, and as a line at the top of every page in Octomerge. Without a phone that takes notifications, an email follows after a minute.
+
+**Review** opens the request. It says what is asked and what it allows, which chat asks, on which computer and after whose message, and who else can prompt there. **Approve** sends a code to your email; type it there, and exactly this request is approved. **Deny** needs no code.
+
+- **What you approve counts once,** for the same request of the same chat, within an hour. Asking for another key waits again.
+- **An agent** goes on with other work or waits, and hears your decision by itself. **`otti`** waits in the terminal and goes on once you approve. An older version prints where to approve, and you run the command again afterwards.
+- **A computer's sign-in** is approved by your decision, as on its approval page. Its code works for 10 minutes. Other requests wait for a day.
+- **The code** works for 10 minutes and only for the request its email names. Never type it into a chat: no agent needs it.
+
+Reading your projects, chats and settings doesn't wait, and neither does taking access away. An installation with a sign-in of its own, such as a company's, asks you to sign in again instead of sending a code.
 
 ## Signing in with Apple
 
@@ -69,13 +91,14 @@ Signing in with GitHub only identifies you: it gives Octomerge no access to your
 - your projects, with their branches, chats, files and history at Octomerge (your repositories at GitHub and other Git hosts aren't touched);
 - your chats without a project; running agents are stopped first;
 - your workspace's files, instructions and skills, secrets, model connections, MCP servers, the enrollments of your workers and browsers, and your `otti` devices and API keys;
+- the files Octomerge keeps on your connected workers and remotes, such as checkouts with changes you haven't pushed. A machine that is offline keeps its files: connect it first if they should go too;
 - your teams: a team only you are in is deleted, a team whose only admin you are gets its longest-standing other member as admin, and you leave the others.
 
 Your [Open LLM Router](/platform/open-llm-router) account, if you have one, isn't deleted: Open LLM Router is a separate service with its own account.
 
 Choose **Delete account…** and type your handle to confirm; if you last signed in more than 2 hours ago, you confirm it's you first, as described above. Deleting many projects can take a minute; the page shows what it is doing. If it stops before it's done (you close the page, or something fails), what was deleted stays deleted and your account stays: delete it again to finish.
 
-Afterwards you're signed out, and auth.octomerge.dev forgets your sign-in, with every method you linked: each Google, Apple or GitHub account you used can sign up again or be added to another Octomerge account. Files on your own workers stay on them.
+Afterwards you're signed out, and auth.octomerge.dev forgets your sign-in, with every method you linked: each Google, Apple or GitHub account you used can sign up again or be added to another Octomerge account. If a machine kept its files, the page names it.
 
 Four things stop a deletion until you change them:
 
