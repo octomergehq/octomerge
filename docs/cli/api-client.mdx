@@ -1,7 +1,9 @@
 ---
 title: "TypeScript API client"
-description: "Use the typed Octomerge client to manage account settings, projects, and agent conversations, and to follow the work shared with a team."
+description: "Use the typed Octomerge client to manage account settings, projects, and chats, and to follow the work shared with a team."
 ---
+
+The client and the API say **session**, and sometimes conversation, for what the app calls a chat. A subagent is a session of its own.
 
 The client comes from Octomerge's npm registry, `npm.octomerge.dev`:
 
@@ -165,7 +167,7 @@ for (const session of sessions) {
 | `teams.sessions.overview(team, sessionId, { view?, tail? })` | `GET /api/v1/teams/:team/sessions/:id/overview` | The conversation overview, for a summary. `view: "skeleton"`, the default, lists turns and agent work without tool output. |
 | `teams.sessions.find(sessionId)` | `GET /api/team-sessions/:id` | Through which of your teams you read a session, nearest share first: `session.team` (the team to read it through), `session.teams`, and the session with its `owner`, `status` and `path`. Each team's `wholeTeam` is false where the owner shares it there [with you](/platform/teams#share-with-specific-members), not with the team. `404` when you read it through none; a team key reads through its own team. |
 | `teams.sessions.conversation`, `conversationOverview`, `lastConversationMessage`, `inspectConversationNode`, `inspectConversationWork`, `status`, `events`, `children` (`team`, `sessionId`, ...) | `GET /api/teams/:team/sessions/:id/conversation`, `.../conversation/overview`, `.../conversation/last`, `.../conversation/nodes/:node`, `.../conversation/work/:work`, `.../status`, `.../events`, `.../children` | What `otti conversation` (with `--last` and `-f`), `conversation overview`, `inspect-node`, `inspect-work` and `sessions children` read, in the same format as `sessions.*`: otti reads a teammate's session with them. A shell run's outcome comes from the conversation only. |
-| `teams.sessions.files.list(team, sessionId, { cursor?, limit? })`, `teams.sessions.files.read(team, sessionId, target)` | `GET /api/teams/:team/sessions/:id/files`, `.../file` | The files of a shared session its owner shares, and the recorded bytes of one, as `sessions.files` reads your own ([Files of a shared session](/platform/teams#files-of-a-shared-session)). `read` with `{ path }` also reads a file shared with the team on its own, at the version shared ([Share one file](/platform/teams#share-one-file)). |
+| `teams.sessions.files.list(team, sessionId, { cursor?, limit? })`, `teams.sessions.files.read(team, sessionId, target)` | `GET /api/teams/:team/sessions/:id/files`, `.../file` | The files of a shared session its owner shares, and the recorded bytes of one, as `sessions.files` reads your own ([Files of a shared chat](/platform/teams#files-of-a-shared-session)). `read` with `{ path }` also reads a file shared with the team on its own, at the version shared ([Share one file](/platform/teams#share-one-file)). |
 | `teams.branches.list(team, filters?)` | `GET /api/v1/teams/:team/branches` | Shared branches with their sessions, work items and pull request, and `cursor`. |
 | `teams.events.list(team, { after?, wait?, limit? })` | `GET /api/v1/teams/:team/events` | One page of the event feed. |
 | `teams.events.follow(team, { after?, signal? })` | (long-polls the route above) | Every event after `after`, as it happens. |

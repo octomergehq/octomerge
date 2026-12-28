@@ -165,7 +165,7 @@ Beam's idle timer tracks CLI and API calls (`last_active_at + idle_timeout`), no
 
 Ten minutes before each idle deadline, the chat checks the worker:
 
-- **In use**: another session on the worker has `runState` `running` or `queued`, a command runs for an agent (including background dev servers), or a terminal ran or printed within the last 30 minutes. The chat bumps Beam's activity timer with `beam vm metrics` (falling back to `beam vm exec -- true`) and logs one line, such as *Extended to 15:42 UTC: 2 agents working, dev server on :3000*.
+- **In use**: another chat on the worker has `runState` `running` or `queued`, a command runs for an agent (including background dev servers), or a terminal ran or printed within the last 30 minutes. The chat bumps Beam's activity timer with `beam vm metrics` (falling back to `beam vm exec -- true`) and logs one line, such as *Extended to 15:42 UTC: 2 agents working, dev server on :3000*.
 - **A terminal idle for more than 30 minutes** doesn't count: the chat closes it and says so.
 - **Not in use**, and no command ended in the last 15 minutes: the chat publishes the worker's workspace and stops (or pauses) the VM cleanly. The chat pauses with the worker and continues automatically the next time you start the VM.
 
