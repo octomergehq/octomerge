@@ -27,7 +27,7 @@ The file you get is named for its version, as in `otti-desktop-<version>-mac-arm
 
 ## Sign in
 
-Open the app and choose **Sign in with your browser**. Your browser opens Octomerge's approval page, where you approve the sign-in; the app never asks for your password. The sign-in is the computer's shared otti sign-in, which `otti`, `otti-worker` and `otti-browser` on the same computer use too: if one of them is signed in already, the app uses that sign-in.
+Open the app and choose **Sign in with your browser**. Your browser opens Octomerge's approval page: check that it shows the same code as the app, and approve the sign-in. It allows **Full access**: whoever uses this computer can then do everything you can in Octomerge, so approve it only for a computer of your own. **Give it less access** lets you choose. The app never asks for your password. The sign-in is the computer's shared otti sign-in, which `otti`, `otti-worker` and `otti-browser` on the same computer use too: if one of them is signed in already, the app uses that sign-in.
 
 If that sign-in can't show your chats, as on a computer you connected as a [remote](/get-started/add-remote) or where only `otti-browser` signed in, the app says so and asks you to sign in, which adds access to that same sign-in. Your browser asks for **Full access**, which also lets the app run this computer's worker and gives a remote on this computer what a worker gets, your secrets included. To keep the remote as it is, choose **otti** on the approval page instead.
 
@@ -35,11 +35,11 @@ Signing out (**Settings → This computer**) signs out `otti`, `otti-worker` and
 
 ## Set up this computer
 
-The first time you sign in, the app opens **Set up your workspace**. On a Mac or a Linux computer, each step has one button, and you leave the app only to approve something in your browser. It takes about five minutes, most of it downloads.
+The first time you sign in, the app opens **Set up your workspace**. On a Mac or a Linux computer, each step has one button, and you leave the app only to approve something in your browser. It takes about five minutes.
 
 <Steps>
   <Step title="Your agents">
-    Choose **Connect your agents**. The app asks before it installs [Octomerge Connect](/platform/your-agents), which downloads Claude Code, Codex and Antigravity (about 470 MB, once). Your browser opens for you to approve them: check that it shows the same code as the app. The approval doesn't wait for the download, and you can go on with the next step meanwhile.
+    Choose **Connect your agents**. The app asks before it installs [Octomerge Connect](/platform/your-agents), which downloads Claude Code, Codex and Antigravity (about 470 MB, once). Your browser asks once more, for the agents: check that it shows the same code as the app, and approve. The page then brings you back to the app. The approval doesn't wait for the download, and you can go on with the next step meanwhile.
 
     The step then shows which of your agents are signed in on this computer. **Sign in** beside one that isn't gives you its own sign-in command to run in a terminal; the step shows it within seconds. To use an API key instead, choose **Add an API key**.
   </Step>
