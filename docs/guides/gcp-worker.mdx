@@ -149,10 +149,17 @@ Note that while the VM is stopped, chats assigned to it pause until you start th
 
 ## Delete the VM
 
-Remove the worker from Octomerge while it is still connected, then delete the VM. `account workers remove` publishes what the worker hasn't published yet, stops it and takes it off your account, and revokes its sign-in; `--keep-files` skips deleting its files, which go with the VM:
+Remove the worker from Octomerge while it is still connected:
 
 ```bash
-otti account workers remove "$VM_NAME" --keep-files
+otti account workers remove "$VM_NAME" --sign-out-machine
+```
+
+It publishes what the worker hasn't published yet, stops it, deletes its files on the VM, takes it off your account and signs the VM out. When it can't publish everything, it changes nothing and says what is missing.
+
+Once it says that the worker is removed and its files are deleted, delete the VM:
+
+```bash
 gcloud compute instances delete "$VM_NAME" --zone="$ZONE"
 ```
 
