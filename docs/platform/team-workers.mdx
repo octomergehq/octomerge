@@ -72,7 +72,7 @@ Commands in the team's chats get the team's secrets and variables, never yours.
 
 When an agent asks for a secret, any member can enter it in the chat. It is then saved with the team's, for all its projects. If the team has a value for it, the form says that yours replaces it, and who entered the old one. Only the person the agent works for is told of the request. The **Workers** tab shows who entered a value, and when.
 
-Some variables make other programs run something, such as `PATH`, `BASH_ENV` or `GIT_SSH_COMMAND`. An agent can't ask for these. An admin sets them on the **Workers** tab.
+Some variables change what other programs run or connect to, such as `PATH`, `BASH_ENV` or `HTTPS_PROXY`. An agent can't ask for these. An admin sets them on the **Workers** tab.
 
 <Warning>
   Everyone in the team can have an agent print any of the team's secrets. Save only what every member may have.
