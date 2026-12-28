@@ -58,6 +58,7 @@ otti-worker start --label my-pc --root D:\otti
 
 - The worker makes a new folder private to your Windows account. It refuses a folder that other accounts can open.
 - Keep the path short, at most 70 characters: Git for Windows can't work in a checkout whose path is too long. The worker says so when it starts.
+- The worker, Git and Git Bash handle files whose whole path is over 260 characters. Some Windows programs, such as cmd, can't open them. A short `--root`, such as `D:\otti`, leaves them more room.
 - `otti-worker move` isn't available on Windows.
 
 ## What is different from a Mac or Linux
