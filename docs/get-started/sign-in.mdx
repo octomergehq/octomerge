@@ -15,7 +15,7 @@ Octomerge keeps a browser signed in while you use it: after 30 days without use,
 
 A browser stays signed in while you use it, so before a new key, computer or person gets into your account, Octomerge asks you to confirm it's you:
 
-- showing a secret's value: in **Settings → Secrets & variables**, a project's environment variables, and a model connection's saved headers;
+- showing a secret's value, or making it a plain variable: in **Settings → Secrets & variables** and a project's environment variables; and showing a model connection's saved headers;
 - creating API keys, worker enrollment tokens, and a team's API keys and webhooks;
 - approving a sign-in (`otti`, a worker, a browser, Otti Desktop, Otti Connect or the iPhone app) or an app's access over MCP;
 - inviting someone to a team, making a member an admin, and giving [prompt access](/platform/teams#prompt-access);
@@ -24,9 +24,9 @@ A browser stays signed in while you use it, so before a new key, computer or per
 
 **Confirm it's you** opens where you are. Use your [passkey](#passkeys), or type the 6-digit code Octomerge sends to your account's email address, and what you were doing goes on. It then counts for 2 hours in that browser tab. A reload and another tab ask again, also a tab that an agent opens in your browser. The email says what the code is for. It works for 10 minutes; never type it into a chat or give it to an agent.
 
-A new account isn't asked on its first day, except about passkeys and ways to sign in, nor when it connects its first computer.
+A new account isn't asked on its first day, except about passkeys and ways to sign in, nor when it connects its first computer. Once it has a passkey, it's asked like any other.
 
-Being signed in at Google, Apple or GitHub doesn't confirm it: a browser that is still signed in there would pass with a click. An installation with a sign-in of its own, such as a company's, asks you to sign in there again instead of sending a code, and that counts for 2 hours in that browser.
+Being signed in at Google, Apple or GitHub doesn't confirm it: a browser that is still signed in there would pass with a click. An installation with a sign-in of its own, such as a company's, asks you to sign in there again instead of sending a code, and that counts for 2 hours in that browser, or for 10 minutes once you have a passkey.
 
 `otti`, API keys and agents aren't asked. What gives lasting access to your account waits for you instead ([below](#requests-that-wait-for-you)).
 
@@ -56,11 +56,11 @@ An agent, an API key or `otti` can't create lasting access to your account by it
 - a team's API key or webhook;
 - an invitation to a team, and making a member an admin;
 - giving [prompt access](/platform/teams#prompt-access) with `otti` or an API key (an agent can't give it at all);
-- sharing a chat, a branch or a project, and publishing a chat. An agent shares its own chat by itself.
+- sharing a chat, a branch or a project, and publishing a chat. An agent shares its own chat by itself, but not while someone else can [prompt](/platform/teams#prompt-access) one of your chats.
 
 You hear of a request at once: as a notification on your phone, if you use the iPhone app, and as a line at the top of every page in Octomerge. Without a phone that takes notifications, an email follows after a minute.
 
-**Review** opens the request. It says what is asked and what it allows, which chat asks, on which computer and after whose message, and who else can prompt there. **Approve** asks for your [passkey](#passkeys), or for the code it sends to your email, and approves exactly this request. **Deny** asks for nothing.
+**Review** opens the request. It says what is asked and what it allows, which chat asks, on which computer and after whose message, and who else can prompt your chats. **Approve** asks for your [passkey](#passkeys), or for the code it sends to your email, and approves exactly this request. **Deny** asks for nothing.
 
 - **What you approve counts once,** for the same request of the same chat, within an hour. Asking for another key waits again.
 - **An agent** goes on with other work or waits, and hears your decision by itself. **`otti`** waits in the terminal and goes on once you approve. An older version prints where to approve, and you run the command again afterwards.
