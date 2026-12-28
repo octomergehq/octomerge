@@ -37,6 +37,7 @@
               "get-started/desktop",
               "get-started/add-worker",
               "get-started/worker-service",
+              "get-started/shared-server",
               "get-started/worker-container",
               "get-started/cloud-server",
               "get-started/add-remote",
