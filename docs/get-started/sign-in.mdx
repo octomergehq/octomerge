@@ -9,7 +9,7 @@ The first time you sign in, Octomerge creates your account: you choose your **ha
 
 auth.octomerge.dev keeps you signed in for seven days, so other apps that sign in with it don't ask again in that browser.
 
-Octomerge keeps a browser signed in while you use it: after 30 days without use, it asks you to sign in again. **Settings → Sign-in sessions** signs out this browser, or every browser at once.
+Octomerge keeps a browser signed in while you use it: after 30 days without use, it asks you to sign in again. A link to a chat or another page, such as the one in an email, also works in a browser that isn't signed in: you sign in first, and then the page opens. **Settings → Sign-in sessions** signs out this browser, or every browser at once.
 
 ## Confirming it's you
 
@@ -115,13 +115,14 @@ Signing in with GitHub only identifies you: it gives Octomerge no access to your
 - your projects, with their branches, chats, files and history at Octomerge (your repositories at GitHub and other Git hosts aren't touched);
 - your chats without a project; running agents are stopped first;
 - your workspace's files, instructions and skills, secrets, model connections, MCP servers, the enrollments of your workers and browsers, and your `otti` devices and API keys;
+- the files Octomerge keeps on your connected workers and remotes, such as checkouts with changes you haven't pushed. A machine that is offline keeps its files: connect it first if they should go too;
 - your teams: a team only you are in is deleted, a team whose only admin you are gets its longest-standing other member as admin, and you leave the others.
 
 Your [Open LLM Router](/platform/open-llm-router) account, if you have one, isn't deleted: Open LLM Router is a separate service with its own account.
 
 Choose **Delete account…** and type your handle to confirm; you confirm it's you first, as described above. If you signed in more than a week ago, Octomerge has you sign in again before that. Deleting many projects can take a minute; the page shows what it is doing. If it stops before it's done (you close the page, or something fails), what was deleted stays deleted and your account stays: delete it again to finish.
 
-Afterwards you're signed out, and auth.octomerge.dev forgets your sign-in, with every method you linked: each Google, Apple or GitHub account you used can sign up again or be added to another Octomerge account. Files on your own workers stay on them.
+Afterwards you're signed out, and auth.octomerge.dev forgets your sign-in, with every method you linked: each Google, Apple or GitHub account you used can sign up again or be added to another Octomerge account. If a machine kept its files, the page names it.
 
 Three things stop a deletion until you change them:
 

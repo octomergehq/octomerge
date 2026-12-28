@@ -139,13 +139,24 @@ To turn automatic updates off for a computer, start Otti Connect once with `--no
 
 ## In a chat
 
-Choose one of your agents in the model menu at the bottom of the composer, under **Your agents**: for example **Claude Code · Sonnet**, **Codex · GPT 6.2 Sol** or **Antigravity · Gemini 4 Neon**. Only agents signed in on a connected computer — and enabled in **Settings → Models** — appear in the model menu; signed-out agents remain visible in **Settings → Your agents** with their sign-in command. Choose which individual models are offered and which model is your account default in **Settings → Models**. The effort you choose goes to the agent. Then work with it as with any model:
+Choose one of your agents in the model menu at the bottom of the composer, under **Your agents**: for example **Claude Code · Sonnet**, **Codex · GPT 6.2 Sol** or **Antigravity · Gemini 4 Neon**. Only agents signed in on a connected computer — and enabled in **Settings → Models** — appear in the model menu; signed-out agents remain visible in **Settings → Your agents** with their sign-in command. Choose which individual models are offered and which model is your account default in **Settings → Models**. The effort you choose goes to the agent, and so do Codex's [Fast mode and Daybreak](#fast-mode-and-daybreak-in-codex). Then work with it as with any model:
 
 - The agent continues its own session from turn to turn, and keeps its own context, as it does in its own terminal.
 - A message you **Steer** while it works reaches it during its turn; one you **Queue** waits for the turn to end, as with any model.
 - **Stop** ends its turn. Its session keeps what it did, and your next message continues it.
 - Images you attach to a message reach the agent with it.
 - Its commands and file edits show in the chat as calls of Octomerge's tools, on the chat's worker.
+
+### Fast mode and Daybreak in Codex
+
+Under the effort, the model menu offers two more choices for the Codex models that have them. They depend on the ChatGPT account you signed in to: what OpenAI doesn't offer your account for a model isn't there.
+
+- **Speed**: **Fast** is Codex's Fast mode. The same model answers faster and uses more of your plan. **Standard** is the default.
+- **Daybreak** is OpenAI's access for authorized security work, with fewer refusals, for accounts that OpenAI approved. With such an account the menu also lists **Codex · GPT 6 Sol**, and a sunrise marks the models that offer Daybreak. If OpenAI keeps Daybreak on for your account, the switch stays on. If your account loses it, GPT 6 Sol leaves the menu, and a chat that ran on it goes on with GPT 6.2 Sol.
+
+A chat keeps your choice for its next messages, as it keeps the model and effort. Your choice in the chat is what counts: Fast mode in Codex's own settings on the computer doesn't change it. `otti` and your agents' sub-agents can use both too ([Models](/cli/otti#models)).
+
+Otti Connect asks Codex what your account is offered whenever it checks the agents. If a choice is missing, choose **Check again** in **Settings → Your agents**.
 
 ### One session per chat
 
