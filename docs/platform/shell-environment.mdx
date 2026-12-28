@@ -84,11 +84,13 @@ Inside a project checkout, ordinary Git commands show that project's repository 
 
 ## Pull from the remote
 
-Open the branch's **Git** page and choose **Pull**, next to **Push** at the bottom of **History** or **Compare** → **Commits**. This updates the project's Git history and the checkout's files; the files then reach your other workers like any other change. When **Pull** or **Push** is unavailable, point at it or select it to see why.
+Open the branch's **Git** page and choose **Pull**, next to **Push** at the bottom of **History** or **Compare** → **Commits**. It runs on Octomerge's server, so no worker has to be connected: the branch gets the remote's commits and files, and your workers take them like any other change. When **Pull** or **Push** is unavailable, point at it or select it to see why.
 
-Pull fetches the remote branch and integrates it only when a fast-forward is possible. It never force-resets your branch or automatically resolves conflicts. Commit or stash local changes first. Pull waits until no command or agent runs in the project on the selected worker: stop them, or let them finish. Open **Shell** terminals do not hold a Pull; their shells see the pulled files, as after a fast-forward in your own terminal. If the histories have diverged, use the terminal to merge or rebase deliberately, resolve any conflicts, and retry. An already-current branch reports **Already up to date**; local commits ahead of the remote are preserved.
+Pull only fast-forwards. It never force-resets your branch or automatically resolves conflicts. Commit your changes first, and stop agents that work on the branch or let them finish. Commands and **Shell** terminals that run in the checkout, such as a development server, don't hold a Pull: they see the pulled files, as after a `git pull` in your own terminal. If both the branch and the remote have commits the other doesn't have, merge or rebase in a shell, resolve any conflicts, and push. An already-current branch reports **Already up to date**; local commits ahead of the remote are preserved.
 
-The server tracks pending pulls across reloads and other browser tabs, and prevents duplicate in-flight pulls. Completion refreshes the Git page automatically, and a message says how a pull you watched ended: **Pull completed** or **Already up to date**. If it failed, the reason stands above **Pull**, such as a missing repository connection, an unavailable worker, or an authentication or network failure, with next steps. If the result is uncertain, **Pull** says **Pull unconfirmed** and a note above **Pull** names the worker to reconnect: let the original operation reconcile rather than starting another copy.
+A pull that brings files that Git LFS keeps, or changed files with another filter such as git-crypt, needs a shell on a worker: `git pull`.
+
+A pull goes on when you leave the page, and shows in other browser tabs too. When it is done, the page refreshes and a message says how it ended: **Pull completed** or **Already up to date**. If it failed, the reason stands above **Pull**, such as a missing repository connection, or an authentication or network failure, with next steps. If a note says that the last pull was cut short, choose **Pull** again to finish it.
 
 ## Commit and push
 
@@ -104,7 +106,7 @@ At the bottom of **History** and **Commits**, beside **Pull** and **Push**, the 
 
 ### Commits made at the same time
 
-An agent can commit in its checkout in the same moment as you do on the **Git** page, and a worker that was offline can come back with commits of its own. Octomerge keeps both and joins them with a merge commit, such as `Merge 41d8c7e, committed in Octomerge, into feature/login`. It changes no file in the checkout. Where both changed the same lines, the merge commit has one version and both are in the history.
+An agent can commit in its checkout in the same moment as you commit or pull on the **Git** page, and a worker that was offline can come back with commits of its own. Octomerge keeps both and joins them with a merge commit, such as `Merge 41d8c7e, committed in Octomerge, into feature/login`. It changes no file in the checkout. Where both changed the same lines, the merge commit has one version and both are in the history.
 
 Once a checkout has your commit, an agent there can amend, reset or rebase it like any other commit.
 
