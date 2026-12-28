@@ -24,6 +24,7 @@ Cost figures are **estimated API-equivalent rates** (USD per 1M input, output, c
 
 - **Built-in presets** cover Open LLM Router models, Otti Connect (**Your agents**) models, and standard Anthropic, OpenAI, Bedrock and Gemini API models. Models without a preset appear as **Unpriced** with an amber indicator until you set a rate.
 - **Cache writes kept for an hour** can cost more than ones kept for five minutes. When a provider reports how long it keeps each prompt-cache write, Octomerge counts each at its own price, and a model's detail view lists both, such as **$2.75 cache write ($4.40 for 1 hour)**. Claude Code in [Your agents](/platform/your-agents) is counted the same way: by default it keeps its writes for an hour within your Claude plan's included usage, and for five minutes otherwise. A cache-write rate you set yourself applies to every write.
+- **Codex in [Fast mode](/platform/your-agents#fast-mode-and-daybreak-in-codex)** costs twice the model's rates, as in OpenAI's price list. Once a model ran in Fast mode, its detail view also shows its cost by speed. Daybreak costs nothing extra.
 - **Custom overrides** apply retroactively across historical charts and every chat's usage, and are kept separate from provider model catalogs so refreshing models never overwrites your rates. Explicit `$0` rates count as priced (not unpriced).
 - **Set subscription models to $0** zeroes estimated costs for subscription-backed connections, and **Reset all to presets** restores default rates.
 
