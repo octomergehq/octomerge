@@ -28,7 +28,7 @@ Octomerge serves three plain Markdown endpoints for coding agents:
 ## What the setup briefing does
 
 1. **Installs `otti` and checks readiness.** Your agent installs `@octomerge/otti` if needed, runs `otti auth login --access full --no-qr` (opening your browser to sign in and approve), and calls `otti account status --json`. Anything already configured is skipped.
-2. **Connects models** (if not yet ready). You choose between **Otti Connect** (reusing local Claude Code, Codex, or Antigravity sign-ins via `@octomerge/otti-connect`) or opening **Settings → Models** in your browser for Open LLM Router or API keys.
+2. **Connects models** (if not yet ready). You choose between **Otti Connect** (reusing local Claude Code, Codex, or Antigravity sign-ins via `@octomerge/otti-connect`) or opening **Settings → Models** in your browser to add an API key.
 3. **Connects a workspace worker** (if not yet ready). Your agent asks where you want the worker to run — an always-on ~$7/mo Hetzner VPS, your current computer, an existing Linux SSH server, an on-demand VM (beam.cloud or boat.dev), or a cloud-credit VM (such as GCP) — installs `otti-worker`, authorizes it, sets up a background service, and confirms it appears live.
 4. **Plan** (on octomerge.dev, if not yet active). Opens [octomerge.dev/plans](https://octomerge.dev/plans) in your browser so you can start a 7-day free trial or choose a plan.
 5. **Optional extras.** Offers to connect local Chrome (`otti-browser`) or add an initial repository with `otti create project <slug> --github <owner/repo>` (or `--ssh`, `--https`, or `--no-remote`).

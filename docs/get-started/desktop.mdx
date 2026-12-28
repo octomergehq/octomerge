@@ -33,6 +33,31 @@ If that sign-in can't show your chats, as on a computer you connected as a [remo
 
 Signing out (**Settings → This computer**) signs out `otti`, `otti-worker` and `otti-browser` on that computer as well, and stops the worker and browser the app started for that server.
 
+## Set up this computer
+
+The first time you sign in, the app opens **Set up your workspace**. On a Mac or a Linux computer, each step has one button, and you leave the app only to approve something in your browser. It takes about five minutes, most of it downloads.
+
+<Steps>
+  <Step title="Your agents">
+    Choose **Connect your agents**. The app asks before it installs [Octomerge Connect](/platform/your-agents), which downloads Claude Code, Codex and Antigravity (about 470 MB, once). Your browser opens for you to approve them: check that it shows the same code as the app. The approval doesn't wait for the download, and you can go on with the next step meanwhile.
+
+    The step then shows which of your agents are signed in on this computer. **Sign in** beside one that isn't gives you its own sign-in command to run in a terminal; the step shows it within seconds. To use an API key instead, choose **Add an API key**.
+  </Step>
+  <Step title="This computer">
+    Choose **Connect this computer**. The app installs and starts its worker, where your agents run their commands and which keeps your projects. When Git is missing or old, the step says what to do. To let your agents work on a server or another computer, open **Use a server or another computer**.
+  </Step>
+  <Step title="Browser (optional)">
+    Choose **Connect Google Chrome** to give your agents a Google Chrome of their own on this computer, or **Skip for now**.
+  </Step>
+  <Step title="Ready">
+    Write your first task and send it, in a new, empty project or in one of your repositories.
+  </Step>
+</Steps>
+
+What you connect here also starts with the app from then on. Turn that off for each in **Settings → This computer**.
+
+On Windows, Claude Code, Codex and Antigravity connect from WSL, and your projects need a computer with Linux or macOS: [WSL on the same computer](/get-started/windows-worker) or [a server](/get-started/cloud-server). The setup shows the commands for both.
+
 ## Several servers
 
 The app connects to octomerge.dev. To use another Octomerge server, such as your own installation, choose **Server → Other Server…** in the app menu on macOS, in the File menu on Windows and Linux, or in the tray's menu, or hold the Otti logo on the sign-in screen for a moment.

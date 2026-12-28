@@ -3,9 +3,10 @@ title: "Welcome to Octomerge"
 description: "An agent workspace using your machines and model access."
 ---
 
-Octomerge brings project files, chats, and agent tools into one workspace. Connect your models and a worker on a machine or VPS you control — either with [a coding agent](/get-started/agentic-setup) or through the web checklist — and on octomerge.dev choose a [plan](#signing-up). New accounts start with no workers. Choose your worker and a project, then ask the agent for a useful change.
+Octomerge brings project files, chats, and agent tools into one workspace. Connect your agents and a computer they work on, with [the desktop app](/get-started/desktop#set-up-this-computer), with [a coding agent](/get-started/agentic-setup) or through the web checklist, and on octomerge.dev choose a [plan](#signing-up). New accounts start with no workers. Choose your worker and a project, then ask the agent for a useful change.
 
 <Columns cols={2}>
+  <Card title="Set up with the desktop app" icon="laptop" href="/get-started/desktop#set-up-this-computer">Connect your agents and this computer with one button each.</Card>
   <Card title="Set up with a coding agent" icon="sparkles" href="/get-started/agentic-setup">Paste one prompt into Claude Code or Codex to connect your models and workers.</Card>
   <Card title="Connect a worker" icon="server" href="/get-started/add-worker">Connect your own machine or VPS and choose where project commands run.</Card>
   <Card title="Worker hosting guides" icon="map" href="/guides">CLI-first guides for Hetzner VPS, existing SSH servers, beam.cloud, boat.dev, and GCP.</Card>
@@ -28,6 +29,10 @@ On octomerge.dev, agents run with a plan. Without one you can still set up your 
 
 Octomerge takes a limited number of paying accounts at a time (seats), and an account in its free trial counts as one. When all seats are taken, the plans say so and offer **Join the waitlist**, which gives you a place in line. When a seat opens, Octomerge emails you and holds it for you for 72 hours: choose a plan by then to take it; otherwise it goes to the next person in line, and you go to the back. Meanwhile your account works for everything but running agents. An invitation from a team whose Team plan runs doesn't wait for a seat: accepting it covers you at once.
 
+### Set up with the desktop app
+
+On a Mac or a Linux computer, [download the desktop app](/get-started/desktop#download) and sign in. Its setup connects your agents, this computer and its browser with one button each ([Set up this computer](/get-started/desktop#set-up-this-computer)).
+
 ### Set up with a coding agent
 
 If you already use a coding harness like Claude Code or Codex, paste this prompt into it:
@@ -40,13 +45,13 @@ Your coding agent reads `https://octomerge.dev/setup.md` (also served at `https:
 
 ### Set up your workspace
 
-After you sign in without models and a worker already connected, Octomerge opens **Set up your workspace**: a compact banner at the top lets coding-harness users copy the `setup.md` prompt, followed by a focused checklist with one step open at a time:
+After you sign in without models and a worker already connected, Octomerge opens **Set up your workspace**. At the top, a browser on a Mac or a Linux computer offers the desktop app, with the prompt for Claude Code and Codex right under it. Below is a checklist with one step open at a time. In the desktop app, the same steps [start with a button](/get-started/desktop#set-up-this-computer):
 
-1. **Model providers** adds a model connection. Its first choice, **Connect your agents**, opens **Settings → Your agents** in a new tab to bring the coding agents you already use, such as Claude Code and Codex ([Bring your own agents](/platform/your-agents)); once your computer is connected, the step is done. Or add one as **Settings → Models** does: [Open LLM Router](/platform/open-llm-router), where your installation offers it, or an API key.
+1. **Model providers** adds a model connection. Its first choice, **Connect your agents**, opens **Settings → Your agents** in a new tab to bring the coding agents you already use, such as Claude Code and Codex ([Bring your own agents](/platform/your-agents)); once your computer is connected with an agent that is signed in, the step is done. Or choose **Add an API key**.
 2. **Worker** connects the machine where agents run commands and hold your workspace, with the same steps as the **Add worker or remote** dialog ([Connect a worker](/get-started/add-worker)). At the top, **Set up with an agent** gives you a copyable prompt (`Add a new worker to my Octomerge workspace: https://octomerge.dev/setup.md#add-a-worker`) that works in a coding harness like Claude Code or Codex, or in any Octomerge chat. Below it come numbered steps that check off as you run them: install the CLIs, sign in (approving the paired code right on the page), and start the worker with a name; **Use an enrollment token** makes a one-time token for a headless server or container instead. Once the worker connects, the step shows it with its detected tools (`git`, Node.js, Bun, and Docker) and asks what it is for; **Add another** starts another round.
 3. **Browser** (optional) opens with six short films of what agents do with your own browser, followed by the paired commands for `otti-browser` on your computer ([Browser service](/get-started/browser)); if you already connected a Mac worker, it can reuse that machine's sign-in. Choose **Skip for now** to skip it in one click.
 4. **Plan** (on octomerge.dev) shows the plans ([Signing up](#signing-up)): choose one, or **Choose later**; your first task waits for a plan.
-5. **Ready** sums up what is connected and lets you start a first task with the composer of **New chat** (attach files, and choose the model, effort, worker and browser), in one of your projects, a GitHub repository (connecting GitHub inline where offered), an SSH or HTTPS remote, or a new project without a remote. Its **Follow from anywhere** shows a QR code that opens Octomerge on your phone and the `otti` commands to follow and steer a task from a terminal.
+5. **Ready** lets you start a first task with the composer of **New chat** (attach files, and choose the model, effort, worker and browser), in one of your projects, a GitHub repository (connecting GitHub inline where offered), an SSH or HTTPS remote, or a new, empty project. Its **Follow from anywhere** shows a QR code that opens Octomerge on your phone and the `otti` commands to follow and steer a task from a terminal.
 
 GitHub and SSH git access, environment variables and protected files (**Settings → Secrets**), and account instructions (`AGENTS.md`) live in **Settings** and `otti account …`, so you can configure them whenever you need them.
 
