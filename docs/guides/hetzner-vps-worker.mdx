@@ -160,11 +160,16 @@ Your worker should appear as `connected` with Docker, Git, Node.js, and Bun dete
 Before deleting the server, remove the worker from Octomerge while it is still connected:
 
 ```bash
-otti account workers remove "$WORKER_LABEL" --keep-files
-hcloud server delete "$WORKER_LABEL"
+otti account workers remove "$WORKER_LABEL" --sign-out-machine
 ```
 
-`account workers remove` publishes the local changes of its checkouts first, so your other workers and Octomerge storage have them, then stops the worker, takes it off your lists and revokes its sign-in. `--keep-files` skips deleting its files, which go with the server.
+It publishes the local changes of its checkouts first, so your other workers and Octomerge storage have them. Then it stops the worker, deletes its files on the server, takes it off your lists and signs the server out. When it can't publish everything, it changes nothing and says what is missing.
+
+Once it says that the worker is removed and its files are deleted, delete the server:
+
+```bash
+hcloud server delete "$WORKER_LABEL"
+```
 
 ## Troubleshooting
 
