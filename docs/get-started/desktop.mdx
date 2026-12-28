@@ -63,7 +63,7 @@ The first time you start the worker or the browser, the app asks before it insta
 - **After a crash or a force quit.** If the app ends without stopping its worker and you open it again soon after, the worker it left may still run for a moment. The app never starts a second one beside it. With **Start with Otti Desktop** on, it starts its own once that one has stopped. Otherwise it shows the worker as stopped, says why, and offers **Start**.
 - **Awake while agents work.** While agents work on this computer, it doesn't go to sleep by itself, and the tray's menu says **Keeping this computer awake**. Turn that off with **Keep awake while agents work** in **Settings → This computer**; closing a laptop's lid still puts it to sleep ([Keep the computer awake](/get-started/add-worker#keep-the-computer-awake)).
 - The worker needs Git 2.42 or newer, and the browser needs Google Chrome.
-- **On Windows**, the computer connects as a [remote](/get-started/add-remote), and the app calls it one: **Start remote on this computer**. Agents can run commands on it, but chats can't run there. For chats to run on that PC, [run a worker in WSL](/get-started/windows-worker). Otti Connect doesn't run on Windows yet: run it in WSL too.
+- **On Windows**, the computer connects as a [remote](/get-started/add-remote), and the app calls it one: **Start remote on this computer**. Agents can run commands on it, but chats can't run there. For chats to run on that PC, [run a worker on it](/get-started/windows-worker) beside the app. Otti Connect doesn't run on Windows yet: run it in WSL.
 
 ## A macOS VM for your agents
 
@@ -104,7 +104,7 @@ Every worker keeps a copy of every branch of your projects, and a change on any 
 - **A project's menu** has **Reveal in Finder** and **Copy path** for the project's folder, which holds a folder for each of its branches.
 - **Another editor**, such as PyCharm: in **Settings → This computer → Branches on this computer**, choose **Another application** and pick it in the dialog that opens (on macOS the app, on Windows its `.exe`, such as `bin\pycharm64.exe` in PyCharm's folder, on Linux its program, such as `bin/pycharm.sh`). The menus then say **Open in** and its name, which you can change there.
 
-The copy is the app's own worker's while it runs, else that of another worker of yours on this computer. On Windows, where the app connects as a remote, a worker you run in WSL keeps your projects: the app finds it while it runs, File Explorer shows its folders, and VS Code opens them with its WSL extension. Settings → This computer shows where your projects are.
+The copy is the app's own worker's while it runs, else that of another worker of yours on this computer. On Windows, where the app connects as a remote, [a worker you run yourself](/get-started/windows-worker), in Windows or in WSL, keeps your projects: the app finds it while it runs, File Explorer shows its folders, and VS Code opens them (those in WSL with its WSL extension). Settings → This computer shows where your projects are.
 
 The folder is the branch itself, kept in step with every worker in both directions: what you change there reaches the branch everywhere, also where an agent works on it, and so do files your editor writes into it (such as `.idea/`, unless the project's `.gitignore` leaves it out). Don't switch branches in it (`git switch`, or your editor's branch picker): each branch has a folder of its own.
 
