@@ -21,14 +21,14 @@ https://octomerge.dev/p/<session>.txt
 
 **Shared** in the chat's top bar then says that it is published to the web. The link is the chat's own: publishing it again after unpublishing gives the same link.
 
-Only you publish your chats, in the app. Agents read published chats with `otti` ([below](#read-it-from-the-command-line)), but they can't publish one.
+Only you publish your chats, in the app. Agents read published chats with `otti` ([below](#read-it-with-otti)), but they can't publish one.
 
 ## What anyone with the link reads
 
 What a teammate reads of a chat you share with a team ([Reading a shared chat](/platform/teams#reading-a-shared-session)):
 
 - the whole chat, every message, tool call and its output, the images the agent's model saw, and its sub-agents at any depth;
-- what the agent was sent: its system prompt, with your account and project instructions, and its tool definitions, which the command line shows ([below](#read-it-from-the-command-line)) and the **Usage** tab's view of the latest request lists;
+- what the agent was sent: its system prompt, with your account and project instructions, and its tool definitions, which the command line shows ([below](#read-it-with-otti)) and the **Usage** tab's view of the latest request lists;
 - the files its messages link, attach or save, and those its agent's questions link, exactly as they were then ([Files](#files)), and the plan it shows;
 - the commands the agent and its sub-agents run, with their output as they run, your secrets redacted in it, and the workers they run on, as the chat's sidebar names them;
 - the messages you queued or steered, its usage and estimated cost, and the names of the models it ran on;
@@ -76,7 +76,7 @@ The text starts with a short header: the chat's name, whose it is, its links, wh
 
 as `otti conversation`'s `--system`, `--tools` and `--raw` do; both of the first two with `?system&tools`, in quotes in a shell: `curl -s 'https://octomerge.dev/p/SESSION_ID.txt?system&tools'`. Anyone with the link reads the text as they read the page, until you unpublish the chat: then its text link answers as for a chat that doesn't exist. Search engines don't list it.
 
-## Read it from the command line
+## Read it from the command line {#read-it-with-otti}
 
 The command line reads a published chat by its link or its chat ID, as it reads a teammate's shared chat, also without signing in:
 
