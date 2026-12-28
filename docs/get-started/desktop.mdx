@@ -27,9 +27,15 @@ The file you get is named for its version, as in `otti-desktop-<version>-mac-arm
 
 ## Sign in
 
-Open the app and choose **Sign in with your browser**. Your browser opens Octomerge's approval page, where you approve the sign-in; the app never asks for your password. The sign-in is the computer's shared otti sign-in, which `otti`, `otti-worker` and `otti-browser` on the same computer use too: if one of them is signed in already, the app uses that sign-in.
+Open the app and choose **Sign in with your browser**. Your browser asks once whether to authorize the app, and names the computer and your account. Choose **Authorize**, and the app is signed in; it never asks for your password. It gets **Full access** to your account: whoever uses the app can do everything you can in Octomerge, so authorize it only on a computer of your own.
 
-If that sign-in can't show your chats, as on a computer you connected as a [remote](/get-started/add-remote) or where only `otti-browser` signed in, the app says so and asks you to sign in, which adds access to that same sign-in. Your browser asks for **Full access**, which also lets the app run this computer's worker and gives a remote on this computer what a worker gets, your secrets included. To keep the remote as it is, choose **otti** on the approval page instead.
+- If you're signed out in your browser, or new to Octomerge, you sign in or sign up there first and then come back to the question.
+- If you last signed in there more than 2 hours ago, **Authorize** first asks you to [confirm it's you](/get-started/sign-in#confirming-it’s-you).
+- If the app shows a code, its server is older than the app: approve the sign-in only if your browser shows the same code.
+
+The sign-in is the computer's shared otti sign-in, which `otti`, `otti-worker` and `otti-browser` on the same computer use too: if one of them is signed in already, the app uses that sign-in.
+
+If that sign-in can't show your chats, as on a computer you connected as a [remote](/get-started/add-remote) or where only `otti-browser` signed in, the app says so and asks you to sign in, which adds Full access to that same sign-in. A remote on this computer then gets what a worker gets, your secrets included.
 
 Signing out (**Settings → This computer**) signs out `otti`, `otti-worker` and `otti-browser` on that computer as well, and stops the worker and browser the app started for that server.
 
