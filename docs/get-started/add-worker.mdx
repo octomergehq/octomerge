@@ -216,7 +216,7 @@ If the worker can't write its own files for another reason, such as wrong permis
 
 Two agents' commands can each fit on a machine and still be too much for it together. Without memory left, a machine can stand still until someone restarts it. So before that happens, the worker ends the agent's command that uses the most memory, with everything the command started. A [remote](/get-started/add-remote) does the same.
 
-It acts when less than 5% of the memory is free (at most 1 GB) and the machine won't recover by itself: its swap is running out too, or its programs already wait for memory. On a Mac it goes by macOS' own memory pressure. In a container with a memory limit, that limit counts.
+It acts when less than 5% of the memory is free (at most 1 GB) and the machine won't recover by itself: its swap is running out too, or its programs already wait for memory. On Linux it also acts when less than 10% is free and the machine stands still because all its programs wait for memory. On a Mac it goes by macOS' own memory pressure. In a container with a memory limit, that limit counts.
 
 - **The command says why.** Its row in the chat reads **out of memory**, and its output ends with how much memory was left and how much the command used. Its agent is told too, also after its turn ended, so that it can run the command on another machine or make it use less.
 - **Everything else goes on**: the other commands, your terminals, and the programs and containers that the worker didn't start. When the agents' commands use too little for it to help, none is ended.
