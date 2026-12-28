@@ -26,14 +26,14 @@ An admin does this once, in a browser, on the **Workers** tab of the team's page
     Choose **Set up *Acme*'s workers**. The tab then shows what the team has of its own.
   </Step>
   <Step title="Add a worker">
-    Give the worker a name, choose **Get the commands** and run both on the machine. They work once, within an hour.
+    Everyone in the team can do on the machine what its user account can. Use a machine, a virtual machine or a [container](/get-started/worker-container) that holds nothing of your own. One where somebody is signed in to Octomerge is refused. It needs [Bun, Node.js and Git](/get-started/add-worker).
 
-    Everyone in the team can do on that machine what its user account can. Use a machine, a virtual machine or a [container](/get-started/worker-container) that holds nothing of your own. One where somebody is signed in to Octomerge is refused.
+    Give the worker a name, choose **Get the commands** and run both on the machine. The second one signs the machine in, which works once and within an hour, and starts the worker.
 
-    To keep the worker running, set it up [as a service](/get-started/worker-service).
+    The worker runs until you close that terminal. To keep it running, set it up [as a service](/get-started/worker-service).
   </Step>
   <Step title="Add a project">
-    Under **Projects**, choose **Add project** and enter the address of a repository on GitHub, GitLab or another Git host. For an SSH address, Octomerge makes a key that you add to the repository as a deploy key, with write access. For an HTTPS address, you enter an access token.
+    Under **Projects**, choose **Add project** and enter the address of a repository on GitHub, GitLab or another Git host. For an SSH address, Octomerge makes a key that you add to the repository as a deploy key, with write access. For an HTTPS address, you enter an access token. A public repository that the team only reads needs neither: use its HTTPS address and leave the token empty.
 
     Your own GitHub connection isn't offered, because it reaches all your repositories. To use one key or token for every repository on a host, add the host under **SSH keys** or **Access tokens**, with an account of the team's there.
   </Step>
@@ -46,7 +46,9 @@ An admin does this once, in a browser, on the **Workers** tab of the team's page
 
 In **New chat**, choose one of the team's projects. The chat shows in every member's sidebar, and each message names who wrote it.
 
-Every member needs [model access](/#ai-connections) of their own, such as an API key. The team has none.
+Every member needs [a model](/#ai-connections) of their own. The team has none.
+
+A team's chats, projects and workers open in a browser. [Otti Desktop](/get-started/desktop) leads there.
 
 ## Whom the agent works for
 
@@ -60,7 +62,7 @@ While it works for you:
 
 The sub-agents it starts work for you too, and so does a chat that your schedule started. The chat's **Usage & cost** shows what each person spent, at the [prices](/platform/usage#model-cost-parameters-and-presets) they set.
 
-When you leave the team or remove the model, the chat stops. Another member's next message continues it.
+When you leave the team or remove the model, the chat stops. Another member's next message continues it, on a model of theirs.
 
 A message you queued is yours to edit and remove. Anyone in the team can move it up or down, or send it at once.
 
@@ -68,7 +70,9 @@ A message you queued is yours to edit and remove. Anyone in the team can move it
 
 Commands in the team's chats get the team's secrets and variables, never yours.
 
-When an agent asks for a secret, any member can enter it in the chat. It is then saved with the team's, for all its projects. Only the person the agent works for is told of the request.
+When an agent asks for a secret, any member can enter it in the chat, also in place of one the team has. It is then saved with the team's, for all its projects. Only the person the agent works for is told of the request. The **Workers** tab shows who entered a value, and when.
+
+Some variables make other programs run something, such as `PATH`, `BASH_ENV` or `GIT_SSH_COMMAND`. An agent can't ask for these. An admin sets them on the **Workers** tab.
 
 <Warning>
   Everyone in the team can have an agent print any of the team's secrets. Save only what every member may have.
@@ -91,9 +95,21 @@ To delete the team, its admin first deletes its projects here.
 
 ## When someone leaves
 
-They can't open the team's chats any more, and the credentials that the team's agents had until then stop working.
+They can't open the team's chats any more. A shell they still have open there closes within about half a minute, and messages of theirs that waited in a chat are removed.
 
-They may have kept copies of the team's secrets and keys. The **Workers** tab lists for the admins every secret, key and worker that person could use, until each is replaced.
+These stop working as they leave:
+
+- the credentials that the team's agents had until then
+- commands to connect a worker that nobody has run yet. They also stop when an admin becomes a member.
+
+What they started on a worker themselves goes on running there, and they may have kept copies of the team's secrets and keys. The **Workers** tab lists for the admins what to check:
+
+- every secret, key and worker that person could use, until each is replaced
+- the variables they entered, and the API keys, webhooks and open invitations they made
+
+The list goes away when an admin dismisses it, or when the person is back in the team.
+
+A machine that signed in and isn't connected is listed under **Signed in, not connected**. End its sign-in there if you don't know it.
 
 ## Limits
 
