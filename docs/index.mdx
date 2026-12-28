@@ -102,7 +102,7 @@ Agents choose models too. Ask, for example, "ask GPT to review the solution": th
 
 ### OpenAI-compatible connection headers
 
-In **Settings → Models**, **Edit** in an OpenAI-compatible connection's **⋯** menu shows saved header names with hidden values. Untouched headers keep their saved values. Type a replacement to change just that header, or choose **Keep saved value** to undo a replacement. To rename a saved header, remove it and add the new name and value. **Clear all headers** explicitly removes the entire set when you save; **Reset header changes** discards header edits.
+In **Settings → Models**, **Edit** in an OpenAI-compatible connection's **⋯** menu shows saved header names with hidden values. Untouched headers keep their saved values. A saved value is only sent to the address it was saved for: with another scheme, host or port in the base URL, type each header's value again. Another path keeps them. Type a replacement to change just that header, or choose **Keep saved value** to undo a replacement. To rename a saved header, remove it and add the new name and value. **Clear all headers** explicitly removes the entire set when you save; **Reset header changes** discards header edits.
 
 Choose **Reveal** beside a saved header to view its raw value. Only the signed-in connection owner can reveal values in the browser; CLI, API-key and agent credentials cannot. A reveal fetches only that header, does not mark it as edited, and is not included in normal settings responses. **Hide** masks it again; revealed values also hide after 30 seconds, when the tab becomes hidden, or when you close the editor. Typing into a revealed value is an explicit replacement.
 
