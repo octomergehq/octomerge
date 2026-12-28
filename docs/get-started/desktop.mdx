@@ -27,11 +27,11 @@ The file you get is named for its version, as in `otti-desktop-<version>-mac-arm
 
 ## Sign in
 
-Open the app and choose **Sign in with your browser**. Your browser opens Octomerge's approval page: check that it shows the same code as the app, and approve the sign-in. It allows **Full access**: whoever uses this computer can then do everything you can in Octomerge, so approve it only for a computer of your own. **Give it less access** lets you choose. The app never asks for your password. The sign-in is the computer's shared otti sign-in, which `otti`, `otti-worker` and `otti-browser` on the same computer use too: if one of them is signed in already, the app uses that sign-in.
+Open the app and choose **Sign in with your browser**. Your browser opens Octomerge's approval page: check that it shows the same code as the app, and approve the sign-in. It gives **Full access** to your account: whoever uses this computer can then do everything you can in Octomerge, so approve it only for a computer of your own. **Give it less access** lets you choose. The page also names the coding agents on this computer, which can then run for your chats. That is a sign-in of its own: leave it out by clearing **Also connect the coding agents on that computer**. The app never asks for your password. The sign-in is the computer's shared otti sign-in, which `otti`, `otti-worker` and `otti-browser` on the same computer use too: if one of them is signed in already, the app uses that sign-in.
 
 If that sign-in can't show your chats, as on a computer you connected as a [remote](/get-started/add-remote) or where only `otti-browser` signed in, the app says so and asks you to sign in, which adds access to that same sign-in. Your browser asks for **Full access**, which also lets the app run this computer's worker and gives a remote on this computer what a worker gets, your secrets included. To keep the remote as it is, choose **otti** on the approval page instead.
 
-Signing out (**Settings → This computer**) signs out `otti`, `otti-worker` and `otti-browser` on that computer as well, and stops the worker and browser the app started for that server.
+Signing out (**Settings → This computer**) signs out `otti`, `otti-worker` and `otti-browser` on that computer as well, stops the worker and browser the app started for that server, and disconnects the coding agents you connected with the app. To disconnect only the agents, forget the computer in **Settings → Your agents**.
 
 ## Set up this computer
 
@@ -39,9 +39,9 @@ The first time you sign in, the app opens **Set up your workspace**. On a Mac or
 
 <Steps>
   <Step title="Your agents">
-    Choose **Connect your agents**. The app asks before it installs [Octomerge Connect](/platform/your-agents), which downloads Claude Code, Codex and Antigravity (about 470 MB, once). Your browser asks once more, for the agents: check that it shows the same code as the app, and approve. The page then brings you back to the app. The approval doesn't wait for the download, and you can go on with the next step meanwhile.
+    Choose **Connect your agents**. The app asks before it installs [Octomerge Connect](/platform/your-agents), which downloads its own copy of each agent you use on this computer, once: about 190 MB for Claude Code, 180 MB for Codex and 100 MB for Antigravity's CLI. You can go on with the next step meanwhile. If you left the agents out when you signed in, your browser asks for them now.
 
-    The step then shows which of your agents are signed in on this computer. **Sign in** beside one that isn't gives you its own sign-in command to run in a terminal; the step shows it within seconds. To use an API key instead, choose **Add an API key**.
+    The step then shows which of your agents are signed in on this computer. **Sign in** beside one that isn't gives you its own sign-in command to run in a terminal; the step shows it within seconds. One that wasn't found on this computer has **Download** beside it. To use an API key instead, choose **Add an API key**.
   </Step>
   <Step title="This computer">
     Choose **Connect this computer**. The app installs and starts its worker, where your agents run their commands and which keeps your projects. When Git is missing or old, the step says what to do. To let your agents work on a server or another computer, open **Use a server or another computer**.

@@ -40,7 +40,9 @@ On a Mac or a Linux computer, [the desktop app](/get-started/desktop#set-up-this
 
     **Settings → Your agents** shows the same command under **Connect a computer**. For an installation other than octomerge.dev, it adds `--base-url` with that installation's address. With `@latest`, running the command again runs the newest release of Otti Connect.
 
-    On its first start, Otti Connect shows a code to approve, and meanwhile installs the versions of Claude Code, Codex and Antigravity that Octomerge has tested, in a folder of its own, `~/.otti-connect/agents`: about 470 MB to download, 1.2 GB on disk. This takes a few minutes, and it shows its progress. Later starts use them. Copies of the agents you installed yourself stay as they are, and both use the same sign-ins.
+    On its first start, Octomerge Connect shows a code to approve, and meanwhile installs the agents you use on that computer, at the versions Octomerge has tested, in a folder of its own, `~/.otti-connect/agents`: about 190 MB to download for Claude Code, 180 MB for Codex and 100 MB for Antigravity's CLI. It shows its progress, and later starts use them. When it finds none of the three, it installs all of them. Copies of the agents you installed yourself stay as they are, and both use the same sign-ins.
+
+    To get an agent that it didn't find, choose **Download** beside it in **Settings → Your agents**, or run `otti-connect install` with its name, such as `codex`. An agent that you begin to use later comes by itself within a few minutes.
 
   </Step>
   <Step title="Approve the code">
