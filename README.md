@@ -1,15 +1,16 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
-    <img alt="Octomerge: an agent workspace for your machines, your tools and your choice of model. Continued from anywhere." src=".github/assets/banner-light.png" width="100%">
+    <img alt="Octomerge: a shared workspace for your team's coding agents." src=".github/assets/banner-light.png" width="100%">
   </picture>
 </p>
 
-Octomerge is an agent workspace in the cloud. Configure your agents once and run them on any machine you connect, with the models you already pay for, mixing providers in one conversation. Follow and steer every session from a phone, another laptop or the terminal.
+Octomerge is a shared workspace for your team's coding agents. Read the chat behind a pull request, or let a teammate prompt in yours. Your agents run on the computers you connect, signed in as you, and you answer them from your phone.
 
 This repository holds Octomerge's user manual and its public issue tracker.
 
 - **Use Octomerge:** [octomerge.dev](https://octomerge.dev)
+- **Download the desktop app:** [octomerge.dev/download](https://octomerge.dev/download)
 - **Read the manual:** [docs.octomerge.dev](https://docs.octomerge.dev)
 - **Join the community:** [Discord](https://octomerge.dev/discord): get help, see what others build with their agents, and share yours
 - **Report a problem:** [open an issue](https://github.com/octomergehq/octomerge/issues/new/choose)
