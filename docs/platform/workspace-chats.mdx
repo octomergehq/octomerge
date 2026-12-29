@@ -184,7 +184,7 @@ Under **View** over the list, the **Name** field finds the chats whose name cont
 - `draft`: chats where a [draft](#drafts) waits, yours or an agent's, in the chat or one of its sub-agents.
 - What the agents do: a chat matches when its agent, or one of its sub-agents, does it.
   - `asking`: it asked you something you haven't answered yet, whatever it does meanwhile.
-  - `running`: it is working, starting or stopping, or recovering interrupted work.
+  - `running`: it is working, starting or stopping, or continuing after an interruption.
   - `waiting`: it waits to continue by itself, such as for a timer, its sub-agents, the model provider or its worker.
   - `stopped`: it stopped before finishing: you stopped it, its model failed, or its recovery waits for you.
   - `done`: its agent finished its task and asks you nothing. Only the chat's own agent counts, not its sub-agents'.
@@ -529,7 +529,7 @@ While the agent works, its current run of tool work stays open under **Working**
 
 While the agent waits for its model to respond, the **Working** line also says so and for how long, such as **Working · 3 tool calls · 1m 12s · Waiting for model response · 11s** (**Connected; waiting for model output** once the model's provider has started its response). Without a run of tool work, for example right after you send a message, the same status shows on its own line below the last message. It goes away as soon as the model's reply starts to show.
 
-The current position of the chat, its **Head**, a point where it branches (‹ 1/2 ›) and a call without a result always show as their own row, so a folded line never hides them. One divider closes each turn: it names the model and effort the agent ran on, as the chat input's model chip shows them, and the worker it ran on, then when the turn ended and how long it took. Point at the model for its provider and model ID. A sub-agent's start row in the transcript names its model the same way, with the effort's name (**GPT Astra 6 · High**), and a chat shared with you shows the display names its owner gave the models, without the workers it ran on ([Teams](/platform/teams#reading-a-shared-session)).
+A point where the chat branches (‹ 1/2 ›) and a call without a result always show as their own row, so a folded line never hides them. One divider closes each turn: it names the model and effort the agent ran on, as the chat input's model chip shows them, and the worker it ran on, then when the turn ended and how long it took. Point at the model for its provider and model ID. A sub-agent's start row in the transcript names its model the same way, with the effort's name (**GPT Astra 6 · High**), and a chat shared with you shows the display names its owner gave the models, without the workers it ran on ([Teams](/platform/teams#reading-a-shared-session)).
 
 The tool call, its result and each message have a menu (**⋮**) with **Continue from here** (on a result, **Continue from this result**), **Fork chat from here** and **Copy reference**; your messages also have **Edit message**, and messages have **Pin message** ([Pin a message](#pin-a-message)) and **Copy message**. On a desktop the menu appears when you point at the message. **Copy reference** copies the link to that place in the chat, which opens the chat there. Paste it into a chat to point your agent at it: `otti conversation inspect-node` reads the message from the link alone.
 
@@ -593,12 +593,16 @@ If nobody answers within a minute, Octomerge emails you what is asked, with a li
 
 ## Recover an interrupted chat
 
-During automatic recovery, the chat says it is checking saved results and shows
-the next scheduled check when it is waiting. Your accepted messages are retained.
+An interrupted chat continues by itself. When a machine the agent uses doesn't
+answer, for example because it was switched off, the chat names it, such as
+**Waiting for laptop to answer**, and continues once it answers. After
+another interruption it says **Continuing after an interruption**. The messages
+you sent before are kept, and it takes new ones once it has continued.
 To end the task instead, select **Stop** in the chat input, as while the agent
 works: Octomerge checks nothing further and starts nothing new, and an action whose
 outcome it had not confirmed reaches the agent as **Outcome unknown** when the
-chat continues.
+chat continues. To go on without a machine that is gone, select **Stop**, then
+send a message that says so.
 
 Sometimes Octomerge cannot tell whether an action took effect: a server failed after
 receiving a request, a worker never reported a result, or an action ran past its
@@ -848,7 +852,8 @@ make it grow are refused until it is under them again.
 The menu (**⋮**) of a message, a tool call or a result has **Continue from
 here** (on a result, **Continue from this result**), which moves the
 chat to it, and **Fork chat from here**, which copies the
-chat up to it into a new chat. Later steps stay readable, faded, on
+chat up to it into a new chat. Later steps stay readable, faded, below a line
+that says **Continues from here**, and then on
 their branch (‹ 1/2 ›); their menus still work, so **Continue from this result**
 there brings you back. Continuing from a tool call leaves the call without a
 result: its row shows **No result**. Files on disk are unchanged. When the
@@ -967,8 +972,8 @@ Select a result to load and highlight its message. Use the arrows or **Enter** /
 fetches the next page. **Refresh search** includes newly saved messages. Search
 shows loading, no-results, and retry states without downloading the full history.
 
-Searching another branch only changes what you are viewing; it does not move
-the chat head or change files. **Escape** closes search. Use the
+Searching another branch only changes what you are viewing; it does not change
+where the chat continues from, or any file. **Escape** closes search. Use the
 **Scroll to latest messages** button to return to the live chat.
 
 ## Pin a message
