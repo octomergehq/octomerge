@@ -624,13 +624,15 @@ If nobody answers within a minute, Octomerge emails you what is asked, with a li
 
 An interrupted chat continues by itself. When a machine the agent uses doesn't
 answer, for example because it was switched off, the chat names it, such as
-**Waiting for laptop to answer**, and continues once it answers. After
-another interruption it says **Continuing after an interruption**. The messages
-you sent before are kept, and it takes new ones once it has continued.
+**Waiting for laptop to answer**, and continues once it answers. For a
+[remote](/get-started/add-remote) it waits about a minute at most, then continues
+without the answer. After another interruption it says **Continuing after an
+interruption**. The messages you sent before are kept, and it takes new ones once
+it has continued.
 To end the task instead, select **Stop** in the chat input, as while the agent
 works: Octomerge checks nothing further and starts nothing new, and an action whose
 outcome it had not confirmed reaches the agent as **Outcome unknown** when the
-chat continues. To go on without a machine that is gone, select **Stop**, then
+chat continues. To go on without a worker that is gone, select **Stop**, then
 send a message that says so.
 
 Sometimes Octomerge cannot tell whether an action took effect: a server failed after

@@ -96,6 +96,8 @@ On a remote, `$OTTI_ROOT` is the remote's own private directory, which holds onl
 
 Just ask, for example: "Run `nvidia-smi` on gpu-box" or "Copy dist/model.onnx to gpu-box and benchmark it there".
 
+A remote that is switched off or loses its network doesn't hold up the chats that use it. A command or file write that it hadn't taken yet is refused within a minute: nothing ran, and nothing will once the remote is back. If it had taken the request and stays away for a minute, the agent gets **outcome unknown** and checks what happened once the remote is back. A shorter interruption changes nothing. Commands that already run on the remote keep running, as long as the machine does.
+
 ### Shell page
 
 The branch **Shell** page lists remotes in its worker menu, in their own section, and opens a shell on a remote only when you choose it there. A shell on a remote is your own terminal on that machine. It starts in the remote's working directory, not in a checkout of the branch, and on a remote with Full access or with your secrets it gets your account and project environment variables (on a restricted one, none).
