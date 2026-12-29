@@ -242,6 +242,8 @@ In both places, your browser keeps what you write, including its attached files,
 
 Every file uploaded with a message is attached to that message, even if you remove its reference from the prompt. Selecting several files inserts their references on separate lines. In the prompt, each reference to a file of the chat, such as `[$OTTI_ROOT/artifacts/$OTTI_SESSION_ID/findings.md]`, shows as a chip **findings.md ×**: select its name to preview the file, or **×** for **Remove reference** (only that reference goes; the file stays attached) or **Delete file and reference** (a file not uploaded yet is dropped; an uploaded one is deleted from its worker right away, also for messages that already show it). Removing a file from the attachment bar removes its references from the text too. Sent messages show their references as chips you can select to preview the file. References are ordinary text for the agent to interpret; typing one does not attach a file.
 
+A message can have up to 200,000 characters. A longer one stays in the composer, with a line above it that says how long it is. Shorten it, or choose **Attach as file** in that line: a dialog opens with the text you pasted, and **Attach file** there moves it out of the message into a text file, `pasted-text.txt`, that goes with it. To send a long text such as a log as a file from the start, choose **Paste text** in the paperclip's menu and paste it there. The agent reads a file in parts, as it needs it.
+
 The **Files** tab reads the chat's workspace. **Terminal** runs a command in that same workspace, **Preview** opens the registered application, and **Attachments** lists saved chat assets. Older chats without a project also remain available in the sidebar.
 
 
