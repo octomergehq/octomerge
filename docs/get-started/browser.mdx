@@ -217,6 +217,8 @@ To know about passkey prompts, the client adds a small script to the pages it ru
 
 The agent can hover menus, drag items, select text or position a caret, edit rich text, go back or forward, reload, and explicitly show or focus a browser window. It can read the resulting state alongside an action and check a condition before reporting success. When a control appears missing, it can inspect its focus and expanded state, wait for the expected change, or read a wider view and take a screenshot.
 
+In the browser's Chrome, Back and Forward load the page again, also when you press them there yourself: it can take a moment, and what was typed into the page before may be gone.
+
 The agent clicks and types the way you would. A code editor, such as the one Octomerge uses for instructions, draws its own text over a hidden input, and a styled checkbox can hide its real box: the agent's click lands where the editor or box is drawn, and then it types into the editor like a keyboard. A code editor treats that typing as it treats yours, indenting new lines and closing brackets, so the agent checks the result. When something covers what the agent wants to click, such as a cookie banner or a dialog, the click is not made and the agent is told what is in the way.
 
 JavaScript alerts, confirmations and prompts appear as explicit blockers. The agent can accept or dismiss them when your task authorizes that decision, or you can answer directly in Chrome. Tab diagnostics provide bounded console errors and failed-request summaries when a site is not working. An uncaught error or failed promise is reported with its stack: the functions, script URLs, lines and columns that led to it.
