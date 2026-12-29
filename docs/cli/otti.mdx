@@ -797,14 +797,17 @@ These read and change the name and email your commits are authored and committed
 ## Automation and API keys
 
 ```bash
-otti auth api-key create --name ci --save
+otti auth api-key create --name ci --output ci-key
 otti auth api-key create --name dashboard --access otti:read
+otti auth api-key create --name laptop --save
 otti auth api-key list
 otti auth api-key revoke KEY_ID
 otti --json get projects
 ```
 
 An API key has the same access choices as a sign-in ([What a sign-in may do](#what-a-sign-in-may-do)): Chats and projects, reading and changing, unless `--access` (or **Create API key** in **Settings → CLI & API**) chooses other access. Only a sign-in with Full access, your browser session or the credential of an agent's shell ([Agents use the command line like you](#agents-use-otti-like-you)) creates or revokes API keys and approves sign-ins.
+
+The key is shown once. `--output FILE` writes it to a new file that only your account can read, and prints none of it: agents use that, since a chat shows a printed key as `[redacted]`. `--save` saves the key as this machine's sign-in instead.
 
 Creating a key with `otti` [waits for you](/get-started/sign-in#requests-that-wait-for-you): the command prints where to approve it and goes on once you did. **Ctrl-C** stops waiting, and the request stays for a day. The same holds for approving a sign-in, and for sharing.
 
