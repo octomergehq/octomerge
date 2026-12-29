@@ -125,7 +125,7 @@ A list spans your projects and workers unless `-p` or `--worker` narrows it, als
 
 ### View scheduled jobs in the web app
 
-Open **Scheduled jobs** from the menu under your name in the sidebar (on a phone, the sidebar's **More** tab), or visit `/schedules` on your installation. The read-only viewer lists your persisted schedules across projects and refreshes every five seconds while open. Filter by project or worker; filter choices come from saved schedules, not just currently connected workers.
+Open **Scheduled jobs** under **More** in the sidebar, or visit `/schedules` on your installation. The read-only viewer lists your persisted schedules across projects and refreshes every five seconds while open. Filter by project or worker; filter choices come from saved schedules, not just currently connected workers.
 
 Select a job to inspect its saved prompt, schedule ID, creation time, project, worker, worktree, model and effort (or the branch's default), timing/timezone, status and next run. Its last result, last run time and linked session show what happened at dispatch. `launched` (or `completed` for a one-off) means the prompt was accepted, **not that the task finished successfully**. Open the linked session to check execution and results; a session ID during a retry can refer to an empty session before prompt acceptance. A job whose latest occurrence was skipped shows **Skipped**; when the previous launch's session held it back, its details say what that session was doing, and the linked session is that one.
 
@@ -141,6 +141,7 @@ otti create project my-notes --no-remote
 otti create project api --github acme/api
 otti describe project my-project
 otti rename project my-project new-name
+otti -p my-project icon set --color teal --text MP
 otti -p my-project remote status
 otti -p my-project remote sync
 otti -p my-project get branches
@@ -152,6 +153,8 @@ otti -p my-project create branch fix/tests \
 `otti create project SLUG` creates a project with no remote (`--no-remote`), an existing provider repository (`--github owner/repo` or numeric repository ID, or `--provider PROVIDER --repo owner/repo|ID`), a new GitHub repository (`--create-github [--repo-name NAME] [--private|--public] [--description TEXT]`), an SSH remote (`--ssh URL [--key deploy|account]`), or an HTTPS remote (`--https URL [--username USER] [--https-token TOKEN | --https-token-stdin | --https-token-file PATH]`). Manage a project's remote with `otti -p PROJECT remote [status|connect|sync|check-access|import|retry-import|set-url|remove]` (with the same remote options on `remote connect`). `remote check-access` checks read and write access and imports nothing; once it can read an SSH or HTTPS remote's repository, `remote import` imports it. While the repository imports, `remote status` says where the import is (`Import:`), and until its import has started, `remote set-url URL` corrects a mistyped SSH or HTTPS remote URL, keeping its key or token. Prefer `--https-token-stdin` or `--https-token-file PATH` (`-` also reads stdin) to keep access tokens out of command arguments and shell history; `--token` remains the global `otti` CLI credential flag. For a renamed or transferred GitHub repository, `otti -p PROJECT remote sync` refreshes the stored URL, identity, repository name, team repository keys, and worker `origin` remotes by the repository's stable GitHub ID. If another repository has taken the old name, `remote status` shows both, and `remote sync --follow-rename` (keep the repository the project was connected to) or `remote sync --switch-to-url` (use the repository now at the URL) chooses ([When a GitHub repository is renamed](/platform/git-remotes#when-a-github-repository-is-renamed)).
 
 `otti rename project OLD NEW [--wait|--no-wait]` (or `otti update project OLD --slug NEW [--wait|--no-wait]`) safely renames a project across storage and workers, moving `projects/OLD/<branch>` to `projects/NEW/<branch>`, rewriting in-checkout shown plan paths, and preserving conversations, branches, archives, environment variables, shares, and schedules. Stop active conversations and running shell commands in the project before renaming; every active workspace worker must be up to date.
+
+`otti -p PROJECT icon set` chooses the [icon](/platform/workspace-chats#project-icons) that stands for the project in your sidebar: `--color` its colour (`teal`, `violet`, `orange`, `blue`, `pink`, `gray`, `green`, `purple`, `light-blue` or `red`), and `--text` one or two letters or `--emoji` one emoji. What you leave out stays as it is. `--no-color` and `--no-text` make either automatic again, `icon reset` both, and `otti -p PROJECT icon` shows it.
 
 `-p` accepts a project ID or the project's slug (its name within your account, as `otti get projects` lists it). `--working-tree carry` starts the branch at the commit Octomerge last synchronized from the source checkout, with the source checkout's synchronized uncommitted changes still uncommitted, like `git switch -c`; `clean` starts from that commit. A worker synchronizes a change within seconds of making it. When an agent runs the command in its shell, the branch starts from the source as the agent's worker has it at that moment, unpushed commits and an edit made a second before included. A branch from the remote (`--source remote:BRANCH`) always starts clean, and `--working-tree` defaults to `clean` for it. The command answers once the branch is ready and prints it, or says why it was refused, for example when the name is taken or the source branch has never synchronized. Every worker receives the new branch's files and sets up its checkout by itself; `otti -p PROJECT -b BRANCH checkout path` from a conversation on a worker sets it up there at once.
 
@@ -192,6 +195,9 @@ otti projects sessions list my-project --branch main
 # Recent active sessions, with and without a project:
 otti sessions recent --limit 30
 otti --json sessions recent --worker WORKER_LABEL --limit 30
+otti -p my-project sessions recent --since 2d
+# Chats active in the last 7 days that are in no folder:
+otti sessions recent --no-folder --since 7d
 
 # One generation per call; repeat at any depth:
 otti sessions children PARENT_SESSION_ID
@@ -231,11 +237,11 @@ A project's list also has the top-level sessions your [teammates](/platform/team
 
 `teams sessions` lists the top-level sessions a [team](/platform/teams) shares, as its team page does: every member's, yours too, in every project, also projects you don't have yourself and projects without a remote. Its `PROJECT` is `@<owner>/<their project>`, or `@<owner>/(workspace)` with `-` as the branch for a member's [chat without a project](/platform/teams#share), and a session archived for the team shows `archived` as its `STATUS`. Name one of the team's projects after the team to list only its sessions: by repository (`github.com/acme/api`), by owner and name (`acme/api`), by name (`api`), as `@<owner>/<project>`, or, for a project without a remote, by its owner and name (`priya/notes`); a member's chats without a project by `priya/workspace`. `--branch` and `--status` (`running`, `waiting_for_input`, `completed`, `failed`, `stopped`, `idle` or `provisioning`) narrow it, and `--archived` lists the sessions archived for the team instead. Read one with `otti conversation overview SESSION_ID --skeleton`. A team API key lists its team's sessions the same way.
 
-Both lists use these stable columns: `ID`, `PROJECT`, `BRANCH`, `STATUS`, `UPDATED_AT`, `CHILDREN`, `NAME`. `CHILDREN` counts **direct**, visible children across all authorized projects and branches, not all descendants. Workspace children show `(workspace)` as their project and `-` as their branch. Unnamed sessions show `(unnamed)`; an empty name shows `""`.
+Both lists use these stable columns: `ID`, `PROJECT`, `BRANCH`, `STATUS`, `UPDATED_AT`, `CHILDREN`, `NAME`. A project's list has `FOLDER` after them: the path of the [folder](#folders) the chat is in, or `-`. `CHILDREN` counts **direct**, visible children across all authorized projects and branches, not all descendants. Workspace children show `(workspace)` as their project and `-` as their branch. Unnamed sessions show `(unnamed)`; an empty name shows `""`.
 
 “Most recent” means the session's **own catalog `updatedAt`**, newest first, with session ID ascending to break ties. `UPDATED_AT` is an ISO 8601 UTC timestamp such as `2026-09-04T09:00:00.000Z`. It is not a liveness check or the latest descendant activity. `STATUS` is the current execution state; JSON also includes `lastActivityAt` (last runtime update, falling back to the catalog timestamp).
 
-Output is plain text with no ANSI formatting, borders, truncation, or inserted line wrapping. In the default space-aligned table, spaces inside fields are escaped as `\x20`, so each record has seven whitespace-separated fields. Use `--tsv` to keep ordinary spaces within tab-separated fields. Both forms escape literal backslashes as `\\`, tabs as `\t`, newlines as `\n`, carriage returns as `\r`, and other control/whitespace characters as `\uXXXX`. Use `--json` for original, lossless field values, including `parentSessionId`, `projectId`, and numeric `childCount`.
+Output is plain text with no ANSI formatting, borders, truncation, or inserted line wrapping. In the default space-aligned table, spaces inside fields are escaped as `\x20`, so each record has seven whitespace-separated fields, or eight with `FOLDER`. Use `--tsv` to keep ordinary spaces within tab-separated fields. Both forms escape literal backslashes as `\\`, tabs as `\t`, newlines as `\n`, carriage returns as `\r`, and other control/whitespace characters as `\uXXXX`. Use `--json` for original, lossless field values, including `parentSessionId`, `projectId`, and numeric `childCount`.
 
 ```bash
 # Roots with children, using the default table's fixed field positions:
@@ -250,7 +256,30 @@ otti --json sessions children PARENT_SESSION_ID
 
 `--no-headers` suppresses the header. Empty lists succeed, print a notice on stderr, and leave stdout with just the header (or nothing with `--no-headers`). JSON empty results are `[]` without the notice. A missing, deleted, internal, or inaccessible parent fails with `Chat not found`, rather than pretending it has no children. Listing and the conversation-reading commands above are read-only: they never wake or resume an agent and do not require its worker to be online.
 
-`otti sessions recent [--limit N] [--worker WORKER_LABEL]` lists your recent non-archived conversations across projects and your chats without one, ordered by recent activity (`lastActivityAt` descending). Each entry includes the session's `workerLabel`, live `runState` and `lastActivityAt`. Pass `--worker WORKER_LABEL` to see only sessions currently assigned to that worker.
+`otti sessions recent [--limit N] [--worker WORKER_LABEL]` lists your recent non-archived conversations across projects and your chats without one, ordered by recent activity (`lastActivityAt` descending). Each entry includes the session's `workerLabel`, live `runState`, `lastActivityAt` and the `folder` it is in. `-p PROJECT` lists only that project's sessions, and `--worker WORKER_LABEL` only those currently assigned to that worker. `--since` and `--until` take an ISO time, or a duration back from now such as `12h`, `7d` or `2w`. `--no-subagents` lists each chat once, without its sub-agents and as active as the latest of them. `--no-folder` does the same for the chats that are in no [folder](#folders). The list has 40 sessions unless you pass `--limit`, up to 1,000; with `--since` it has every one since then, up to 1,000. When there are more, a line on stderr says so.
+
+## Folders
+
+```bash
+otti folder list
+otti folder create 'Launch week' SESSION_ID SESSION_ID --color orange
+otti folder create Press --in 'Launch week'
+otti folder create Webhooks --in-project storefront
+otti folder add Press SESSION_ID SESSION_ID
+otti folder add 'Launch week' --project blog
+otti folder remove SESSION_ID
+otti folder move Press --top --before 'Launch week'
+otti folder icon Press --emoji 📰
+otti folder rename Press 'Press kit'
+otti folder delete 'Press kit'
+otti folder list --chats
+```
+
+These work with the [folders](/platform/workspace-chats#folders) of your sidebar. `folder add` puts chats and projects in a folder, `folder remove` takes them out, and `folder create` puts the chats you name after the new folder's name in it at once. A chat goes with its sub-agents. Each command says which folder a chat came from, so you can put it back. `folder delete` deletes no chat: it lists what the folder held and says where that is now. `folder list` shows the folders as a tree, each with its colour or emoji, how many chats it holds and its ID, then how many of your chats are in no folder. `--chats` lists the chats too.
+
+Name a folder by its ID, its name or its path, such as `'Launch week/Press'`, or `storefront/Webhooks` for a folder in the project `storefront`. A name that several folders have is refused, with their IDs. Name a chat by its session's ID, by the first 8 characters or more of it, or by its link. Name a teammate's project by its repository, such as `github.com/acme/api`. `folder create` and `folder move` put a folder in a folder with `--in` or in a project with `--in-project`, and `folder move --top` takes it to the top level. `--color` takes the same colours as a project's icon. Every command takes `--json`.
+
+Your agents use the same commands, so you can ask one to sort your chats. It finds the chats to sort with `otti sessions recent --no-folder --since 7d`, which lists those active in the last 7 days that are in no folder.
 
 ## Search conversations
 
