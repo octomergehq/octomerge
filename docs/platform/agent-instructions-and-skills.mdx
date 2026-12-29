@@ -23,7 +23,7 @@ Account instructions have a 100,000-character limit. Long project instruction fi
 
 To remove your account instructions, choose **Delete** in **Settings → Instructions** and confirm. Agents receive no account instructions from their next model request, every worker deletes its copy of the file, and the page says you have no account `AGENTS.md` yet. Delete removes the version the page shows: if somebody, or an agent, changed the file since the page loaded it, nothing is deleted and the page shows the current version. An empty `AGENTS.md` gives agents nothing either, but it stays a file until you delete it.
 
-To see how much of the agent's context your instructions and skills use, or to leave them out of one chat, hover the composer's context meter: see [What the agent's context holds](/platform/workspace-chats#what-the-agent’s-context-holds).
+To see how much of the agent's context your instructions and skills use, hover the composer's context meter: see [What the agent's context holds](/platform/workspace-chats#what-the-agent’s-context-holds).
 
 You can also use the [CLI](/cli/otti#account-instructions-and-credentials):
 
@@ -41,7 +41,7 @@ Some instructions belong to one project but not to its repository. In a public r
 
 - **Who receives it.** Every chat in the project, on every branch, including the agents it starts, receives it in its instructions, next to your account instructions and the repository's root `AGENTS.md`. Neither overrides the other, so keep them from contradicting each other; your explicit request in a chat takes precedence over both. Chats without a project, your other projects, and a teammate's own project of the same repository don't receive it.
 - **Where it lives.** In your account workspace at `$OTTI_ROOT/project-instructions/<project ID>/AGENTS.md`, outside every checkout, so it is never committed or pushed. It synchronizes to your workers like your account instructions, and saving it works with no worker online. Renaming the project keeps it; deleting the project deletes it.
-- **What private means.** Private from the repository, not secret: the file is part of the agent's instructions, which teammates you share a chat with can read. Keep secrets in environment variables and refer to them by name.
+- **What private means.** Private from the repository, not secret: the file is part of the agent's instructions, which teammates you share a chat with can read. A chat you [publish to the web](/platform/publish-chats#what-stays-out) doesn't show it. Keep secrets in environment variables and refer to them by name.
 - **Limits and changes.** It holds at most 32 KiB. Edits reach the project's chats on their next model request. Agents change it only when you ask them to.
 
 With the [CLI](/cli/otti#account-instructions-and-credentials):
@@ -54,7 +54,7 @@ otti -p my-app instructions delete
 
 ## Create a skill
 
-Skills are reusable procedures. Open **Skills** from the menu under your name in the sidebar (on a phone, the sidebar's **More** tab) to browse account skills and project skills on each project's default branch. A branch's **Settings → Instructions & skills** shows that branch's versions. Choose **New skill**, give it a name and description, and edit the generated `SKILL.md` template. You can also ask an agent to create a skill at either scope.
+Skills are reusable procedures. Open **Skills** under **More** in the sidebar to browse account skills and project skills on each project's default branch. A branch's **Settings → Instructions & skills** shows that branch's versions. Choose **New skill**, give it a name and description, and edit the generated `SKILL.md` template. You can also ask an agent to create a skill at either scope.
 
 A skill is a folder containing `SKILL.md`, with optional `scripts/`, `references/`, and `assets/` folders:
 

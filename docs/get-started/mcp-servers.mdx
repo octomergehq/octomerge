@@ -38,6 +38,7 @@ Results follow the same rules as Octomerge's own tools:
 - Text becomes the tool result.
 - Images are shown to the agent within the usual image limits and saved with your chat's files.
 - Files the server returns are saved with your chat's files, and the agent receives their paths.
+- An answer of more than 32 MB is discarded. The agent is told, and can ask the server for less, such as a narrower search or a smaller page.
 - A server that reports an error, or rejects a call before doing anything, gives the agent an error it can correct.
 
 If a call's outcome is uncertain, for example because the server failed or the connection dropped after the request was sent, Octomerge never repeats it automatically and does not stop to ask you. The agent receives the call's result as **outcome unknown**, with the reason, and checks the service itself before deciding whether to call the tool again: reconnecting cannot prove that the first call did nothing. Tools the agent asked for in the same step after that call are not run.
@@ -47,6 +48,8 @@ Some servers hand long operations back as tasks. Octomerge follows the task unti
 ## When a server asks for input
 
 A server can ask you to complete a bounded form or open a web page. The chat identifies the requesting server and offers explicit accept, decline and cancel actions.
+
+A server can send up to eight questions in one answer, including forms or links that Octomerge declines. If it sends more, Octomerge shows none of them and tells the agent why the call stopped.
 
 The request doesn't pause the agent: it goes on with work that doesn't need the call's result, or waits or ends its turn, and the request stays open in the chat until you answer it, like the agent's own [questions](/platform/workspace-chats#when-the-agent-asks-you-something). When you answer, the call continues and the agent receives its result, whether it is still working, waiting or has finished its turn.
 
