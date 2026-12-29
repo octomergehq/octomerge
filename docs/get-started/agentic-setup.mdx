@@ -9,7 +9,7 @@ You can set up Octomerge from a coding harness like Claude Code or Codex by poin
 Start my workspace on Octomerge: https://octomerge.dev/setup.md
 ```
 
-Your coding agent fetches the live setup briefing, checks what is already configured on your account, and helps connect your **models and workers** — plus an optional initial repository or local Chrome browser. Once your models, a workspace worker, and (on octomerge.dev) a plan are ready, opening [octomerge.dev](https://octomerge.dev) skips web onboarding automatically.
+Your coding agent fetches the live setup briefing, checks what is already configured on your account, and helps connect your **models and workers** — plus an optional initial repository or local Chrome browser. Once your models and a workspace worker are ready, opening [octomerge.dev](https://octomerge.dev) skips web onboarding automatically.
 
 <Note>
 `setup.md` connects your workspace and opens the app when ready — it does not force launching a first chat unless you explicitly ask for one.
@@ -30,9 +30,8 @@ Octomerge serves three plain Markdown endpoints for coding agents:
 1. **Installs the command-line tool and checks readiness.** Your agent installs `@octomerge/otti` if needed, runs `otti auth login --access full --no-qr` (opening your browser to sign in and approve), and calls `otti account status --json`. Anything already configured is skipped.
 2. **Connects models** (if not yet ready). You choose between **Octomerge Connect** (reusing local Claude Code, Codex, or Antigravity sign-ins via `@octomerge/otti-connect`) or opening **Settings → Models** in your browser for Open LLM Router or API keys.
 3. **Connects a workspace worker** (if not yet ready). Your agent asks where you want the worker to run — an always-on ~$7/mo Hetzner VPS, your current computer, an existing Linux SSH server, an on-demand VM (beam.cloud or boat.dev), or a cloud-credit VM (such as GCP) — installs the worker, authorizes it, sets up a background service, and confirms it appears live.
-4. **Plan** (on octomerge.dev, if not yet active). Opens [octomerge.dev/plans](https://octomerge.dev/plans) in your browser so you can start a 7-day free trial or choose a plan.
-5. **Optional extras.** Offers to connect your Chrome or add an initial repository with `otti create project <slug> --github <owner/repo>` (or `--ssh`, `--https`, or `--no-remote`).
-6. **Verifies and opens Octomerge.** Confirms `ready === true` via `otti account status --json` and that the new worker shows as live (`ready` counts every registered worker, connected or not), summarizes what is connected, and opens `https://octomerge.dev/`. If you explicitly ask to start a chat without a project from your terminal, the agent can run `otti session start --workspace "<prompt>"`, which returns the chat URL.
+4. **Optional extras.** Offers to connect your Chrome or add an initial repository with `otti create project <slug> --github <owner/repo>` (or `--ssh`, `--https`, or `--no-remote`).
+5. **Verifies and opens Octomerge.** Confirms `ready === true` via `otti account status --json` and that the new worker shows as live (`ready` counts every registered worker, connected or not), summarizes what is connected, and opens `https://octomerge.dev/`. If you explicitly ask to start a chat without a project from your terminal, the agent can run `otti session start --workspace "<prompt>"`, which returns the chat URL.
 
 ## Add a worker later
 
