@@ -247,6 +247,8 @@ If you reach many repositories on one host over HTTPS, save its credential once 
 
 An account credential acts as you on its host, with everything your token can reach there; a project's own token can be narrower, which is why it takes precedence. Removing a credential that projects use lists them and asks for confirmation; they then reach their remote without credentials until you give them some.
 
+After you add, replace or remove a credential, the projects that use it no longer show their last **Check access**, which was made with the one before: choose **Check access** in a project's **Repository** settings to see what the new one can do.
+
 ## Host kinds
 
 Octomerge labels a link to an issue or a review as its host writes it, names reviews as the host does and links to the host's branches and commits once it knows what the host is: its **kind**. **Settings → Git → Host kinds** lists your git hosts with their kinds:
