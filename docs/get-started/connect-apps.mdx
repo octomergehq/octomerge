@@ -3,7 +3,7 @@ title: "Connect apps"
 description: "Use your Octomerge account from ChatGPT, Claude, Grok and other AI apps over MCP."
 ---
 
-Octomerge is an MCP server too. Connect an AI app that supports remote [Model Context Protocol](https://modelcontextprotocol.io) servers, such as ChatGPT, Claude or Grok, and it can work with your account through the same commands as [otti](/cli/otti): list your projects and branches, start agents on your workers and message them, follow their chats, answer their questions, read files and run commands.
+Octomerge is an MCP server too. Connect an AI app that supports remote [Model Context Protocol](https://modelcontextprotocol.io) servers, such as ChatGPT, Claude or Grok, and it can work with your account through the same commands as [the command line](/cli/otti): list your projects and branches, start agents on your workers and message them, follow their chats, answer their questions, read files and run commands.
 
 The other direction, letting your agents use tools from other MCP servers, is [MCP servers](/get-started/mcp-servers).
 
@@ -34,14 +34,14 @@ Apps sign in with an OAuth client ID metadata document, the standard way for MCP
 
 Some apps and APIs take a fixed header instead of signing in, for example an API's remote MCP tool or your own script:
 
-1. In **Settings → CLI & API**, create an API key with **otti** or **otti (read only)** access.
+1. In **Settings → CLI & API**, create an API key with **Chats and projects** access. Check **Read only** for one that can't change anything.
 2. Configure the app with the address above and the header `Authorization: Bearer <your API key>`.
 
 The key's access applies, and revoking the key in **Settings → CLI & API** ends it.
 
 ## What an app can do
 
-The tools are otti's commands, named after them:
+The tools are the command line's commands, named after them:
 
 | What | Tools |
 | --- | --- |
@@ -53,7 +53,7 @@ The tools are otti's commands, named after them:
 
 A typical flow: the app lists your projects and branches, starts an agent with `session_start`, follows it with `session_status` and `conversation_last`, and continues the chat with `session_prompt`. Messages an app sends to a chat are labelled with the app's name. `session_start` links the chat's page, so you can open it in Octomerge.
 
-`shell` runs a command in a branch's checkout on one of your workers, without a terminal, for at most five minutes; longer work is better handed to an agent.
+`shell` runs a command in a branch's checkout on one of your workers, without a terminal, for at most five minutes; longer work is better handed to an agent. If the app names no worker, the command runs on the one the branch's latest chat uses, or on your only connected worker.
 
 An app can't approve sign-ins, manage API keys or connected apps, read or set secret values, delete or archive projects, branches or chats, or remove workers or browsers. Connect it with **Read only** if it only needs to look.
 
