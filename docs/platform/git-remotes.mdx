@@ -69,7 +69,7 @@ Host gitlab.example.com
 
 add an alias in **Settings → Git → SSH host aliases**: the host as your URLs name it (`gitlab.example.com`, with `:port` only for `ssh://` URLs that name one) and the address Octomerge connects to (`192.168.123.123:2222`, a host name or an IP address). Remote URLs stay as the host shows them, such as `git@gitlab.example.com:group/repo.git`, and so do the host's keys and its pinned host key: a machine at the alias's address must present the host's own key.
 
-Octomerge then connects to that address everywhere it runs SSH for you: from its server for the host key, Check access, imports and reading the remote, from your workers for Pull and Push, and in your agents' git commands that use Octomerge's keys. Each of these must reach the address, so an address only your office network reaches works only where Octomerge and your workers run inside it. When the address changes, edit the alias. Pull and Push through an alias need a current version of the worker.
+Octomerge then connects to that address everywhere it runs SSH for you: from its server for the host key, Check access, imports, Pull, Push and reading the remote, and in your agents' git commands that use Octomerge's keys. Each of these must reach the address, so an address only your office network reaches works only where Octomerge and your workers run inside it. When the address changes, edit the alias.
 
 ## HTTPS remotes
 
@@ -87,7 +87,7 @@ Enter a username and an access token (or a password, where the host accepts one 
 
 Leave both empty for a public repository you only pull from: pushing needs a token. If you have an account credential for the host ([HTTPS hosts](#https-hosts-account-credentials)), it is selected and you enter nothing, unless you choose **Enter a username and token for this project**.
 
-Octomerge keeps tokens encrypted and never shows them again. A token goes to its host only: from Octomerge's server, from your workers for Pull and Push, and from your agents' git commands. Octomerge checks access as soon as you add the project and imports the repository right away if it can read it. If it can't, the project's settings say why, for example **The host asks for credentials** or **can read the repository but not push to it**: fix it there (saving new credentials checks access again), then choose **Import repository**. A mistyped URL is corrected with **Edit URL** ([Fix a mistyped URL](#fix-a-mistyped-url)).
+Octomerge keeps tokens encrypted and never shows them again. A token goes to its host only: from Octomerge's server, and from your agents' git commands. Octomerge checks access as soon as you add the project and imports the repository right away if it can read it. If it can't, the project's settings say why, for example **The host asks for credentials** or **can read the repository but not push to it**: fix it there (saving new credentials checks access again), then choose **Import repository**. A mistyped URL is corrected with **Edit URL** ([Fix a mistyped URL](#fix-a-mistyped-url)).
 
 ### Hosts Octomerge's server reaches
 

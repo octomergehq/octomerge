@@ -10,13 +10,13 @@ An always-on Linux VPS is the most reliable way to run Octomerge: agents keep wo
 Pick the guide that matches where you want to run your worker — or paste `Add a new worker to my Octomerge workspace: https://octomerge.dev/setup.md#add-a-worker` into a coding harness like Claude Code or Codex (or any Octomerge chat) and let an agent set it up with you:
 
 <Columns cols={2}>
-  <Card title="Hetzner Cloud VPS (~$7/mo)" icon="server" href="/guides/hetzner-vps-worker">Primary recommended default: low-cost always-on Ubuntu 24.04 VPS via `hcloud` CLI + systemd.</Card>
-  <Card title="Google Cloud VM (credits)" icon="cloud" href="/guides/gcp-worker">CLI-first `gcloud` setup for monthly cloud credits.</Card>
-  <Card title="beam.cloud persistent VM" icon="bolt" href="/guides/beam-cloud-worker">On-demand Ubuntu microVM billed by the second with fast cold boots and optional GPU.</Card>
-  <Card title="boat.dev sandbox" icon="box" href="/guides/boat-dev-worker">On-demand Ubuntu sandbox with clean pre-stop hooks and an optional keep-alive skill.</Card>
+  <Card title="Hetzner Cloud VPS" icon="server" href="https://octomerge.dev/blog/guides/hetzner-vps-worker">Always-on Ubuntu 24.04 VPS via `hcloud` CLI + systemd.</Card>
+  <Card title="Google Cloud VM (credits)" icon="cloud" href="https://octomerge.dev/blog/guides/gcp-worker">CLI-first `gcloud` setup for monthly cloud credits.</Card>
+  <Card title="beam.cloud persistent VM" icon="bolt" href="https://octomerge.dev/blog/guides/beam-cloud-worker">On-demand Ubuntu microVM billed by the second with fast cold boots and optional GPU.</Card>
+  <Card title="boat.dev sandbox" icon="box" href="https://octomerge.dev/blog/guides/boat-dev-worker">On-demand Ubuntu sandbox with clean pre-stop hooks and an optional keep-alive skill.</Card>
 </Columns>
 
-For a machine you already have, see [Run a worker on your laptop, home server, or Linux SSH box](/guides/existing-machine-worker). For Docker, Docker Compose, or Kubernetes, see [Run a worker in a container](/get-started/worker-container).
+For a machine you already have, see [Run a worker on your laptop, home server, or Linux SSH box](https://octomerge.dev/blog/guides/existing-machine-worker). For Docker, Docker Compose, or Kubernetes, see [Run a worker in a container](/get-started/worker-container).
 
 ## Generic Ubuntu 24.04 VPS setup (any cloud)
 
@@ -133,7 +133,7 @@ otti account workers list
 On the server, inspect logs with:
 
 ```bash
-ssh otti@<server-ip> 'journalctl -u otti-worker -n 50 --no-pager'
+ssh otti@<server-ip> 'sudo journalctl -u otti-worker -n 50 --no-pager'
 ```
 
 ## Delete the server
