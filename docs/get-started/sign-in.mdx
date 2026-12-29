@@ -5,7 +5,7 @@ description: "Sign in with Google, Apple or GitHub, add another way to sign in t
 
 On octomerge.dev you sign in with **Google**, **Apple** or **GitHub**, through Octomerge's sign-in service, auth.octomerge.dev. The three are equal: each only tells Octomerge who you are. Choose **Continue with Google**, **Continue with Apple** or **Continue with GitHub** on the first page, or **Sign in** in the top bar, which asks which one.
 
-The first time you sign in, Octomerge creates your account: you choose your **handle**, then set up your workspace, and on octomerge.dev you choose a plan, which agents need to run ([Signing up](/#signing-up)). An installation with other ways to sign in, such as a company's own sign-in, lists them beside these.
+The first time you sign in, Octomerge creates your account: you choose your **handle**, then set up your workspace ([Signing up](/#signing-up)). On octomerge.dev you start on the [Free plan](/#plans). An installation with other ways to sign in, such as a company's own sign-in, lists them beside these.
 
 auth.octomerge.dev keeps you signed in for seven days, so other apps that sign in with it don't ask again in that browser.
 
@@ -13,38 +13,62 @@ Octomerge keeps a browser signed in while you use it: after 30 days without use,
 
 ## Confirming it's you
 
-Because a browser stays signed in while you use it, Octomerge asks you to sign in again before the riskiest actions when you last signed in more than 2 hours ago:
+A browser stays signed in while you use it, so before a new key, computer or person gets into your account, Octomerge asks you to confirm it's you:
 
-- showing a secret's value: in **Settings → Secrets & variables**, a project's environment variables, and a model connection's saved headers;
-- creating credentials: API keys, worker enrollment tokens, and a team's API keys and webhooks;
-- approving a sign-in (`otti`, a worker, a browser, Otti Desktop, Otti Connect or the iPhone app) or an app's access over MCP;
+- showing a secret's value, or making it a plain variable: in **Settings → Secrets & variables** and a project's environment variables; and showing a model connection's saved headers;
+- creating API keys, worker enrollment tokens, and a team's API keys and webhooks;
+- approving a sign-in (the command line, a worker, a browser, the desktop app, Octomerge Connect or the iPhone app) or an app's access over MCP;
+- inviting someone to a team, making a member an admin, and giving [prompt access](/platform/teams#prompt-access);
+- adding a model connection or an MCP server, and giving one another address, key or token;
+- adding or removing a [passkey](#passkeys), and connecting another way to sign in;
 - deleting your account.
 
-**Confirm it's you** offers the ways your account signs in: Google, Apple or GitHub. You sign in there again and come back to the same page, which finishes what you started where it can, such as showing the value or opening the new API key. The new sign-in counts for 2 hours. In the iPhone app, the app's sign-in sheet opens and closes by itself.
+**Confirm it's you** opens where you are. Use your [passkey](#passkeys), or type the 6-digit code Octomerge sends to your account's email address, and what you were doing goes on. It then counts for 2 hours in that browser tab. A reload and another tab ask again, also a tab that an agent opens in your browser. The email says what the code is for. It works for 10 minutes; never type it into a chat or give it to an agent.
 
-If that browser is still signed in at Google or GitHub, they may let you through without asking for your password. Signing in again still proves that this browser can sign in as you there, which a copy of Octomerge's own sign-in cookie can't.
+A new account isn't asked on its first day, except about passkeys and ways to sign in, nor when it connects its first computer. Once it has a passkey, it's asked like any other.
 
-`otti`, API keys and agents aren't asked to sign in again. What gives lasting access to your account waits for you instead ([below](#requests-that-wait-for-you)). Adding a sign-in method has its own check at auth.octomerge.dev ([below](#one-account-several-ways-to-sign-in)).
+Being signed in at Google, Apple or GitHub doesn't confirm it: a browser that is still signed in there would pass with a click. An installation with a sign-in of its own, such as a company's, asks you to sign in there again instead of sending a code, and that counts for 2 hours in that browser, or for 10 minutes once you have a passkey.
+
+The command line, API keys and agents aren't asked. What gives lasting access to your account waits for you instead ([below](#requests-that-wait-for-you)).
+
+## Passkeys
+
+A passkey is Face ID, a fingerprint, Windows Hello or a security key that confirms it's you. Add one in **Settings → Passkeys**, in a browser. From then on only a passkey confirms it, and codes by email no longer do. Add a second one if the first stays on one device, which its entry says; a passkey in iCloud, Google or a password manager comes with you to your other devices.
+
+- **On the web,** your browser asks for it.
+- **In the iPhone app,** the app's sign-in sheet opens, asks for it and closes by itself.
+- **In the desktop app,** a request opens in your browser. Without a passkey you type the code in the app.
+- **In a terminal,** the command prints the request's address and waits while you approve it in Octomerge.
+
+Octomerge emails you when a passkey is added or removed. Passkeys confirm it's you and don't sign you in: you still sign in with Google, Apple or GitHub.
+
+### If you lose your passkey
+
+Look for it in iCloud, Google or your password manager first. If it's gone, choose **I lost my passkey** in **Settings → Passkeys** or where Octomerge asks for it, and type the code sent to your email. All passkeys of your account are removed 24 hours later, and a code by email confirms it's you again.
+
+You hear of it at once, by email, on your phone and on every page of Octomerge. If it wasn't you, choose **Keep them**, then sign out all devices in **Settings → Sign-in sessions**.
 
 ## Requests that wait for you
 
-An agent, an API key or `otti` can't create lasting access to your account by itself, so that nobody who gets an agent or a computer of yours to do something keeps a way in. These requests wait until you approve them:
+An agent, an API key or the command line can't create lasting access to your account by itself, so that nobody who gets an agent or a computer of yours to do something keeps a way in or reads along later. These requests wait until you approve them:
 
 - a new API key;
 - the sign-in of a computer, a browser or an app;
 - a team's API key or webhook;
 - an invitation to a team, and making a member an admin;
-- giving [prompt access](/platform/teams#prompt-access) with `otti` or an API key (an agent can't give it at all);
-- sharing a chat, a branch or a project, and publishing a chat. An agent shares its own chat by itself.
+- giving [prompt access](/platform/teams#prompt-access) from the command line or with an API key (an agent can't give it at all);
+- a new model connection or MCP server, another address, key or token for one, and one that was off and is turned on, because your later chats go there. Choosing among the ones you have doesn't wait;
+- sharing a chat, a branch or a project, and publishing a chat. An agent shares its own chat by itself. It waits for you too while someone else can [prompt](/platform/teams#prompt-access) one of your chats, and later on where they could have had a hand in that chat. Nothing waits, and nothing changes, when the people it shares the chat with read it already, for example because you share its project with their team.
 
 You hear of a request at once: as a notification on your phone, if you use the iPhone app, and as a line at the top of every page in Octomerge. Without a phone that takes notifications, an email follows after a minute.
 
-**Review** opens the request. It says what is asked and what it allows, which chat asks, on which computer and after whose message, and who else can prompt there. **Approve** sends a code to your email; type it there, and exactly this request is approved. **Deny** needs no code.
+**Review** opens the request. It says what is asked and what it allows, which chat asks, on which computer and after whose message, and who else can prompt your chats. **Approve** asks for your [passkey](#passkeys), or for the code it sends to your email, and approves exactly this request. **Deny** asks for nothing.
 
 - **What you approve counts once,** for the same request of the same chat, within an hour. Asking for another key waits again.
-- **An agent** goes on with other work or waits, and hears your decision by itself. **`otti`** waits in the terminal and goes on once you approve. An older version prints where to approve, and you run the command again afterwards.
+- **An agent** goes on with other work or waits, and hears your decision by itself. **The command line** waits in the terminal and goes on once you approve. An older version prints where to approve, and you run the command again afterwards.
 - **A computer's sign-in** is approved by your decision, as on its approval page. Its code works for 10 minutes. Other requests wait for a day.
 - **The code** works for 10 minutes and only for the request its email names. Never type it into a chat: no agent needs it.
+- **Each request** is confirmed on its own, also when you confirmed it's you a minute ago.
 
 Reading your projects, chats and settings doesn't wait, and neither does taking access away. An installation with a sign-in of its own, such as a company's, asks you to sign in again instead of sending a code.
 
@@ -57,7 +81,7 @@ Apple asks whether to share your email address or to **Hide My Email**. With Hid
 You can add Google, Apple or GitHub to your account, and then sign in with any of them into the same account:
 
 1. Open **Settings → Sign-in methods** (or **Sign-in methods** beside your name in **Settings**). It shows which of Google, Apple and GitHub your account signs in with.
-2. Choose **Connect** beside the method to add. If you last signed in more than ten minutes ago, auth.octomerge.dev, Octomerge's sign-in, first asks you to confirm it's you with a method you already have.
+2. Choose **Connect** beside the method to add, and confirm it's you. If you last signed in more than ten minutes ago, auth.octomerge.dev, Octomerge's sign-in, then has you sign in with a method you already have.
 3. Sign in with the method you're adding. You come back to **Sign-in methods**, which shows it connected.
 
 A method can be added only if it hasn't signed in to Octomerge before: a Google, Apple or GitHub account that is already its own account can't be added to another one, and **Sign-in methods** says so. If you made that other account by mistake and don't need it, [delete it](#deleting-your-account) first, then connect its method to the account you use. Methods you add stay; you can't remove them yourself yet.
@@ -82,7 +106,9 @@ Signing in with GitHub only identifies you: it gives Octomerge no access to your
 
 ## Signing out
 
-**Log out** (in the menu under your name in the sidebar, on a phone in its **More** tab, and in **Settings → Sign-in sessions**) also ends your sign-in at auth.octomerge.dev in that browser, so the next sign-in goes to Google, Apple or GitHub again. **Sign out all devices** does the same and also ends your Octomerge sessions in every other browser. Neither touches your `otti` credentials or API keys, nor your sign-in at Google, Apple or GitHub itself.
+**Log out** (under **More** in the sidebar, and in **Settings → Sign-in sessions**) also ends your sign-in at auth.octomerge.dev in that browser, so the next sign-in goes to Google, Apple or GitHub again. **Sign out all devices** does the same and also ends your Octomerge sessions in every other browser. Neither touches the devices and API keys under **Settings → CLI & API**, nor your sign-in at Google, Apple or GitHub itself.
+
+A shell, a browser tab or a computer's screen that is still open in a browser you signed out takes no more input within half a minute and shows nothing new. The same happens when you revoke or narrow the sign-in or API key it uses under **Settings → CLI & API**. The shell itself keeps running on its machine, and you can open it again. When you revoke the sign-in of a connected browser, what its Chrome loads through a port forward ends in the same time.
 
 ## Deleting your account
 
@@ -90,13 +116,13 @@ Signing in with GitHub only identifies you: it gives Octomerge no access to your
 
 - your projects, with their branches, chats, files and history at Octomerge (your repositories at GitHub and other Git hosts aren't touched);
 - your chats without a project; running agents are stopped first;
-- your workspace's files, instructions and skills, secrets, model connections, MCP servers, the enrollments of your workers and browsers, and your `otti` devices and API keys;
+- your workspace's files, instructions and skills, secrets, model connections, MCP servers, the enrollments of your workers and browsers, and your signed-in devices and API keys;
 - the files Octomerge keeps on your connected workers and remotes, such as checkouts with changes you haven't pushed. A machine that is offline keeps its files: connect it first if they should go too;
 - your teams: a team only you are in is deleted, a team whose only admin you are gets its longest-standing other member as admin, and you leave the others.
 
 Your [Open LLM Router](/platform/open-llm-router) account, if you have one, isn't deleted: Open LLM Router is a separate service with its own account.
 
-Choose **Delete account…** and type your handle to confirm; if you last signed in more than 2 hours ago, you confirm it's you first, as described above. Deleting many projects can take a minute; the page shows what it is doing. If it stops before it's done (you close the page, or something fails), what was deleted stays deleted and your account stays: delete it again to finish.
+Choose **Delete account…** and type your handle to confirm; you confirm it's you first, as described above. If you signed in more than a week ago, Octomerge has you sign in again before that. Deleting many projects can take a minute; the page shows what it is doing. If it stops before it's done (you close the page, or something fails), what was deleted stays deleted and your account stays: delete it again to finish.
 
 Afterwards you're signed out, and auth.octomerge.dev forgets your sign-in, with every method you linked: each Google, Apple or GitHub account you used can sign up again or be added to another Octomerge account. If a machine kept its files, the page names it.
 
@@ -107,4 +133,4 @@ Four things stop a deletion until you change them:
 - **Projects of [a team's own](/platform/team-workers), for a team only you are in.** Delete them on the team's **Workers** tab first.
 - **Being the installation's only administrator.** Another account has to become an administrator first.
 
-Deleting needs a browser signed in to the account, with a sign-in from the last 2 hours: `otti`, API keys and agents can't delete it.
+Deleting needs a browser signed in to the account, and you confirm it's you there: the command line, API keys and agents can't delete it.

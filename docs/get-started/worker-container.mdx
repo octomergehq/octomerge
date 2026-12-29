@@ -209,7 +209,7 @@ A container usually can't run Docker itself, and the worker image has no Docker:
 
 ## The life vest
 
-The worker's [life vest](/get-started/add-worker#the-life-vest) resumes the worker when a signal stops it, even a `kill -STOP -1` that an agent's command sends to every process in the container, and starts the worker again when it exits or hangs, without a restart of the container. The restart policy still starts the container again when it exits, for example after the out-of-memory killer ended it.
+The worker's [life vest](/get-started/add-worker#the-life-vest) resumes the worker when a signal stops it, even a `kill -STOP -1` that an agent's command sends to every process in the container, and starts the worker again when it exits or hangs, without a restart of the container. The restart policy still starts the container again when it exits, for example after the out-of-memory killer ended it. When the container has a memory limit, the worker ends the agent's command that uses the most before the limit is reached ([A worker whose memory runs out](/get-started/add-worker#a-worker-whose-memory-runs-out)); past it, the kernel may end the container with everything in it.
 
 ## Updates
 
