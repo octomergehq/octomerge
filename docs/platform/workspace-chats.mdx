@@ -560,7 +560,7 @@ While the agent waits for its model to respond, the **Working** line also says s
 
 A point where the chat branches (‹ 1/2 ›) and a call without a result always show as their own row, so a folded line never hides them. One divider closes each turn: it names the model and effort the agent ran on, as the chat input's model chip shows them, and the worker it ran on, then when the turn ended and how long it took. Point at the model for its provider and model ID. A sub-agent's start row in the transcript names its model the same way, with the effort's name (**GPT Astra 6 · High**), and a chat shared with you shows the display names its owner gave the models, without the workers it ran on ([Teams](/platform/teams#reading-a-shared-session)).
 
-The tool call, its result and each message have a menu (**⋮**) with **Continue from here** (on a result, **Continue from this result**), **Fork chat from here** and **Copy reference**; your messages also have **Edit message**, and messages have **Pin message** ([Pin a message](#pin-a-message)) and **Copy message**. On a desktop the menu appears when you point at the message. **Copy reference** copies the link to that place in the chat, which opens the chat there. Paste it into a chat to point your agent at it: `otti conversation inspect-node` reads the message from the link alone.
+The tool call, its result and each message have a menu (**⋮**) with **Continue from here** (on a result, **Continue from this result**), **Fork chat from here** and **Copy reference**; your messages also have **Edit message**, and messages have **Pin message** ([Pin a message](#pin-a-message)) and **Copy message**. Each menu ends with **Delete** ([Delete a message](#delete-a-message)). On a desktop the menu appears when you point at the message. **Copy reference** copies the link to that place in the chat, which opens the chat there. Paste it into a chat to point your agent at it: `otti conversation inspect-node` reads the message from the link alone.
 
 On a wide screen, a vertically centered rail hugs the left edge of the chat pane, with evenly spaced marks for messages, final answers and questions (amber when outside the view). Every message visible above the composer has a darker mark; only the current mark is taller. The marks gently widen around the pointer, with a message preview beside the hovered mark. Expanding tool output does not stretch or move the marks; long outlines scroll within the rail. Point at a mark to preview the message and select it to jump there. The destination briefly pulses to show which message you selected (unless you prefer reduced motion). **Alt+↑** and **Alt+↓**, outside editable fields, step through the same marks on any screen.
 
@@ -1036,6 +1036,47 @@ you back to the live chat. The new version of a message you edit isn't pinned. A
 fork starts with the pins of the messages it copied. An
 [archived](/platform/archiving) chat keeps its pins; unarchive it to change
 them. A chat holds up to 100 pinned messages.
+
+## Delete a message
+
+You can delete any message of a chat for good: one you sent to the wrong chat, an
+answer you don't want the agent to go on from, or a failure's card. Choose
+**Delete message…** in its menu (**⋮**) and confirm. What you
+[left behind](#continue-from-an-earlier-step) on another branch of the chat can
+go too.
+
+Octomerge deletes what you chose, with what can't stand without it:
+
+| In the menu of | Goes |
+| --- | --- |
+| Your message, a teammate's or another agent's | The message. The answer to it stays |
+| The agent's message | The message, with the tool calls the agent made in it and their results, and a question it asked there with your answer |
+| Your answer to a question | With **Delete answer…**, the answer: the question stays, and doesn't ask again. With **Delete question and answer…**, both |
+| A question or a request for environment values that waits for you | The question or request |
+| A card, such as **Model provider usage limit reached**, or a notice | The card or notice |
+| A tool call, once you expand it | The call, with its result |
+| The line that folds tool calls, such as **Worked for 2m 10s** | Every tool call under it. On a phone, expand the line first |
+
+The agent no longer reads what you deleted: its next answer starts from the chat
+as it is now. If its context was
+[compacted](#what-the-agent’s-context-holds) after the message, the summary it
+goes on from stays as it is and may still mention the message, and the summary
+itself can't be deleted.
+
+A deleted message can't be restored ([Deleted data and
+backups](/platform/persistence#deleted-data-and-backups)). These stay: the files
+attached to it or that its tools wrote, on the worker; forks of the chat that
+already have it; and what the agent wrote about it in other messages.
+
+While the agent works, select **Stop** first. In an
+[archived](/platform/archiving) chat, and in one that [one of your
+agents](/platform/your-agents#one-session-per-chat) runs in its own session,
+nothing can be deleted.
+
+A teammate with [prompt access](/platform/teams#prompt-access) can delete
+messages too, yours included. The chat then says in the message's place who
+deleted it, such as **Priya Shah deleted a message**, and only you can delete
+that line.
 
 ## Long chats {#long-conversations}
 
