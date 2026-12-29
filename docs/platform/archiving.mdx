@@ -116,7 +116,7 @@ otti get sessions --archived                  # WHY says by-you, for-you or the 
 | Its claims | Released. |
 | Its shares with teams | Kept: team members keep reading its chats. |
 | Its name | Reserved: no new branch can take it while it is archived. |
-| Your workspace limits | The files only it holds no longer count toward them (200,000 files, 1,000,000 on the Pro plan), nor toward the [storage](/platform/usage#storage) your workspace shares with your chats (10 GiB, 50 GiB on the Pro plan); a file another branch also holds still counts, once. They count toward your archive quota instead: 50 GiB, 250 GiB on the Pro plan, which counts what only archived branches keep, each file once. |
+| Your [workspace limits](/platform/usage#workspace-and-limits) | The files only it holds no longer count toward them, nor toward the [storage](/platform/usage#storage) your workspace shares with your chats. A file another branch also holds still counts, once. They count toward your [archive quota](/platform/usage#archive) instead, which counts what only archived branches keep, each file once. |
 
 The archive keeps the branch's files and commits as Octomerge last synchronized them from your workers. It doesn't wait for your workers, so it takes seconds. A worker synchronizes a change, a commit included, within seconds of making it; to be sure a change made a moment ago is included, synchronize first ([`otti workspace sync`](/cli/otti#workspace-status-and-synchronization)). Whatever a worker changed in the branch and hasn't synchronized is lost when it deletes the checkout: right away for a connected worker, when it reconnects for an offline one. The preview names the offline workers.
 
