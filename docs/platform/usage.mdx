@@ -16,7 +16,7 @@ Open **Usage** to inspect token consumption and estimated costs across your chat
 - **Token and effort breakdowns**: breaks usage down into cached input, uncached input, cache write and output tokens — with prompt-cache hit rate and estimated cache savings — plus reasoning effort (`low`, `medium`, `high`, `xhigh`, `max`).
 - **Model, Project and Day tabs**: inspect per-model, per-project and daily totals; select a model row to open its detail view and jump straight to its rate settings.
 
-Steps count every request to a model: the agents' steps, and the requests that write the summary when a chat's context is compacted ([long chats](/platform/workspace-chats#long-conversations)). Historical usage survives deleting a chat so past totals remain accurate.
+Steps count every request to a model: the agents' steps, and the requests that write the summary when a chat's context is compacted ([long chats](/platform/workspace-chats#long-conversations)). When an agent researches a question on the web, the chat's own model reads the pages, on the chat's own connection, and each research counts as one step with all its tokens. Historical usage survives deleting a chat so past totals remain accurate.
 
 ### Model cost parameters and presets
 
