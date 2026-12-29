@@ -5,7 +5,7 @@ description: "Sign in with Google, Apple or GitHub, add another way to sign in t
 
 On octomerge.dev you sign in with **Google**, **Apple** or **GitHub**, through Octomerge's sign-in service, auth.octomerge.dev. The three are equal: each only tells Octomerge who you are. Choose **Continue with Google**, **Continue with Apple** or **Continue with GitHub** on the first page, or **Sign in** in the top bar, which asks which one.
 
-The first time you sign in, Octomerge creates your account: you choose your **handle**, then set up your workspace, and on octomerge.dev you choose a plan, which agents need to run ([Signing up](/#signing-up)). An installation with other ways to sign in, such as a company's own sign-in, lists them beside these.
+The first time you sign in, Octomerge creates your account: you choose your **handle**, then set up your workspace ([Signing up](/#signing-up)). On octomerge.dev you start on the [Free plan](/#plans), without a card. An installation with other ways to sign in, such as a company's own sign-in, lists them beside these.
 
 auth.octomerge.dev keeps you signed in for seven days, so other apps that sign in with it don't ask again in that browser.
 
@@ -82,7 +82,9 @@ Signing in with GitHub only identifies you: it gives Octomerge no access to your
 
 ## Signing out
 
-**Log out** (in the menu under your name in the sidebar, on a phone in its **More** tab, and in **Settings → Sign-in sessions**) also ends your sign-in at auth.octomerge.dev in that browser, so the next sign-in goes to Google, Apple or GitHub again. **Sign out all devices** does the same and also ends your Octomerge sessions in every other browser. Neither touches your `otti` credentials or API keys, nor your sign-in at Google, Apple or GitHub itself.
+**Log out** (under **More** in the sidebar, and in **Settings → Sign-in sessions**) also ends your sign-in at auth.octomerge.dev in that browser, so the next sign-in goes to Google, Apple or GitHub again. **Sign out all devices** does the same and also ends your Octomerge sessions in every other browser. Neither touches your `otti` credentials or API keys, nor your sign-in at Google, Apple or GitHub itself.
+
+A shell, a browser tab or a computer's screen that is still open in a browser you signed out takes no more input within half a minute and shows nothing new. The same happens when you revoke or narrow the sign-in or API key it uses under **Settings → CLI & API**. The shell itself keeps running on its machine, and you can open it again. When you revoke the sign-in of a connected browser, what its Chrome loads through a port forward ends in the same time.
 
 ## Deleting your account
 
