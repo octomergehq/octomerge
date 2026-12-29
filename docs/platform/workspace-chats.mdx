@@ -706,10 +706,10 @@ history on Octomerge.
   other, are a conflict.
 - **Submodules** are not synchronized: run `git submodule update --init` in
   the checkout on the worker that needs them.
-- **Large files:** a file may hold up to 128 MiB, and the synchronized
-  workspace up to 200,000 files (1,000,000 on the Pro plan) and what your
-  plan's [storage](/platform/usage#storage) leaves it: 10 GiB for your
-  workspace and chats, 50 GiB on the Pro plan. A tracked file larger
+- **Large files:** a file may hold up to 128 MiB. How many files the
+  synchronized workspace holds, and in how much
+  [storage](/platform/usage#storage), depends on
+  [your plan](/platform/usage#workspace-and-limits). A tracked file larger
   than 128 MiB (Git LFS content can be) is not synchronized: each worker gets
   it from its own checkout's Git. Git LFS content up to 128 MiB synchronizes
   like any other file between workers that have git-lfs. On a worker without
@@ -739,9 +739,9 @@ A worker stops synchronizing, and asks for a review, when:
   a link, or a file one worker deleted while the other changed it, the worker
   keeps its own version. A worker joining with files of its own that differ
   from the synchronized ones stops the same way, so neither version is lost.
-- **No room.** The synchronized workspace would pass its limits: 200,000
-  files (1,000,000 on the Pro plan), or the [storage](/platform/usage#storage)
-  it shares with your chats (10 GiB, 50 GiB on the Pro plan).
+- **No room.** The synchronized workspace would pass your plan's limits: its
+  [number of files](/platform/usage#workspace-and-limits), or the
+  [storage](/platform/usage#storage) it shares with your chats.
 
 Octomerge then opens a remediation chat on that worker, named for the cause:
 **Large Diff Remediation**, **Unsafe File Remediation** or **Workspace Conflict
@@ -821,10 +821,9 @@ machine that has the name now.
 
 Your synchronized workspace holds at most your plan's limits across all its
 project checkouts and account files, each file counted once however many
-checkouts hold it: 200,000 files (1,000,000 on the Pro
-plan), and what your plan's [storage](/platform/usage#storage) leaves it, the
-storage your workspace and your chats share: 10 GiB, 50 GiB on the Pro
-plan. `otti workspace status` shows what it holds against yours. A change that would take it past either is refused, and says how much
+checkouts hold it: a [number of files](/platform/usage#workspace-and-limits),
+and the [storage](/platform/usage#storage) that your chats leave it.
+`otti workspace status` shows what it holds against yours. A change that would take it past either is refused, and says how much
 the workspace would hold: a new branch or project fails with that reason (in
 the sidebar, on the new project's notice, and on the message in New Chat's
 queue that was to create it, a launch link's included), and a worker that
