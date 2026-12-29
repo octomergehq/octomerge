@@ -175,7 +175,7 @@ If a check fails (for example because your model provider is down), Beam's idle 
 
 1. **A Beam API token.** In Beam's dashboard, create a workspace API token.
 2. **An account secret.** In Octomerge, open **Settings → Secrets** and add the token as `BEAM_TOKEN` ([Secrets](/platform/shell-environment#secrets)). Every agent of your account can use it in its commands; agents never see secret values in chat.
-3. **The skill.** Open **Skills** from the menu under your name in the sidebar (on a phone, the sidebar's **More** tab), choose **New skill**, name it `beam-keepalive`, and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
+3. **The skill.** Open **Skills** under **More** in the sidebar, choose **New skill**, name it `beam-keepalive`, and replace its `SKILL.md` with the text below ([Create a skill](/platform/agent-instructions-and-skills#create-a-skill)).
 4. **The chat.** Start a chat with **No project**, select your Beam worker in the composer's worker menu, and send:
 
    > Use the beam-keepalive skill to keep this worker (beam-1) alive while it's in use, and stop it when it's idle.
@@ -292,10 +292,10 @@ not change the worker's setup.
 
 ## Delete it
 
-While the VM still runs, remove the worker with **Shut down or remove…** in its settings under **Settings → Workers** (**Remove it**), or `otti account workers remove beam-1 --keep-files`: it publishes what it hasn't published yet, stops, leaves your lists and loses its sign-in (listed under **Settings → CLI & API → Authorized devices** as **Only beam-1**). Then delete the VM with `beam vm rm beam-1` (or from Beam's dashboard), which deletes its root disk; remove any saved snapshots separately with `beam vm snapshot rm`. Removed while the VM is stopped, the worker can't publish anything first. Then, in Octomerge and Beam:
-
-- stop or delete its keep-alive chat;
-- revoke the Beam API key in Beam's dashboard once no worker VM needs it.
+1. **Start the VM** if it is stopped or paused, and wait until **Settings → Workers** shows the worker as connected. Removed while it isn't, the worker can't publish anything first.
+2. **Remove the worker** with **Shut down or remove…** in its settings there (**Remove it**), or `otti account workers remove beam-1`. It publishes what it hasn't published yet, stops, deletes its files, leaves your lists and loses its sign-in (listed under **Settings → CLI & API → Authorized devices** as **Only beam-1**). When it can't publish everything, it changes nothing and says what is missing.
+3. **Delete the VM** once the worker is removed, with `beam vm rm beam-1` (or from Beam's dashboard), which deletes its root disk. Remove any saved snapshots separately with `beam vm snapshot rm`.
+4. **Clean up:** stop or delete the worker's keep-alive chat, and revoke the Beam API key in Beam's dashboard once no worker VM needs it.
 
 ## If something goes wrong
 
