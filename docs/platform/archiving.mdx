@@ -5,7 +5,7 @@ description: "Put work away and keep it: an archived chat leaves your list and t
 
 Archive a chat you are done with to take it off your list, keep everything in it and have it back whenever you want. Archive a branch you no longer work on to also take it off your workers and out of your workspace limits without deleting it. Unarchive either when you need it again: it comes back as it was.
 
-**Archived** (`/archived`), in the menu under your name in the sidebar (on a phone, the sidebar's **More** tab), lists what you archived, under **Chats**, **Branches** and **Projects**.
+**Archived** (`/archived`), under **More** in the sidebar, lists what you archived, under **Chats**, **Branches** and **Projects**.
 
 ## Archive a chat {#archive-a-session}
 
@@ -32,7 +32,7 @@ Unarchiving brings it all back. The chat returns to its place in your list by it
 
 - **The chat's menu** (**⋯** on its row in the sidebar, and in the chat's top bar): **Archive chat**, after **Mark as unread**, on your own chats (a sub-agent archives with the chat that started it). Its key is **E**, which also archives the chat the keyboard is on in the list.
 - **All chats** or a project's **Chats** page: check chats and select **Archive** in the bar at the bottom.
-- **Archived** suggests the chats that are done and haven't been touched for 14 days: **Review…** lists them all checked, so that one click archives them after a look. Nothing is archived by itself.
+- **Archived** suggests the chats that are done and haven't been touched for 14 days: **Review** lists them all checked, so that one click archives them after a look. Nothing is archived by itself.
 
 A chat that is idle, done or asking you something is archived at once, and the message at the bottom of the screen offers **Undo** and **Show in Archived**. When it was the last live chat of a branch that is merged (its pull request merged, or its work is in the project's primary branch), the message offers **Archive branch…** instead, to put the branch away too. When a team reads the chat, the message says **Archived for you**, names the teams that still list it, frozen, and offers **Also archive for Acme**, which archives it for that team too ([Archiving with teams](#archiving-with-teams)).
 
@@ -44,7 +44,7 @@ An archived chat's page shows **Archived** beside its name and, where you would 
 
 A chat on an archived branch can't be live: unarchiving it while its branch is archived asks to unarchive both (**Unarchive branch and chat**). Archiving a branch leaves a chat archived on its own as it is, and unarchiving the branch doesn't bring it back.
 
-### With otti
+### From the command line {#with-otti}
 
 ```bash
 otti archive session 7f3c2a91                 # archive it, with its sub-agents
@@ -89,7 +89,7 @@ a teammate for themselves, changes only that place.
 under **Archived for you** (what you put away) and **Archived for Acme** (what the team put away), each with
 **Unarchive for me**. It suggests what to tidy up, never by itself: your own chats a team archived ("Acme archived
 3 of your chats. Archive them for you too?") and the chats in your list whose owners archived them ("8 chats
-in your list were archived by their owners. Archive them for you too?"), each with **Review…**.
+in your list were archived by their owners. Archive them for you too?"), each with **Review**.
 
 ```bash
 otti archive session 7f3c2a91                 # a teammate's session: archived for you only
@@ -116,7 +116,7 @@ otti get sessions --archived                  # WHY says by-you, for-you or the 
 | Its claims | Released. |
 | Its shares with teams | Kept: team members keep reading its chats. |
 | Its name | Reserved: no new branch can take it while it is archived. |
-| Your workspace limits | The files only it holds no longer count toward them (200,000 files, 1,000,000 on the Pro plan), nor toward the [storage](/platform/usage#storage) your workspace shares with your chats (10 GiB, 50 GiB on the Pro plan); a file another branch also holds still counts, once. They count toward your archive quota instead: 50 GiB, 250 GiB on the Pro plan, which counts what only archived branches keep, each file once. |
+| Your [workspace limits](/platform/usage#workspace-and-limits) | The files only it holds no longer count toward them, nor toward the [storage](/platform/usage#storage) your workspace shares with your chats. A file another branch also holds still counts, once. They count toward your [archive quota](/platform/usage#archive) instead, which counts what only archived branches keep, each file once. |
 
 The archive keeps the branch's files and commits as Octomerge last synchronized them from your workers. It doesn't wait for your workers, so it takes seconds. A worker synchronizes a change, a commit included, within seconds of making it; to be sure a change made a moment ago is included, synchronize first ([`otti workspace sync`](/cli/otti#workspace-status-and-synchronization)). Whatever a worker changed in the branch and hasn't synchronized is lost when it deletes the checkout: right away for a connected worker, when it reconnects for an offline one. The preview names the offline workers.
 
@@ -130,7 +130,7 @@ The project's primary branch is archived only with its project.
 
 Every page of an archived branch says so under its header, with **Unarchive**. The project's Branches page lists its archived branches under **Archived**, with when they were archived, **Unarchive** and delete; **Archived**'s **Branches** and **Projects** tabs (`/archived`, also from **All archived work…**) list the archived work of all your projects, and **Branches** suggests branches you might archive: merged ones first, then idle ones, with their pull request and the commits they have that aren't in the primary branch.
 
-### Archive and unarchive a branch with otti
+### Archive and unarchive a branch from the command line {#archive-and-unarchive-a-branch-with-otti}
 
 Preview what archiving would do, then archive:
 

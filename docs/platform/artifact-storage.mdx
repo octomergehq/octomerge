@@ -22,7 +22,7 @@ Deleting a chat deletes its artifacts folder on every worker and [remote](/get-s
 
 - **Links to its files stop working**, also in a fork of the chat and in other chats that link them, unless Octomerge has a copy. It keeps the PDFs, text files and pictures that the fork's or the other chat's own model received: those still open there, a picture as the model received it. Its file cache keeps files of chats you share with a team ([Files of a shared chat](/platform/teams#files-of-a-shared-session)).
 - **Files outside the folder stay**: in a branch's checkout, in your home directory or wherever else the agent saved them.
-- **Some folders stay where they are.** A worker you removed without **Also delete its files**, or one that never connects again, keeps them, and so does a worker that is offline when you delete your account. `otti-worker`'s log names what it couldn't delete, such as files a container wrote as root, and folders that belong to no chat of yours, which it leaves alone.
+- **Some folders stay where they are.** A worker you removed without **Also delete its files**, or one that never connects again, keeps them, and so does a worker that is offline when you delete your account. The worker's log names what it couldn't delete, such as files a container wrote as root, and folders that belong to no chat of yours, which it leaves alone.
 
 ## Uploading
 
@@ -38,7 +38,7 @@ After **Cancel upload**, nothing is sent, and your text and files stay in the me
 
 ## Browser transfers
 
-Completed `otti-browser` downloads stream to the selected worker; file uploads stream to the browser from the approved workbench or the chat's artifacts folder. There is no total transfer-size ceiling. Preview and model-reading budgets still apply separately.
+Completed browser downloads stream to the selected worker; file uploads stream to the browser from the approved workbench or the chat's artifacts folder. There is no total transfer-size ceiling. Preview and model-reading budgets still apply separately.
 
 Long downloads, upload staging and exports run as background transfers of the chat. Small transfers may finish within the initial tool call; otherwise the agent receives an operation handle and can continue working. Use `transfer_poll` to check the same operation and obtain its result, or `transfer_cancel` to stop it while retaining acknowledged partial bytes. Completion or failure notifies the chat. To resume a failed or cancelled transfer, the agent can call `transfer_poll` with the original `operationId` and `resume: true`; retained offsets and the original inputs are reused.
 
@@ -56,7 +56,7 @@ The human-readable process list includes active transfers. Use `transfer list` f
 
 Chat shows the filename, source and destination, acknowledged bytes, rate and estimated remaining time. Progress is restored after reloading the page. Cancellation is also available on a running transfer in chat. Progress counts bytes acknowledged by the destination, not merely sent bytes; checksum verification and publication can still take time after all bytes arrive.
 
-Update both `otti-browser` and `otti-worker` for larger negotiated download chunks. New clients support up to 8 MiB per chunk; existing clients retain their 2 MiB or 512 KiB limits. Chunk size is a bounded transport setting, not a file-size limit or a guarantee of transfer speed.
+Update both the browser and the worker for larger negotiated download chunks. New clients support up to 8 MiB per chunk; existing clients retain their 2 MiB or 512 KiB limits. Chunk size is a bounded transport setting, not a file-size limit or a guarantee of transfer speed.
 
 A connection interruption can resume staging while its original browser runtime and upload target remain valid. After a browser restart or expired staging, the old upload is refused: inspect the page again and explicitly authorize a new upload. Octomerge never silently retargets the old upload or automatically replays a website submission. Already-attached backing files are retained when the browser client disconnects; orphan staging may require user-managed cleanup.
 
