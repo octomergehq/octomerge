@@ -679,9 +679,10 @@ history on Octomerge.
 - **What is synchronized:** every file, except what a `.gitignore` excludes,
   the platform's own folders at the workspace root (the artifacts folder among
   them), and each checkout's own Git data (its `.git` and its submodules). To
-  keep a file on one worker without changing the project, add it to Git's own
-  list there, the file that `git rev-parse --git-path info/exclude` names in
-  the checkout. It counts for all of the project's branches on that worker.
+  keep a file on one worker without changing the project, name it in Git's own
+  list in the checkout there, for example with
+  `echo .env >> "$(git rev-parse --git-path info/exclude)"`. The list counts
+  for all of the project's branches on that worker.
   Empty directories are not synchronized. Files a checkout's Git tracks are
   synchronized even inside an ignored directory. A repository you clone into
   the workspace synchronizes like any other files, its `.git` included.
