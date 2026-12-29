@@ -86,24 +86,39 @@
       {
         "tab": "Guides",
         "icon": "map",
-        "directory": "card",
-        "groups": [
-          {
-            "group": "Guides",
-            "root": "guides/index",
-            "pages": [
-              "guides/hetzner-vps-worker",
-              "guides/existing-machine-worker",
-              "guides/beam-cloud-worker",
-              "guides/boat-dev-worker",
-              "guides/gcp-worker"
-            ]
-          }
-        ]
+        "href": "https://octomerge.dev/blog/guides"
       }
     ]
   },
   "redirects": [
+    {
+      "source": "/guides",
+      "destination": "https://octomerge.dev/blog/guides"
+    },
+    {
+      "source": "/guides/index",
+      "destination": "https://octomerge.dev/blog/guides"
+    },
+    {
+      "source": "/guides/hetzner-vps-worker",
+      "destination": "https://octomerge.dev/blog/guides/hetzner-vps-worker"
+    },
+    {
+      "source": "/guides/existing-machine-worker",
+      "destination": "https://octomerge.dev/blog/guides/existing-machine-worker"
+    },
+    {
+      "source": "/guides/beam-cloud-worker",
+      "destination": "https://octomerge.dev/blog/guides/beam-cloud-worker"
+    },
+    {
+      "source": "/guides/boat-dev-worker",
+      "destination": "https://octomerge.dev/blog/guides/boat-dev-worker"
+    },
+    {
+      "source": "/guides/gcp-worker",
+      "destination": "https://octomerge.dev/blog/guides/gcp-worker"
+    },
     {
       "source": "/cli/r5dctl",
       "destination": "/cli/otti"
