@@ -18,7 +18,7 @@ You do not need Xcode, an Apple Developer account, or a prebuilt macOS image on 
 
 ## Set up a VM automatically
 
-In [Otti Desktop](/get-started/desktop#a-macos-vm-for-your-agents) on a Mac with Apple silicon, **Set Up a macOS VM…** does all of this in a window, and approves the worker's sign-in for you. From a terminal, `otti-macos-vm setup` does everything below without anyone at the VM's screen: it creates the VM, makes an administrator account that logs in by itself, installs the tools and starts a signed-in worker. It takes about 20 minutes, most of it downloading and installing macOS:
+In [the desktop app](/get-started/desktop#a-macos-vm-for-your-agents) on a Mac with Apple silicon, **Set Up a macOS VM…** does all of this in a window. You approve the worker's sign-in when it asks. From a terminal, `otti-macos-vm setup` does everything below without anyone at the VM's screen: it creates the VM, makes an administrator account that logs in by itself, installs the tools and starts a signed-in worker. It takes about 20 minutes, most of it downloading and installing macOS:
 
 ```bash
 npm install -g @octomerge/otti-macos-vm --registry https://npm.octomerge.dev
@@ -161,7 +161,7 @@ An agent on the VM's worker can do step 2 for you, except for agreeing to the li
 
 ## Start and stop the VM
 
-In [Otti Desktop](/get-started/desktop#see-start-stop-and-delete-your-vms), **Settings → This computer → macOS VMs** lists your VMs and starts, stops and deletes them without a terminal. In a terminal:
+In [the desktop app](/get-started/desktop#see-start-stop-and-delete-your-vms), **Settings → This computer → macOS VMs** lists your VMs and starts, stops and deletes them without a terminal. In a terminal:
 
 ```bash
 otti-macos-vm list
