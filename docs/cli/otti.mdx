@@ -281,6 +281,43 @@ Name a folder by its ID, its name or its path, such as `'Launch week/Press'`, or
 
 Your agents use the same commands, so you can ask one to sort your chats. It finds the chats to sort with `otti sessions recent --no-folder --since 7d`, which lists those active in the last 7 days that are in no folder.
 
+## Sidebar
+
+```bash
+otti sidebar show
+otti sidebar add 'Open pull requests' 'pr:open' --before Running
+otti sidebar add Storefront 'project:storefront active:7d' --first
+otti sidebar change Running --name 'At work' --rule 'running or waiting or asking'
+otti sidebar change Storefront --last
+otti sidebar remove Storefront
+otti sidebar rest list --name Earlier
+otti sidebar undo
+
+# Several changes at once: edit the file between the two.
+otti sidebar show > sections.txt
+otti sidebar set --file sections.txt
+
+# The sections of Inbox, to start from:
+otti sidebar show --inbox
+```
+
+These work with the sections of [a sidebar of your own](/platform/workspace-chats#a-sidebar-of-your-own), the layout **My own**. `sidebar show` prints them in their order, one a line with its name, its rule and how many chats are in it now, and last what becomes of the chats no rule fits:
+
+```text
+Needs you: needs-you            # 4 chats
+Open pull requests: pr:open     # 4 chats
+Running: running or waiting     # 2 chats
+Everything else: rest:projects  # 24 chats
+```
+
+You write a rule as a [filter](/platform/workspace-chats#writing-a-filter), in quotes. A chat is in the first section whose rule it fits, so the order matters: `--first`, `--last`, `--before` and `--after` say where a section goes, and a new one goes last without them. Name a section by its name, in upper or lower case, or by its ID. The chats no rule fits stand after the sections, by project (`rest projects`) or in one list (`rest list`), or they aren't shown (`rest hidden`).
+
+`sidebar set` replaces all of the sections by the lines of a file, or of standard input with `-`, written as `sidebar show` prints them, and `sidebar set --inbox` by a copy of **Inbox**. Every change prints the sections as they are then. `sidebar undo` takes back the last one, also one you made in the app. Every command takes `--json`.
+
+All your devices have the same sections. Which layout shows is each browser's own choice, and no command changes it: select **View**, then **My own**, if you don't see them.
+
+Your agents use the same commands, so you can ask one for the sidebar you want, such as "put open pull requests above what is running" or "hide what is done".
+
 ## Search conversations
 
 ```bash
