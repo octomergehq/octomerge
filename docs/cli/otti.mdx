@@ -1,5 +1,5 @@
 ---
-title: "Use otti"
+title: "Use the command line"
 description: "Manage projects, chats, account settings, and workspace commands from your terminal."
 ---
 
@@ -48,15 +48,15 @@ When you approve a sign-in, you choose what its credential may do:
 
 | Access | Allows |
 | --- | --- |
-| **Browser** | connecting `otti-browser`, so agents can use this machine's Chrome |
+| **Browser** | connecting this machine's Chrome, so agents can use it |
 | **Remote** | connecting this machine as a [remote](/get-started/add-remote) (`otti-worker start --remote`), which gets none of your secrets |
 | **Remote**, with your secrets | the same, and the remote's commands get your secrets (environment variables and secret files, your projects' variables, git access), never your account: `otti` doesn't work there ([What a remote gets](/get-started/add-remote#what-a-remote-gets)) |
-| **Agent host** | connecting this computer as an [agent host](/platform/your-agents) with Otti Connect, nothing else: it can't read your secrets or reach your workers. Only Otti Connect's sign-in gets it, and gets nothing else |
-| **otti**, read only | reading your projects, conversations and settings with `otti` or a script |
-| **otti** | reading and changing everything `otti` reaches, such as starting agents on any of your workers |
+| **Agent host** | connecting this computer as an [agent host](/platform/your-agents) with Octomerge Connect, nothing else: it can't read your secrets or reach your workers. Only Octomerge Connect's sign-in gets it, and gets nothing else |
+| **Chats and projects**, read only | reading your chats, projects and settings, from the command line or a script |
+| **Chats and projects** | reading and changing them, such as starting agents on any of your workers |
 | **Full access** | all of the above, connecting a worker with a workspace and managing sign-ins and API keys. New ones [wait for you](/get-started/sign-in#requests-that-wait-for-you) |
 
-Each client asks for what it needs, and the approval page preselects it: `otti auth login` asks for otti (`--read-only` for read only), `otti-browser auth login` for Browser, `otti-worker auth login` for Full access, `otti-worker auth login --remote` for Remote and `otti-worker auth login --remote --secrets` for Remote with your secrets. `--access` on any of them asks for something else, for example `--access browser,otti` or `--access remote:secrets`. Grant a machine only what it needs: a laptop that only runs the browser needs Browser, a machine you are debugging needs Remote, and a build box that needs your variables and git access needs Remote with your secrets. A server whose database doesn't take Remote with your secrets or Agent host yet doesn't offer it, and refuses a sign-in that asks for it, saying so.
+Each client asks for what it needs, and the approval page preselects it: `otti auth login` asks for Chats and projects (`--read-only` for read only), `otti-browser auth login` for Browser, `otti-worker auth login` for Full access, `otti-worker auth login --remote` for Remote and `otti-worker auth login --remote --secrets` for Remote with your secrets. `--access` on any of them asks for something else, for example `--access browser,otti` or `--access remote:secrets`. Grant a machine only what it needs: a laptop that only runs the browser needs Browser, a machine you are debugging needs Remote, and a build box that needs your variables and git access needs Remote with your secrets. A server whose database doesn't take Remote with your secrets or Agent host yet doesn't offer it, and refuses a sign-in that asks for it, saying so.
 
 A later `auth login` to the same server on the machine adds access to its credential instead of replacing it, so the other clients there keep working: on a machine signed in for the browser, `otti-worker auth login` asks you to add Full access. When the machine's sign-in already allows what the client needs, `auth login` says so and asks nothing. `auth status` shows what the sign-in allows. **Settings → CLI & API** shows each device's access and what uses it, and **Change access** takes access away; adding access is always a sign-in on the machine.
 
@@ -102,7 +102,7 @@ Each command connects to `--base-url`, else the `--config` file's default server
 
 `--config` takes any file you can write, in `/tmp` too. Only your account can read the file. A directory the command creates for the file is private to you, and one that exists already, such as `/tmp` or your home directory, keeps its permissions. `auth login`, `otti-worker auth --enroll` and `auth api-key create --save` check that they can save the file before anything is issued: a file they can't save fails before a code is shown, the enrollment token is used or the key is created. If saving still fails afterwards, for example because the disk filled up, the command revokes the credential it was just issued and says so. If that fails too, it names the credential to revoke in **Settings → CLI & API**.
 
-A saved or inherited credential is only sent to the server it was issued for: `OTTI_TOKEN` and `OTTI_API_KEY` to `OTTI_BASE_URL` (https://octomerge.dev when unset), a configuration file's sign-ins each to its own server. When `OTTI_TOKEN` or `OTTI_API_KEY` is chosen for another server, otti stops before sending anything and names both servers; pass `--token`, or a `--config` file signed in to that server. A configuration without a sign-in for the server says so, names the servers it holds sign-ins for, and gives the `auth login` that adds one. `auth login` sends no credential, so it always works. `auth status` shows the server, where the credential came from and the other servers the file holds sign-ins for, and `auth logout` removes from a configuration file only the sign-in it revoked.
+A saved or inherited credential is only sent to the server it was issued for: `OTTI_TOKEN` and `OTTI_API_KEY` to `OTTI_BASE_URL` (https://octomerge.dev when unset), a configuration file's sign-ins each to its own server. When `OTTI_TOKEN` or `OTTI_API_KEY` is chosen for another server, the command stops before sending anything and names both servers; pass `--token`, or a `--config` file signed in to that server. A configuration without a sign-in for the server says so, names the servers it holds sign-ins for, and gives the `auth login` that adds one. `auth login` sends no credential, so it always works. `auth status` shows the server, where the credential came from and the other servers the file holds sign-ins for, and `auth logout` removes from a configuration file only the sign-in it revoked.
 
 ## Scheduled sessions
 
@@ -119,7 +119,7 @@ Choose exactly one of `--delay`, `--schedule`, or `--cron`. Delays are positive 
 
 Scheduling requires an existing `--worktree`; `--new-worktree`, `--follow`/`--watch`/`-f`, and `--tools` are rejected. To start a session when it's a job's turn in a [work queue](/platform/work-queues) instead of at a time, use `--queue QUEUE --note TEXT` in place of the timing flag. Explicit `--parent-session` is supported. Use `--request-id <UUID>` on session start to retain a creation identity. After an uncertain response, retry the identical command with the same request ID; start and schedule errors print the generated ID if you did not supply one. Do not generate a new ID for that retry. The creation process can exit immediately: schedules are persisted and dispatched by the server, not your terminal.
 
-Offline workers and transient pre-launch failures retry approximately every minute, for at most 24 hours from the occurrence's due time. Revoked/replaced worker enrollments, deleted/replaced worktrees, lost project access, or a deleted explicit parent permanently fail the schedule; recreate it with a valid target. Prompts are limited to 120 KB of JSON-encoded text. Missed cron occurrences within the 24-hour retry window coalesce into one run, followed by the next future occurrence. A stale cron occurrence older than 24 hours is skipped without launching a session, and advances to the next future occurrence. While its prior session is unfinished (working, queued, stopping, recovering, paused, or waiting for a timer, an event, its model provider or your answer), an occurrence is skipped, not queued; its last result names that session and what it is doing, for example `skipped_overlap: previous session SESSION_ID is waiting for your answer`. A prior session that completed or was stopped doesn't hold the schedule back, also one stopped while it asked you something, and even when notices reach it after its Stop, such as a command that exits or a subagent that finishes: they wait for that session's next run, which starts only when you continue it. Each successful occurrence creates a fresh session using the saved prompt, worker and worktree, on the model and effort the schedule saved. A schedule created with `--model` saves that model (resolved when you create it, on its provider); without one, each occurrence runs on the branch's default model at that time, at the `--effort` you gave when that model takes it. `completed` on a one-off schedule means the prompt was accepted, not that its task succeeded: inspect the linked session for execution errors, including an unavailable worker checkout.
+Offline workers and transient pre-launch failures retry approximately every minute, for at most 24 hours from the occurrence's due time. Revoked/replaced worker enrollments, deleted/replaced worktrees, lost project access, or a deleted explicit parent permanently fail the schedule; recreate it with a valid target. A prompt has at most 200,000 characters. Missed cron occurrences within the 24-hour retry window coalesce into one run, followed by the next future occurrence. A stale cron occurrence older than 24 hours is skipped without launching a session, and advances to the next future occurrence. While its prior session is unfinished (working, queued, stopping, recovering, paused, or waiting for a timer, an event, its model provider or your answer), an occurrence is skipped, not queued; its last result names that session and what it is doing, for example `skipped_overlap: previous session SESSION_ID is waiting for your answer`. A prior session that completed or was stopped doesn't hold the schedule back, also one stopped while it asked you something, and even when notices reach it after its Stop, such as a command that exits or a subagent that finishes: they wait for that session's next run, which starts only when you continue it. Each successful occurrence creates a fresh session using the saved prompt, worker and worktree, on the model and effort the schedule saved. A schedule created with `--model` saves that model (resolved when you create it, on its provider); without one, each occurrence runs on the branch's default model at that time, at the `--effort` you gave when that model takes it. `completed` on a one-off schedule means the prompt was accepted, not that its task succeeded: inspect the linked session for execution errors, including an unavailable worker checkout.
 
 A list spans your projects and workers unless `-p` or `--worker` narrows it, also in an agent's shell. Removing a schedule blocks unclaimed occurrences. An already-claimed dispatch may still complete, and removal never stops an already-launched session. Use `session stop` separately if needed. `--json` returns the complete schedule, including next/last run times, last result and last session ID.
 
@@ -281,6 +281,43 @@ Name a folder by its ID, its name or its path, such as `'Launch week/Press'`, or
 
 Your agents use the same commands, so you can ask one to sort your chats. It finds the chats to sort with `otti sessions recent --no-folder --since 7d`, which lists those active in the last 7 days that are in no folder.
 
+## Sidebar
+
+```bash
+otti sidebar show
+otti sidebar add 'Open pull requests' 'pr:open' --before Running
+otti sidebar add Storefront 'project:storefront active:7d' --first
+otti sidebar change Running --name 'At work' --rule 'running or waiting or asking'
+otti sidebar change Storefront --last
+otti sidebar remove Storefront
+otti sidebar rest list --name Earlier
+otti sidebar undo
+
+# Several changes at once: edit the file between the two.
+otti sidebar show > sections.txt
+otti sidebar set --file sections.txt
+
+# The sections of Inbox, to start from:
+otti sidebar show --inbox
+```
+
+These work with the sections of [a sidebar of your own](/platform/workspace-chats#a-sidebar-of-your-own), the layout **My own**. `sidebar show` prints them in their order, one a line with its name, its rule and how many chats are in it now, and last what becomes of the chats no rule fits:
+
+```text
+Needs you: needs-you            # 4 chats
+Open pull requests: pr:open     # 4 chats
+Running: running or waiting     # 2 chats
+Everything else: rest:projects  # 24 chats
+```
+
+You write a rule as a [filter](/platform/workspace-chats#writing-a-filter), in quotes. A chat is in the first section whose rule it fits, so the order matters: `--first`, `--last`, `--before` and `--after` say where a section goes, and a new one goes last without them. Name a section by its name, in upper or lower case, or by its ID. The chats no rule fits stand after the sections, by project (`rest projects`) or in one list (`rest list`), or they aren't shown (`rest hidden`).
+
+`sidebar set` replaces all of the sections by the lines of a file, or of standard input with `-`, written as `sidebar show` prints them, and `sidebar set --inbox` by a copy of **Inbox**. Every change prints the sections as they are then. `sidebar undo` takes back the last one, also one you made in the app. Every command takes `--json`.
+
+All your devices have the same sections. Which layout shows is each browser's own choice, and no command changes it: select **View**, then **My own**, if you don't see them.
+
+Your agents use the same commands, so you can ask one for the sidebar you want, such as "put open pull requests above what is running" or "hide what is done".
+
 ## Search conversations
 
 ```bash
@@ -365,7 +402,7 @@ EOF
 otti session prompt --prompt-file message.md SESSION_ID
 ```
 
-A prompt you give as an argument passes through your shell first. Inside double quotes the shell expands `$VAR`, backticks and `$(…)`, and when a substitution fails it prints an error but still runs otti with that part of the message missing: the session gets a different message than you wrote, and the command succeeds. Give a message with code, commands, paths, `$` or backticks on stdin instead. `--prompt-file -`, or `-` in place of the prompt, reads it from stdin, and a heredoc with a quoted delimiter (`<<'EOF'`) passes it exactly as written. `--prompt-file PATH` reads it from a file. `session start` takes the same options, and `answer-questions -a1 -`, `answer-env-request --context -` and `dismiss-request --note -` read their text from stdin; a command reads at most one text from stdin. The text must be UTF-8 without NUL characters. Leading and trailing whitespace is dropped, and an empty text, such as the closed stdin of an agent's command, is refused before anything is sent.
+A prompt you give as an argument passes through your shell first. Inside double quotes the shell expands `$VAR`, backticks and `$(…)`, and when a substitution fails it prints an error but still runs the command with that part of the message missing: the session gets a different message than you wrote, and the command succeeds. Give a message with code, commands, paths, `$` or backticks on stdin instead. `--prompt-file -`, or `-` in place of the prompt, reads it from stdin, and a heredoc with a quoted delimiter (`<<'EOF'`) passes it exactly as written. `--prompt-file PATH` reads it from a file. `session start` takes the same options, and `answer-questions -a1 -`, `answer-env-request --context -` and `dismiss-request --note -` read their text from stdin; a command reads at most one text from stdin. The text must be UTF-8 without NUL characters. Leading and trailing whitespace is dropped, and an empty text, such as the closed stdin of an agent's command, is refused before anything is sent. So is a text of more than 200,000 characters: put longer text in a file the agent can read, and name the file in the message.
 
 A prompt to an existing session, and `answer-questions`, `answer-env-request` or `dismiss-request`, keeps the session's current model and its options unless you pass `--model`, `--effort`, `--speed` or `--daybreak`. Passing them switches the session from that message on, like choosing them in the composer; an option without `--model` keeps the model. When one agent sends another a progress report or coordination message, leave them out so the recipient keeps the model its user selected.
 
@@ -396,7 +433,7 @@ otti -p my-app session start --worker laptop --worktree main --draft "Look into 
 - `session drafts` lists a chat's drafts, newest first: each one's ID, who saved it and when, the model and worker it names and its first line.
 - `session start --draft`, with a project or with `--workspace`, creates the session with its prompt as its draft instead of sending it, so the new chat waits for you; it is named after the draft. It can't be combined with `--follow`, `--tools` or a schedule, and `--effort`, `--speed` and `--daybreak` need their `--model`.
 
-An agent replaces or withdraws only the drafts it saved, and only until you or a teammate with prompt access change them: the draft is then yours or theirs. A chat holds up to 50 drafts of at most 256,000 characters each. A call whose outcome is unknown prints the draft's request ID: check `session drafts`, then repeat the identical command with `--request-id`, which saves the draft once. In `@octomerge/api`, `client.sessions.drafts`, `saveDraft` and `discardDraft` do the same ([API client](/cli/api-client)).
+An agent replaces or withdraws only the drafts it saved, and only until you or a teammate with prompt access change them: the draft is then yours or theirs. A chat holds up to 50 drafts, each at most as long as a message: 200,000 characters. A call whose outcome is unknown prints the draft's request ID: check `session drafts`, then repeat the identical command with `--request-id`, which saves the draft once. In `@octomerge/api`, `client.sessions.drafts`, `saveDraft` and `discardDraft` do the same ([API client](/cli/api-client)).
 
 ### Stop and continue choices
 
@@ -653,7 +690,7 @@ otti account status --json
 
 `otti account status` checks your account's live setup readiness and prints direct browser URLs for anything that is not configured yet:
 
-- **Models**: default provider and model, enabled connections, live Otti Connect agent hosts, and the ready-to-run `connectCommand`.
+- **Models**: default provider and model, enabled connections, live Octomerge Connect agent hosts, and the ready-to-run `connectCommand`.
 - **Workers**: registered workspace workers with their connection state (`connected`, `stale`, `disconnected`), your default worker, and any remotes with their access level.
 - **Plan** (where Octomerge sells plans): your account's plan, such as Free or Standard, and a subscription's status when it isn't simply active.
 - **Browser** and **Access** (optional): live connected browsers, connected Git providers, SSH git host count, account secret/env entry count, and whether an account `AGENTS.md` is set.
@@ -767,13 +804,13 @@ otti auth api-key revoke KEY_ID
 otti --json get projects
 ```
 
-An API key has the same access choices as a sign-in ([What a sign-in may do](#what-a-sign-in-may-do)): otti, reading and changing, unless `--access` (or **Create API key** in **Settings → CLI & API**) chooses other access. Only a sign-in with Full access, your browser session or the credential of an agent's shell ([Agents use otti like you](#agents-use-otti-like-you)) creates or revokes API keys and approves sign-ins.
+An API key has the same access choices as a sign-in ([What a sign-in may do](#what-a-sign-in-may-do)): Chats and projects, reading and changing, unless `--access` (or **Create API key** in **Settings → CLI & API**) chooses other access. Only a sign-in with Full access, your browser session or the credential of an agent's shell ([Agents use the command line like you](#agents-use-otti-like-you)) creates or revokes API keys and approves sign-ins.
 
 Creating a key with `otti` [waits for you](/get-started/sign-in#requests-that-wait-for-you): the command prints where to approve it and goes on once you did. **Ctrl-C** stops waiting, and the request stays for a day. The same holds for approving a sign-in, and for sharing.
 
 `--json` prints structured responses. For typed programmatic access, use the [TypeScript API client](/cli/api-client). Run `otti --help` for every command. A command group lists its own commands with `--help`, with `otti help` or alone: `otti workspace --help`, `otti help workspace` and `otti workspace` print the same list, and `otti workspace status --help` describes one command. A command a group doesn't have is refused with the group's commands.
 
-## Agents use otti like you
+## Agents use the command line like you {#agents-use-otti-like-you}
 
 When `otti` runs inside an agent shell, the worker supplies its server URL and a credential for that conversation as `OTTI_BASE_URL` and `OTTI_TOKEN`, and the conversation's ID as `OTTI_SESSION_ID`. `otti` does for an agent what it does for you, with every command, on any of your workers and chats. The credential reaches the rest of Octomerge's API as your own does too, such as your account and worker settings, SSH keys, MCP servers, teams and shares. What gives lasting access, such as a new API key, a sign-in or a share of more than the agent's own chat, [waits for you](/get-started/sign-in#requests-that-wait-for-you). The agent's own chat and worker only fill in what a command leaves out: the acting session is `-s`, else `OTTI_SESSION_ID`, and `shell` without `--worker` or `-s` uses the agent's own worker; `create branch` and `session start --new-worktree` start a new branch from the source as the agent's own worker has it. Where something that clears by itself stands in the way (a conversation still running, a worker not ready yet), an agent's commands wait for it unless `--no-wait` is given. In an agent's shell, `auth status` shows the credential as the agent's, with Full access, and `auth logout` revokes nothing.
 

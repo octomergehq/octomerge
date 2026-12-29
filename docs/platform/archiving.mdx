@@ -13,7 +13,7 @@ Archiving a chat puts it away with all of its sub-agents. It is about your atten
 
 | | While a chat is archived |
 | --- | --- |
-| Your list | It is in no grouping, filter or **Pinned**. **Archived** lists it. |
+| Your list | It is in no layout, filter or **Pinned**. **Archived** lists it. |
 | **All chats** and a project's **Chats** page | Left out, unless the **Filter** names **Archived**. |
 | Its transcript, tool results, images and files | Kept, unchanged, and so is its [artifacts folder](/platform/artifact-storage) on your workers. Deleting the chat deletes all of it. |
 | Its links | Still open it, read-only: commit trailers, pull requests, emails and team pages that point at it. |
@@ -44,7 +44,7 @@ An archived chat's page shows **Archived** beside its name and, where you would 
 
 A chat on an archived branch can't be live: unarchiving it while its branch is archived asks to unarchive both (**Unarchive branch and chat**). Archiving a branch leaves a chat archived on its own as it is, and unarchiving the branch doesn't bring it back.
 
-### With otti
+### From the command line {#with-otti}
 
 ```bash
 otti archive session 7f3c2a91                 # archive it, with its sub-agents
@@ -130,7 +130,7 @@ The project's primary branch is archived only with its project.
 
 Every page of an archived branch says so under its header, with **Unarchive**. The project's Branches page lists its archived branches under **Archived**, with when they were archived, **Unarchive** and delete; **Archived**'s **Branches** and **Projects** tabs (`/archived`, also from **All archived work…**) list the archived work of all your projects, and **Branches** suggests branches you might archive: merged ones first, then idle ones, with their pull request and the commits they have that aren't in the primary branch.
 
-### Archive and unarchive a branch with otti
+### Archive and unarchive a branch from the command line {#archive-and-unarchive-a-branch-with-otti}
 
 Preview what archiving would do, then archive:
 
