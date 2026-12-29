@@ -35,7 +35,7 @@ A project's settings have a **Launch links** section: the model and effort, and 
 
 ## Work items on chats {#work-items-on-sessions}
 
-A chat started from a link remembers its work items. The chat header (on phones, its menu) shows them as links to the tracker, for example `acme/api#42`, and the chat lists show their short labels, for example `#42`; point at one to see its title. Chats started from the former issue board have their issues as work items too.
+A chat started from a link remembers its work items. The chat header (on phones, its menu) shows them as links to the tracker, for example `acme/api#42`, and **Details** in the chat's menu in the sidebar shows their short labels, for example `#42`, with their titles. Chats started from the former issue board have their issues as work items too.
 
 An agent can show the item it works on itself, for example after linking its chat to an issue in your tracker:
 
@@ -98,7 +98,7 @@ A work item is shown, wherever Octomerge shows it, from these fields alone:
 | --- | --- |
 | `url` | Required. The item's http(s) link, and its identity: integrations find the chats that work on an item by its URL. |
 | `label` | The text where there is room, such as `acme/api#42` or `acme!358`. |
-| `shortLabel` | The text in compact places such as a chat's card in the sidebar, such as `#42` or `!358`. Without it, the label. |
+| `shortLabel` | The text in compact places such as **Details** in a chat's menu in the sidebar, such as `#42` or `!358`. Without it, the label. |
 | `title` | The item's title, shown on hover and in the chat's name. |
 | `icon` | `issue`, `pull-request` or `link` (the default). It also decides the dialog's wording and the first message: `Continue work on <url>` for a pull request, `Implement <url>` for anything else. |
 | `snapshot` | Markdown the dialog offers to view and copy. |
