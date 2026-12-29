@@ -136,7 +136,7 @@ Commands Octomerge runs on the worker can read the key and credential files Octo
 
 ## What Octomerge reads and fetches from the remote
 
-Octomerge shows how each branch stands against the remote's branch of the same name: in step, commits not pushed, commits behind, or diverged, in the sidebar (**↑2** on a chat's row, the rest in its card), in the branch's header and on its **Git** page, which always agree. To know, it reads the heads of the remote's branches, all of them in one request, and keeps those of your project's branches: after a chat finishes, after Pull and Push, when you open a branch, and every few minutes while the project is in use. When a read fails, Octomerge keeps what the last read said and adds **Remote unavailable**, with why and when the remote was last read.
+Octomerge shows how each branch stands against the remote's branch of the same name: in step, commits not pushed, commits behind, or diverged, in the sidebar (**↑2** on a chat's row, the rest under **Details** in its menu), in the branch's header and on its **Git** page, which always agree. To know, it reads the heads of the remote's branches, all of them in one request, and keeps those of your project's branches: after a chat finishes, after Pull and Push, when you open a branch, and every few minutes while the project is in use. When a read fails, Octomerge keeps what the last read said and adds **Remote unavailable**, with why and when the remote was last read.
 
 When a branch on the remote has commits Octomerge doesn't have, because someone pushed them from outside Octomerge (a teammate, CI, the host's web editor), Octomerge fetches those commits to count them:
 
