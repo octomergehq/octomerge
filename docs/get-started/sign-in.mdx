@@ -17,7 +17,7 @@ A browser stays signed in while you use it, so before a new key, computer or per
 
 - showing a secret's value, or making it a plain variable: in **Settings → Secrets & variables** and a project's environment variables; and showing a model connection's saved headers;
 - creating API keys, worker enrollment tokens, and a team's API keys and webhooks;
-- approving a sign-in (`otti`, a worker, a browser, Otti Desktop, Otti Connect or the iPhone app) or an app's access over MCP;
+- approving a sign-in (the command line, a worker, a browser, the desktop app, Octomerge Connect or the iPhone app) or an app's access over MCP;
 - inviting someone to a team, making a member an admin, and giving [prompt access](/platform/teams#prompt-access);
 - adding a model connection or an MCP server, and giving one another address, key or token;
 - adding or removing a [passkey](#passkeys), and connecting another way to sign in;
@@ -29,7 +29,7 @@ A new account isn't asked on its first day, except about passkeys and ways to si
 
 Being signed in at Google, Apple or GitHub doesn't confirm it: a browser that is still signed in there would pass with a click. An installation with a sign-in of its own, such as a company's, asks you to sign in there again instead of sending a code, and that counts for 2 hours in that browser, or for 10 minutes once you have a passkey.
 
-`otti`, API keys and agents aren't asked. What gives lasting access to your account waits for you instead ([below](#requests-that-wait-for-you)).
+The command line, API keys and agents aren't asked. What gives lasting access to your account waits for you instead ([below](#requests-that-wait-for-you)).
 
 ## Passkeys
 
@@ -37,8 +37,8 @@ A passkey is Face ID, a fingerprint, Windows Hello or a security key that confir
 
 - **On the web,** your browser asks for it.
 - **In the iPhone app,** the app's sign-in sheet opens, asks for it and closes by itself.
-- **In Otti Desktop,** a request opens in your browser. Without a passkey you type the code in the app.
-- **In a terminal,** `otti` prints the request's address and waits while you approve it in Octomerge.
+- **In the desktop app,** a request opens in your browser. Without a passkey you type the code in the app.
+- **In a terminal,** the command prints the request's address and waits while you approve it in Octomerge.
 
 Octomerge emails you when a passkey is added or removed. Passkeys confirm it's you and don't sign you in: you still sign in with Google, Apple or GitHub.
 
@@ -50,13 +50,13 @@ You hear of it at once, by email, on your phone and on every page of Octomerge. 
 
 ## Requests that wait for you
 
-An agent, an API key or `otti` can't create lasting access to your account by itself, so that nobody who gets an agent or a computer of yours to do something keeps a way in or reads along later. These requests wait until you approve them:
+An agent, an API key or the command line can't create lasting access to your account by itself, so that nobody who gets an agent or a computer of yours to do something keeps a way in or reads along later. These requests wait until you approve them:
 
 - a new API key;
 - the sign-in of a computer, a browser or an app;
 - a team's API key or webhook;
 - an invitation to a team, and making a member an admin;
-- giving [prompt access](/platform/teams#prompt-access) with `otti` or an API key (an agent can't give it at all);
+- giving [prompt access](/platform/teams#prompt-access) from the command line or with an API key (an agent can't give it at all);
 - a new model connection or MCP server, another address, key or token for one, and one that was off and is turned on, because your later chats go there. Choosing among the ones you have doesn't wait;
 - sharing a chat, a branch or a project, and publishing a chat. An agent shares its own chat by itself. It waits for you too while someone else can [prompt](/platform/teams#prompt-access) one of your chats, and later on where they could have had a hand in that chat. Nothing waits, and nothing changes, when the people it shares the chat with read it already, for example because you share its project with their team.
 
@@ -65,7 +65,7 @@ You hear of a request at once: as a notification on your phone, if you use the i
 **Review** opens the request. It says what is asked and what it allows, which chat asks, on which computer and after whose message, and who else can prompt your chats. **Approve** asks for your [passkey](#passkeys), or for the code it sends to your email, and approves exactly this request. **Deny** asks for nothing.
 
 - **What you approve counts once,** for the same request of the same chat, within an hour. Asking for another key waits again.
-- **An agent** goes on with other work or waits, and hears your decision by itself. **`otti`** waits in the terminal and goes on once you approve. An older version prints where to approve, and you run the command again afterwards.
+- **An agent** goes on with other work or waits, and hears your decision by itself. **The command line** waits in the terminal and goes on once you approve. An older version prints where to approve, and you run the command again afterwards.
 - **A computer's sign-in** is approved by your decision, as on its approval page. Its code works for 10 minutes. Other requests wait for a day.
 - **The code** works for 10 minutes and only for the request its email names. Never type it into a chat: no agent needs it.
 - **Each request** is confirmed on its own, also when you confirmed it's you a minute ago.
@@ -106,7 +106,7 @@ Signing in with GitHub only identifies you: it gives Octomerge no access to your
 
 ## Signing out
 
-**Log out** (under **More** in the sidebar, and in **Settings → Sign-in sessions**) also ends your sign-in at auth.octomerge.dev in that browser, so the next sign-in goes to Google, Apple or GitHub again. **Sign out all devices** does the same and also ends your Octomerge sessions in every other browser. Neither touches your `otti` credentials or API keys, nor your sign-in at Google, Apple or GitHub itself.
+**Log out** (under **More** in the sidebar, and in **Settings → Sign-in sessions**) also ends your sign-in at auth.octomerge.dev in that browser, so the next sign-in goes to Google, Apple or GitHub again. **Sign out all devices** does the same and also ends your Octomerge sessions in every other browser. Neither touches the devices and API keys under **Settings → CLI & API**, nor your sign-in at Google, Apple or GitHub itself.
 
 A shell, a browser tab or a computer's screen that is still open in a browser you signed out takes no more input within half a minute and shows nothing new. The same happens when you revoke or narrow the sign-in or API key it uses under **Settings → CLI & API**. The shell itself keeps running on its machine, and you can open it again. When you revoke the sign-in of a connected browser, what its Chrome loads through a port forward ends in the same time.
 
@@ -116,7 +116,7 @@ A shell, a browser tab or a computer's screen that is still open in a browser yo
 
 - your projects, with their branches, chats, files and history at Octomerge (your repositories at GitHub and other Git hosts aren't touched);
 - your chats without a project; running agents are stopped first;
-- your workspace's files, instructions and skills, secrets, model connections, MCP servers, the enrollments of your workers and browsers, and your `otti` devices and API keys;
+- your workspace's files, instructions and skills, secrets, model connections, MCP servers, the enrollments of your workers and browsers, and your signed-in devices and API keys;
 - the files Octomerge keeps on your connected workers and remotes, such as checkouts with changes you haven't pushed. A machine that is offline keeps its files: connect it first if they should go too;
 - your teams: a team only you are in is deleted, a team whose only admin you are gets its longest-standing other member as admin, and you leave the others.
 
@@ -132,4 +132,4 @@ Three things stop a deletion until you change them:
 - **A team's [Team plan](/platform/teams#the-team-plan) that still renews, for a team only you are in** (the team goes with your account). Cancel it on the team's **Billing** tab first.
 - **Being the installation's only administrator.** Another account has to become an administrator first.
 
-Deleting needs a browser signed in to the account, and you confirm it's you there: `otti`, API keys and agents can't delete it.
+Deleting needs a browser signed in to the account, and you confirm it's you there: the command line, API keys and agents can't delete it.

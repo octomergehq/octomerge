@@ -35,7 +35,7 @@ A project's settings have a **Launch links** section: the model and effort, and 
 
 ## Work items on chats {#work-items-on-sessions}
 
-A chat started from a link remembers its work items. The chat header (on phones, its menu) shows them as links to the tracker, for example `acme/api#42`, and the chat lists show their short labels, for example `#42`; point at one to see its title. Chats started from the former issue board have their issues as work items too.
+A chat started from a link remembers its work items. The chat header (on phones, its menu) shows them as links to the tracker, for example `acme/api#42`, and **Details** in the chat's menu in the sidebar shows their short labels, for example `#42`, with their titles. Chats started from the former issue board have their issues as work items too.
 
 An agent can show the item it works on itself, for example after linking its chat to an issue in your tracker:
 
@@ -63,7 +63,7 @@ https://octomerge.dev/launch?url=https://github.com/acme/api/issues/42&title=Fix
 | `branch` | With `from`: a new branch with this name. Alone: work on this branch. It is your Octomerge branch if you have it, otherwise it is created from the repository's branch of that name, keeping the name, otherwise a new branch from the default branch. |
 | `from` | Where a new branch starts: an Octomerge branch or a branch of the repository. Without it, the project's default branch. |
 | `url`, `title` | One work item: an issue, a pull request or any other http(s) URL, and its title. A GitHub issue or pull request is shown as `acme/api#42`, any other URL as its host and path. |
-| `prompt` | The prompt: the start of the first message. |
+| `prompt` | The prompt: the start of the first message, at most 200,000 characters. |
 | `model` | A model ID, as `otti get models` lists them ([models and efforts](/#models-and-efforts)). The dialog preselects it on the provider that offers it. |
 | `effort` | One of the model's efforts: `none`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`. Without it, the model's default effort. |
 | `worker` | One of your workers. The dialog preselects it when it is connected. |
@@ -98,7 +98,7 @@ A work item is shown, wherever Octomerge shows it, from these fields alone:
 | --- | --- |
 | `url` | Required. The item's http(s) link, and its identity: integrations find the chats that work on an item by its URL. |
 | `label` | The text where there is room, such as `acme/api#42` or `acme!358`. |
-| `shortLabel` | The text in compact places such as a chat's card in the sidebar, such as `#42` or `!358`. Without it, the label. |
+| `shortLabel` | The text in compact places such as **Details** in a chat's menu in the sidebar, such as `#42` or `!358`. Without it, the label. |
 | `title` | The item's title, shown on hover and in the chat's name. |
 | `icon` | `issue`, `pull-request` or `link` (the default). It also decides the dialog's wording and the first message: `Continue work on <url>` for a pull request, `Implement <url>` for anything else. |
 | `snapshot` | Markdown the dialog offers to view and copy. |
