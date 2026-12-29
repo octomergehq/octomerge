@@ -97,7 +97,7 @@ A queue has no approvals of its own, and adding a job is never permission to do 
 
 ## In the web app
 
-Open **Queued jobs** from the menu under your name in the sidebar (on a phone, the sidebar's **More** tab), or switch to it from **Scheduled jobs**. The page shows each queue:
+Open **Queued jobs** under **More** in the sidebar, or switch to it from **Scheduled jobs**. The page shows each queue:
 
 - the job in progress, the chat holding the queue, and its lease, marked **Overdue** once it runs out;
 - the waiting jobs in order, each with what it wakes or starts, who added it, and why it can't start now when it can't;
@@ -109,7 +109,7 @@ Open **Queued jobs** from the menu under your name in the sidebar (on a phone, t
 
 `otti queue delete staging` deletes a queue that no job waits in or holds, with its finished jobs. Finished jobs are kept as long as their queue exists. A queue created again under the same name continues its numbering.
 
-An account has at most 100 queues, a queue at most 500 waiting jobs. A note is one line of at most 300 characters, and a message or prompt at most 120 KB.
+An account has at most 100 queues, a queue at most 500 waiting jobs. A note is one line of at most 300 characters, and a message or prompt has at most 200,000 characters.
 
 ## Example: a release, step by step
 
