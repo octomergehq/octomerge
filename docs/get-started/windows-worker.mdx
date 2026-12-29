@@ -131,7 +131,7 @@ The worker's output goes to `~/otti-worker.log` in Ubuntu. It starts a minute or
 
 ### What agents can do in Ubuntu
 
-- Everything they do on a Linux worker. Their commands get Linux's `PATH`, without Windows' folders: they start Windows programs by path, such as `/mnt/c/Windows/System32/cmd.exe /d /c ver` or `/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe`, and find your C: drive at `/mnt/c`. Windows programs they start run in your Windows session, as if you had started them.
+- Everything they do on a Linux worker. Their commands find what your Ubuntu terminal finds, Windows programs included, such as `cmd.exe /d /c ver` or `powershell.exe`, and your C: drive is at `/mnt/c`. A worker that systemd starts in Ubuntu doesn't get Windows' folders: there they start Windows programs by path, such as `/mnt/c/Windows/System32/cmd.exe`. Windows programs they start run in your Windows session, as if you had started them.
 - Docker: install Docker Engine in Ubuntu and let your user run it, then restart Ubuntu (`wsl --terminate Ubuntu-24.04` in PowerShell) and the worker. It needs systemd, which Ubuntu 24.04 for WSL turns on (`[boot] systemd=true` in `/etc/wsl.conf`).
 
   ```bash
