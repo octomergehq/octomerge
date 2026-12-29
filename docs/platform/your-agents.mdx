@@ -29,6 +29,8 @@ Your own agents count toward the [agents your account runs at once](/platform/us
 
 ## Connect a computer
 
+On a Mac or a Linux computer, [the desktop app](/get-started/desktop#set-up-this-computer) connects your agents when you set it up in a new account, or later with one button: **Connect your agents**, in its setup or in **Settings → Your agents**. It runs Octomerge Connect for you, also after a restart. Or run it yourself:
+
 <Steps>
   <Step title="Start Octomerge Connect">
 
@@ -40,14 +42,16 @@ Your own agents count toward the [agents your account runs at once](/platform/us
 
     **Settings → Your agents** shows the same command under **Connect a computer**. For an installation other than octomerge.dev, it adds `--base-url` with that installation's address. With `@latest`, running the command again runs the newest release of Octomerge Connect.
 
-    On its first start, Octomerge Connect installs the versions of Claude Code, Codex and Antigravity that Octomerge has tested, in a folder of its own, `~/.otti-connect/agents`: about 470 MB to download, 1.2 GB on disk. This takes a few minutes, and it shows its progress. Later starts use them. Copies of the agents you installed yourself stay as they are, and both use the same sign-ins.
+    On its first start, Octomerge Connect shows a code to approve, and meanwhile installs the agents you use on that computer, at the versions Octomerge has tested, in a folder of its own, `~/.otti-connect/agents`: about 190 MB to download for Claude Code, 180 MB for Codex and 100 MB for Antigravity's CLI. It shows its progress, and later starts use them. When it finds none of the three, it installs all of them. Copies of the agents you installed yourself stay as they are, and both use the same sign-ins.
+
+    To get an agent that it didn't find, choose **Download** beside it in **Settings → Your agents**, or run `otti-connect install` with its name, such as `codex`. An agent that you begin to use later comes by itself within a few minutes.
 
   </Step>
   <Step title="Approve the code">
 
     The first time, Octomerge Connect signs the computer in to Octomerge: it shows a code and a link, and opens the link in your browser (`--no-open` leaves that to you). In the browser where you're signed in to Octomerge, check that the code matches and approve. A code that expires before you approve it is replaced by a new one.
 
-    The approval page says that Octomerge Connect asks to connect the computer as an **agent host**. That sign-in can connect an agent host and nothing else: it can't read your secrets or reach your workers. Octomerge Connect saves it in `~/.otti-connect`, readable only by you, and never prints it; later starts connect with it, without a code.
+    The approval page, **Connect your agents**, says that Octomerge Connect asks to run the coding agents on that computer for your chats. That sign-in can do nothing else in your account. Approve it only for a computer of your own: whoever uses that computer sees those chats and steers their agents. Octomerge Connect saves it in `~/.otti-connect`, readable only by you, and never prints it; later starts connect with it, without a code.
 
     The computer then appears in **Settings → Your agents**, with its agents and whether each is signed in. If you have no default model yet, as on a new account, **Your agents** becomes your default on its first signed-in model; choose which models to offer and which one is your default in **Settings → Models**, or switch per chat in the model menu.
 

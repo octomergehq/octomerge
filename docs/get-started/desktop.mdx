@@ -27,7 +27,7 @@ The file you get is named for its version, as in `octomerge-<version>-mac-arm64.
 
 ## Sign in
 
-Open the app and choose **Sign in with your browser**. Your browser asks once whether to authorize the app, and names the computer and your account. Choose **Authorize**, and the app is signed in; it never asks for your password. It gets **Full access** to your account: whoever uses the app can do everything you can in Octomerge, so authorize it only on a computer of your own.
+Open the app and choose **Sign in with your browser**. Your browser asks once whether to authorize the app, and names the computer and your account. Choose **Authorize**, and the app is signed in; it never asks for your password. It gets **Full access** to your account: whoever uses the app can do everything you can in Octomerge, so authorize it only on a computer of your own. On a Mac or a Linux computer it can then also run the coding agents there for your chats, which is a sign-in of its own.
 
 - If you're signed out in your browser, or new to Octomerge, you sign in or sign up there first and then come back to the question.
 - **Authorize** may first ask you to [confirm it's you](/get-started/sign-in#confirming-it’s-you).
@@ -37,7 +37,34 @@ The sign-in is the computer's own, which Octomerge's command-line tools on the s
 
 If that sign-in can't show your chats, as on a computer you connected as a [remote](/get-started/add-remote) or where only a browser signed in, the app says so and asks you to sign in, which adds Full access to that same sign-in. A remote on this computer then gets what a worker gets, your secrets included.
 
-Signing out (**Settings → This computer**) signs out the command-line tools on that computer as well, and stops the worker and browser the app started for that server.
+Signing out (**Settings → This computer**) signs out the command-line tools on that computer as well, stops the worker and browser the app started for that server, and disconnects the coding agents you connected with the app. To disconnect only the agents, forget the computer in **Settings → Your agents**.
+
+## Set up this computer
+
+The first time you sign in, the app opens **Set up your workspace**. On a Mac or a Linux computer you need no terminal, and you leave the app only to approve something in your browser. It takes about five minutes.
+
+In a new account the app then asks once: **Let your agents work on this computer?** Choose **Allow**, and your agents and this computer connect by themselves. Your agents can then run commands on this computer and use its files, as you can. With **Not Now** nothing is installed, and each step has its own button. If you close the setup before a computer is connected, **New chat** offers **Use this computer** too.
+
+<Steps>
+  <Step title="Your agents">
+    After **Allow** they connect by themselves. Otherwise choose **Connect your agents**. The app runs [Octomerge Connect](/platform/your-agents) for them, which downloads its own copy of each agent you use on this computer, once: about 190 MB for Claude Code, 180 MB for Codex and 100 MB for Antigravity's CLI. If it finds none of the three, it downloads them all. You don't have to wait for it: **Continue** opens the next step.
+
+    The step then shows which of your agents are signed in on this computer. **Sign in** beside one that isn't gives you its own sign-in command to run in a terminal; the step shows it within seconds. One that wasn't found on this computer has **Download** beside it. To use an API key instead, choose **Add an API key**.
+  </Step>
+  <Step title="Where your agents work">
+    After **Allow** this computer connects by itself, and the setup goes past this step. Otherwise choose **Use this computer**. The app runs a worker here, where your agents run their commands and which keeps your projects. When Git is missing or old, the step says what to do. To let your agents work on a server or another computer, open **Use a server or another computer**.
+  </Step>
+  <Step title="Browser (optional)">
+    Choose **Connect Google Chrome** to give your agents a Google Chrome of their own on this computer, or **Skip for now**.
+  </Step>
+  <Step title="Ready">
+    Write your first task and send it, in a new, empty project or in one of your repositories. While the app still connects your agents or this computer, the step lists what is on its way.
+  </Step>
+</Steps>
+
+The app always asks before it installs something here. What a server may install is in **Settings → This computer**, where you can take it back. What you connect here also starts with the app from then on. Turn that off for each in **Settings → This computer**.
+
+On Windows, Claude Code, Codex and Antigravity connect from WSL, and your projects need a computer with Linux or macOS: [WSL on the same computer](/get-started/windows-worker) or [a server](/get-started/cloud-server). The setup shows the commands for both.
 
 ## Several servers
 
