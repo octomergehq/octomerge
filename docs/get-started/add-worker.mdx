@@ -261,7 +261,7 @@ While a worker is stopped, its checkouts can change: files edited directly on th
 otti-worker start --label my-laptop --initial-sync reset
 ```
 
-The reset applies to that start only: later starts, including automatic update restarts, merge. A start that fails before it finished, for example because the server can't be reached, is tried again with the reset. The account workspace around the checkouts is not reset. `otti workspace reset` resets the checkouts of a running worker the same way.
+The reset applies to that start only: later starts, including automatic update restarts, merge. A start that fails before it finished, for example because the server can't be reached, is tried again with the reset. If you stop the worker before it has reset every checkout, start it with the option again: a start without it merges the checkouts that were not reset yet, and so publishes their changes. The account workspace around the checkouts is not reset. `otti workspace reset` resets the checkouts of a running worker the same way.
 
 If a reset stops part way, for example because the server could not be reached or a file could not be deleted, the checkout shows as blocked in `otti workspace status` (`reset_unfinished`, with what stopped it). Nothing needs to be done unless the message names a cause to fix: the worker finishes the reset the next time the checkout is used or its history is synchronized, and when it starts. Until then nothing in the checkout is used or sent.
 
