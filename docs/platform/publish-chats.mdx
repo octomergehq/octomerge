@@ -32,7 +32,7 @@ Visitors see what a teammate sees of a chat you share with a team ([Reading a sh
 - **Commands and other tool calls**, with what they printed or returned: the files the agent read, the code it changed, or a list of your variables, for example. Only the secrets you saved in Octomerge read `[redacted]` in what commands printed ([Secrets in what others read](/platform/shell-environment#secrets-in-what-others-read)).
 - **Everything written later**, until you unpublish the chat, with every sub-agent's whole chat.
 - **Files** its messages link, attach or save, exactly as they were then ([Files](#files)), and the plan it shows.
-- **Names**: the workers it runs on, your other chats and the teammates whose messages reached it, and paths and other details in what you and the agent wrote.
+- **Names**: your other chats and the teammates whose messages reached it, and computers, paths and other details in what you and the agent wrote or a command printed.
 - **Questions** the agent asked you, with your answers, and messages you queued or steered.
 - **Usage**: the models it ran on, their tokens and the estimated cost.
 - **You**: your name, handle and picture, and the chat's project, branch, repository, linked issues and pull request.
@@ -62,8 +62,9 @@ These stay out, also of chats you published before:
 - **The agent's summary** when the chat's context is [compacted](/platform/workspace-chats#long-conversations), since it can repeat your instructions in the agent's own words. The messages that go with it stay.
 - **Files** that older chats show as **Added context**.
 - **Your model connections**: visitors read which model ran, not the name of the connection it came through.
+- **Your computers**: the names of your workers, remotes and browsers, and the folders commands ran in. A command shows with the time it started, and a step that ran on one of your remotes says **another worker**.
 
-What the agent read, printed or repeated in the chat stays part of it: an `AGENTS.md` or a skill it opened, the list of your skills, which agents look up when they start, or a rule it names in an answer. The project's `AGENTS.md` is also a file of the branch, so it shows with the [branch's code](#show-the-branchs-code), if you show that. Teammates you [share a chat with](/platform/teams#share) see your instructions as before.
+What the agent read, printed or repeated in the chat stays part of it: an `AGENTS.md` or a skill it opened, the list of your skills, which agents look up when they start, a rule it names in an answer, or a computer's name that a command such as `hostname` printed. The project's `AGENTS.md` is also a file of the branch, so it shows with the [branch's code](#show-the-branchs-code), if you show that. Teammates you [share a chat with](/platform/teams#share) see your instructions and your computers' names as before.
 
 ### Sub-agents {#subagents}
 
