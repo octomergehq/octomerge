@@ -111,3 +111,13 @@ The folder is the branch itself, kept in step with every worker in both directio
 ## Updates
 
 The app checks for a new version when it starts and every four hours (**Settings → This computer → Check now** checks at once). Installed from the `.dmg` or `.zip` on macOS, the Windows installer or an AppImage, it downloads the new version in the background and offers **Restart to update** in the tray's menu and in **Settings → This computer**; on macOS a downloaded update also installs when you quit the app. Installed from a `.deb`, a `.tar.gz` or the Windows `.zip`, it tells you a new version is available and links its download.
+
+## Uninstalling on Windows
+
+Uninstall Octomerge in Windows' own **Settings → Apps**. The app quits first, so what your agents run on this computer gets time to clean up. The uninstaller then deletes the app, everything it downloaded, its links and its start at login. Check **Also delete my settings** to delete the app's settings too. Without it, a later install finds your servers and your choices for this computer again.
+
+What your agents left on this computer stays:
+
+- **The logs and artifacts of this computer's remote**, in `%USERPROFILE%\.local\share\otti-desktop`. To delete them and take the remote off your lists, remove it in **Settings → Workers** before you uninstall the app ([A machine's settings](/get-started/add-worker#a-machine’s-settings)).
+- **Your browser's Chrome profile**, with its sign-ins and downloads, in `%USERPROFILE%\.local\share\otti-browser`. The Chrome your agents used stays open too. Quit it, and delete the folder if you no longer need it.
+- **The computer's sign-in**, which `otti` and `otti-browser` use as well. To sign the computer out, choose **Sign out** in the app's **Settings → This computer** before you uninstall it.
