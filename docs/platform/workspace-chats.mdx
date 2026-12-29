@@ -10,7 +10,7 @@ After signing in, you land on **New Chat**. To set up another project, choose **
 The sidebar shows your chats, by project. Over them is what you start from:
 
 - **New chat** opens New Chat, where you choose a project and a branch and write the first message. The button beside it hides the sidebar.
-- **Search** (`/search`, shortcut **⌘K** / **Ctrl+K**) finds chats by what was said in them ([Search your chats](#search-your-sessions)).
+- **Search** (`/search`, shortcut **⌘K** / **Ctrl+K**) finds chats by what was said in them ([Search your chats](#search-your-sessions)). To find a chat or project by its name, use the field over the list ([Finding a chat or project by name](#finding-a-chat-or-project-by-name)).
 - **Needs you** says how many of your chats wait for you: they ask you something, have a result you haven't seen, or stopped until you resume them. Select it to show only those, and again to show every chat.
 
 Under them is a bar with the pages you may want at any time. They open beside your chats:
@@ -32,7 +32,7 @@ While a page of **Settings** is open, Settings' pages take the place of your cha
 
 To hide the sidebar, select the button beside **New chat** (in [the desktop app](/get-started/desktop) on a Mac, beside the window's buttons). What stands around your chats stays as a narrow column of icons, each with its name when you point at it. Drag the sidebar's right edge to resize it. Your browser remembers whether the sidebar is hidden, and its width. The width is limited to leave room for the main content and adapts to smaller windows without forgetting your choice. You can also focus the edge with Tab and use Left/Right arrow keys (Shift for larger steps), Home for the minimum, or End for the maximum. Double-click the edge to restore the default width.
 
-On a phone, the sidebar is a screen of its own, one step back from every page ([On a phone](#on-a-phone)). Its tabs are along the bottom: **Chats**, with how many need you, **Projects**, **Teams**, **Settings** and **More**, with **New chat** above them. **Needs you** is over your chats; **Search**, **Branches** and **All chats** are at the top, and your account and the other pages under **More**. When you come back to it, it shows the same tab, scrolled where you left it, and the chat, project or page you came from is still marked.
+On a phone, the sidebar is a screen of its own, one step back from every page ([On a phone](#on-a-phone)). Its tabs are along the bottom: **Chats**, with how many need you, **Projects**, **Teams**, **Settings** and **More**, with **New chat** above them. **Find a chat or project** and **Needs you** are over your chats; **Search**, **Branches** and **All chats** are at the top, and your account and the other pages under **More**. When you come back to it, it shows the same tab, scrolled where you left it, and the chat, project or page you came from is still marked.
 
 ### The list
 
@@ -73,6 +73,16 @@ On a phone or a tablet, press and hold a chat, a folder or a project until it li
 
 A project's icon is letters on a colour, or an emoji. Octomerge picks the letters and the colour: the first letters of the repository's name, and a colour that sets the project apart from your others with the same letters. To choose it yourself, open the project's menu (**⋯**) in the sidebar, under **All projects** or in the project's header, and select **Change icon…**. Choose a **Color**, and write one or two letters or an emoji, or select one of the emoji shown. **Automatic**, and an empty field, go back to what Octomerge picks. An emoji has no colour behind it unless you choose one; its first choice is **None**. The icon stands before the project's name in the sidebar, under **All projects**, in the project menu on **New Chat** and in **All chats**. Every device of yours shows it; your teammates see the automatic one.
 
+#### Finding a chat or project by name
+
+Type in **Find a chat or project**, over the list, to see only what matches. Each word must be in a chat's name, its project's name or the name of the folder it is in, in any case: `storefront login` finds the chats about login in the project `storefront`. The name of a project's repository counts too. What matched is marked in yellow.
+
+A project or folder whose own name matches comes first, with its five latest chats and **10 more** under them. The other projects and folders show the chats that match.
+
+Press **/** to get to the field from anywhere that doesn't take text. Enter opens the first chat found, Down moves into the list, and Escape clears the field. What you typed stays while you open chats from the list, and is gone when you reload the page. **Needs you** and what you chose under **View** apply at the same time.
+
+The field looks through all the chats in your sidebar, by name only. To look through what was said in them, or for an archived chat, use [Search](#search-your-sessions): when nothing matches, the list offers to search your messages for the same words. Sub-agents are found by name in **All chats**.
+
 #### Filtering and grouping the list
 
 **Needs you** over the list shows only your chats that wait for you: they ask you something, have a result you haven't seen, or stopped until you resume them. Its number counts them whatever else the list shows. It is off again when you reload the page.
@@ -83,10 +93,10 @@ A project's icon is letters on a colour, or an emoji. Octomerge picks the letter
 - **Sort by**: **Latest activity**, **Created** or **Name**.
 - **Whose** (when you are in a team): **Everyone**, **Mine**, or one of your teams, to show only that team's other members' chats that are shared with it. With a team chosen, the list holds only the projects where that team has chats; your own chats, pinned ones included, and your projects' other rows are left out.
 - **Status**: **Unseen**, **Asking**, **Running**, **Waiting**, **Stopped**, **Done** and **Draft**, each with the icon the list has for it. With several on, a chat shows when it matches any of them.
-- **Name**: a name to look for, where you can also write a filter ([Writing a filter](#writing-a-filter)).
+- **Filter**: a filter you write, such as `pr:open` ([Writing a filter](#writing-a-filter)).
 - **Customize sidebar**: the page where you make a layout of your own ([A sidebar of your own](#a-sidebar-of-your-own)).
 
-While something narrows the list, the projects with matching chats are open with all of them, the others are left out, and the top of the list says how many match, such as **3 of 120 chats** (with **Mine** alone, **Your 120 chats**). **Clear** beside it shows every chat again, with the list where you had scrolled to, and **View** says how many of its filters are on. While **Needs you** or **Unseen** is on, a line under that says how many of your chats are unseen, with **Mark all as seen** ([Unseen chats](#unseen-chats)). Your browser remembers what you chose under **View**.
+While something narrows the list, the projects with matching chats are open with all of them, the others are left out, and a line over the list says how many match, such as **3 of 120 chats** (with **Mine** alone, **Your 120 chats**). **Clear** at its end shows every chat again, with the list where you had scrolled to, and **View** says how many of its filters are on. While **Needs you** or **Unseen** is on and a chat is unseen, the line also has **Mark all as seen** ([Unseen chats](#unseen-chats)). Your browser remembers what you chose under **View**.
 
 - **Projects** lists your chats under their projects and in your folders.
 - **Branches** lists a project's chats under a heading for each of their branches, with the branch's mark, **+** for a new chat on it and the branch's menu. An open project shows its five most recently active branches, each with its five latest chats: **10 more** under a branch's chats shows ten more of them, and **10 more branches** under the last branch ten more branches.
@@ -198,7 +208,7 @@ A chat is seen while it is open and on screen: when you open it, when its run en
 
 ### Writing a filter
 
-Under **View** over the list, the **Name** field finds the chats whose name contains what you type, in any case, and takes a filter too. A filter covers all your chats, not only the ones shown, and matches a chat by its name. `sidebar bug` finds the chats whose name contains both `sidebar` and `bug`, and `"fix the bug"`, in quotes, the exact phrase. Words combine with these filters, for example `ios not done`:
+Under **View** over the list, the **Filter** field takes a filter. To find a chat or project by its name alone, [type it over the list](#finding-a-chat-or-project-by-name) instead. A filter covers all your chats, not only the ones shown, and its words match a chat by its name, in any case. `sidebar bug` finds the chats whose name contains both `sidebar` and `bug`, and `"fix the bug"`, in quotes, the exact phrase. Words combine with these filters, for example `ios not done`:
 
 - `needs-you`: your chats that wait for you: they ask you something, are unseen, or stopped until you resume them.
 - `unseen` or `seen`: unseen or seen chats.
