@@ -292,10 +292,10 @@ not change the worker's setup.
 
 ## Delete it
 
-While the VM still runs, remove the worker with **Shut down or remove…** in its settings under **Settings → Workers** (**Remove it**), or `otti account workers remove beam-1 --keep-files`: it publishes what it hasn't published yet, stops, leaves your lists and loses its sign-in (listed under **Settings → CLI & API → Authorized devices** as **Only beam-1**). Then delete the VM with `beam vm rm beam-1` (or from Beam's dashboard), which deletes its root disk; remove any saved snapshots separately with `beam vm snapshot rm`. Removed while the VM is stopped, the worker can't publish anything first. Then, in Octomerge and Beam:
-
-- stop or delete its keep-alive chat;
-- revoke the Beam API key in Beam's dashboard once no worker VM needs it.
+1. **Start the VM** if it is stopped or paused, and wait until **Settings → Workers** shows the worker as connected. Removed while it isn't, the worker can't publish anything first.
+2. **Remove the worker** with **Shut down or remove…** in its settings there (**Remove it**), or `otti account workers remove beam-1`. It publishes what it hasn't published yet, stops, deletes its files, leaves your lists and loses its sign-in (listed under **Settings → CLI & API → Authorized devices** as **Only beam-1**). When it can't publish everything, it changes nothing and says what is missing.
+3. **Delete the VM** once the worker is removed, with `beam vm rm beam-1` (or from Beam's dashboard), which deletes its root disk. Remove any saved snapshots separately with `beam vm snapshot rm`.
+4. **Clean up:** stop or delete the worker's keep-alive chat, and revoke the Beam API key in Beam's dashboard once no worker VM needs it.
 
 ## If something goes wrong
 

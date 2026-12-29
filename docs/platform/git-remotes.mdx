@@ -136,7 +136,7 @@ Commands Octomerge runs on the worker can read the key and credential files Octo
 
 ## What Octomerge reads and fetches from the remote
 
-Octomerge shows how each branch stands against the remote's branch of the same name: in step, commits not pushed, commits behind, or diverged, in the sidebar (**↑2** on a chat's row, the rest in its card), in the branch's header and on its **Git** page, which always agree. To know, it reads the heads of the remote's branches, all of them in one request, and keeps those of your project's branches: after a chat finishes, after Pull and Push, when you open a branch, and every few minutes while the project is in use. When a read fails, Octomerge keeps what the last read said and adds **Remote unavailable**, with why and when the remote was last read.
+Octomerge shows how each branch stands against the remote's branch of the same name: in step, commits not pushed, commits behind, or diverged, in the sidebar (**↑2** on a chat's row, the rest under **Details** in its menu), in the branch's header and on its **Git** page, which always agree. To know, it reads the heads of the remote's branches, all of them in one request, and keeps those of your project's branches: after a chat finishes, after Pull and Push, when you open a branch, and every few minutes while the project is in use. When a read fails, Octomerge keeps what the last read said and adds **Remote unavailable**, with why and when the remote was last read.
 
 When a branch on the remote has commits Octomerge doesn't have, because someone pushed them from outside Octomerge (a teammate, CI, the host's web editor), Octomerge fetches those commits to count them:
 
@@ -246,6 +246,8 @@ With an account key:
 If you reach many repositories on one host over HTTPS, save its credential once instead of one per project: **Settings → Git → HTTPS hosts → Add host**, with the host name (and `:port` if its HTTPS port isn't 443), a username and an access token. Every HTTPS remote on that host without credentials of its own uses it, and so do your agents' git commands anywhere. **Check access** with a repository path tests reading it and a dry-run push.
 
 An account credential acts as you on its host, with everything your token can reach there; a project's own token can be narrower, which is why it takes precedence. Removing a credential that projects use lists them and asks for confirmation; they then reach their remote without credentials until you give them some.
+
+After you add, replace or remove a credential, the projects that use it no longer show their last **Check access**, which was made with the one before: choose **Check access** in a project's **Repository** settings to see what the new one can do.
 
 ## Host kinds
 
