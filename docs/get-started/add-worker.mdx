@@ -142,7 +142,7 @@ The Bun under **Tools** is the one agents' commands run, which need not be the B
 
 Terminals (the **Shell** page and `otti shell`) work on macOS and on Linux with glibc 2.28 or newer (Debian 10, Ubuntu 20.04, RHEL 8 and newer), on x64 and arm64: the worker ships prebuilt binaries for them, so the machine needs no compiler. On musl systems such as Alpine Linux, and on other CPUs, the worker still connects and runs agent commands and file tools, but opens no terminals: it says so when it starts, and the **Shell** page shows the reason when you open one. An automatic update never takes terminals away from a worker that has them.
 
-Bun doesn't run `node-pty`'s install scripts (`bun pm untrusted` lists them): the worker needs neither, since `node-pty`, which opens the terminals, ships its binaries prebuilt.
+Bun runs no install script for the worker, and it needs none: `node-pty`, which opens the terminals, comes with the worker, its binaries prebuilt.
 
 ### Describe a worker
 
@@ -278,7 +278,7 @@ When the worker stops, its log says who asked, as far as the worker can tell. A 
 
 ## Where the worker keeps its state
 
-A worker keeps its state, your checkouts among it, in its root: `--root`, else `OTTI_WORKER_ROOT`, else `~/.local/share/otti`. It keeps the output of the commands it runs only until Octomerge has it: it copies an agent's command's output to Octomerge when the command ends and deletes its own copy a day later, and deletes a terminal's output seven days after the terminal ended ([Command output](/platform/persistence#command-output)). Each worker that uses a root has a directory of its own there, under `personal/`, and its workspace, the directory agents know as `OTTI_ROOT`, is in that directory's `workspace/`, named after the server's installation. A root that is a symbolic link is used where the link leads. On a machine you no longer use, delete the worker's directory: it may hold your secrets. Removing the worker while it is connected does that for you ([A machine's settings](#a-machine’s-settings)).
+A worker keeps its state, your checkouts among it, in its root: `--root`, else `OTTI_WORKER_ROOT`, else `~/.local/share/otti`. It keeps the output of the commands it runs only until Octomerge has it: it copies an agent's command's output to Octomerge when the command ends and deletes its own copy a day later, and deletes a terminal's output seven days after the terminal ended ([Command output](/platform/persistence#command-output)). Each worker that uses a root has a directory of its own there, under `personal/`, and its workspace, the directory agents know as `OTTI_ROOT`, is in that directory's `workspace/`, named after the server's installation. A root that is a symbolic link is used where the link leads. On a machine you no longer use, stop the worker, then delete its directory: it may hold your secrets. Never delete it while the worker runs. The worker would take your files for deleted and delete them on your other workers too. Removing the worker while it is connected does all of that for you ([A machine's settings](#a-machine’s-settings)).
 
 ### Moving the worker root
 
@@ -346,7 +346,7 @@ The worker's shells and terminals belong to a separate keeper process, which Set
 
 The worker and its bundled `otti` switch together. Credentials, labels and workspace files stay in place, and a worker never updates to a release that wouldn't find its state or its sign-in where they are: if your environment selects such a release, the worker stays on its own and its log says why. The worker briefly disconnects and reconnects, and failed installations leave the current version running and retry after five minutes. Automatic restarts do not repeat an initial `--initial-sync reset`.
 
-Updates use npm and private version directories beneath the worker's state root; they do not need root access or replace globally installed commands. They download from the npm registry your environment names (`npm.octomerge.dev` for octomerge.dev). Your terminal's separate global `otti` installation remains managed by your package manager. The installed `otti-worker` stays the worker's launcher: on later starts, including when a service starts it, it runs the updated version. Installing another version with Bun replaces the launcher, and the next start runs that version.
+Updates use npm and private version directories beneath the worker's state root; they do not need root access or replace globally installed commands. They download from the npm registry your environment names (`npm.octomerge.dev` for octomerge.dev). Each release contains the exact versions of the third-party packages it was tested with, so neither an install nor an update picks up newer ones. Your terminal's separate global `otti` installation remains managed by your package manager. The installed `otti-worker` stays the worker's launcher: on later starts, including when a service starts it, it runs the updated version. Installing another version with Bun replaces the launcher, and the next start runs that version.
 
 To turn automatic updates off, start the worker once with `--no-auto-update`, using the same label, environment and root:
 
