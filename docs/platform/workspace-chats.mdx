@@ -163,7 +163,7 @@ Every chat in the list has a menu (**⋯**); the chat's top bar has the same men
 - **Search chat** (in the chat or preview's top bar): search its full history (**⌘⇧F** / **Ctrl+Shift+F** in the chat);
 - **Expand all tool work** (in the chat or preview's top bar): open every run of tool work and every tool call in the transcript, for example to follow an agent's work in detail. Your browser remembers it for all chats until you choose it again;
 - under the name of the chat's branch (project chats): **Code**, **Git** and **Shell**, which open the branch's pages, **Branch settings**, **Share…** to share the chat with a team or [specific members](/platform/teams#share-with-specific-members) of it, or its branch or project with a team, or to publish the chat to the web (on phones it says who can read the chat), **Archive branch…** and **Delete branch…**. Their dialogs say how many chats and sub-agents go along with the branch. After a deletion failed, **Retry deletion…** takes the place of **Delete branch…**;
-- **Delete chat…** (a sub-agent's menu has **Delete sub-agent…**): delete it for good, after you confirm. Within minutes Octomerge erases what it stored: its messages, tool results, images and files, the output of its agents' commands, and its record of the agent's work. Forks of the chat and its sub-agents are separate chats and stay. Your workers and remotes delete the chat's artifacts folder too, with the uploads, screenshots, downloads and reports in it: at once when they are connected, otherwise when they next connect. To keep those files, archive the chat instead ([When the chat is deleted](/platform/artifact-storage#when-the-chat-is-deleted)). A deleted chat can't be restored: Octomerge keeps deleted data in its backups, usually for up to 8 days, so it can recover from a failure, and a recovery never brings back something you deleted ([Deleted data and backups](/platform/persistence#deleted-data-and-backups)). Deleting a branch or a project deletes its chats in the same way.
+- **Delete chat…** (a sub-agent's menu has **Delete sub-agent…**): delete it for good, after you confirm. While its agent works, or waits for something and goes on by itself, the chat can't be deleted, and nothing in it is stopped: select **Stop** first. Commands the agent left running are stopped when you delete the chat. While one of them runs on a worker that isn't connected, the chat can't be deleted either: connect the worker first, or remove it from your account. Within minutes Octomerge erases what it stored: its messages, tool results, images and files, the output of its agents' commands, and its record of the agent's work. Forks of the chat and its sub-agents are separate chats and stay. Your workers and remotes delete the chat's artifacts folder too, with the uploads, screenshots, downloads and reports in it: at once when they are connected, otherwise when they next connect. To keep those files, archive the chat instead ([When the chat is deleted](/platform/artifact-storage#when-the-chat-is-deleted)). A deleted chat can't be restored: Octomerge keeps deleted data in its backups, usually for up to 8 days, so it can recover from a failure, and a recovery never brings back something you deleted ([Deleted data and backups](/platform/persistence#deleted-data-and-backups)). Deleting a branch or a project deletes its chats in the same way.
 
 Sub-agents have no **Mark as unread** and no **Archive chat**: their results reach the chat that started them, and they archive with it.
 
@@ -184,7 +184,7 @@ Under **View** over the list, the **Name** field finds the chats whose name cont
 - `draft`: chats where a [draft](#drafts) waits, yours or an agent's, in the chat or one of its sub-agents.
 - What the agents do: a chat matches when its agent, or one of its sub-agents, does it.
   - `asking`: it asked you something you haven't answered yet, whatever it does meanwhile.
-  - `running`: it is working, starting or stopping, or recovering interrupted work.
+  - `running`: it is working, starting or stopping, or continuing after an interruption.
   - `waiting`: it waits to continue by itself, such as for a timer, its sub-agents, the model provider or its worker.
   - `stopped`: it stopped before finishing: you stopped it, its model failed, or its recovery waits for you.
   - `done`: its agent finished its task and asks you nothing. Only the chat's own agent counts, not its sub-agents'.
@@ -263,6 +263,8 @@ When the agent is busy, the prompt's delivery picker offers **Queue**, **Steer**
 Each queued message is a compact card of two rows: its text (up to two lines), when it was queued in your local time (the time, or the day for an earlier one), its handle and its menu, then how it waits, the model, effort and worker it runs on, and **Force now** (its icon alone on a narrow screen). Hover over the time to see the full date, time and time zone, and over the model for its provider. Select the text to read the whole message, in a dialog that doesn't change or send it. The original queue time stays the same when you edit the message or change delivery mode. **Queue** waits for the current turn to finish; **Steer** joins the next model request. A wait is part of the turn: while the agent waits, for example for its sub-agents, a queued message waits until the whole turn ends, which can take hours, and **Steer** reaches the agent now. The agent is told that queued messages wait for it, and who sent them, each time it resumes from a wait. **Force now** interrupts the current tool round and continues from that message; a chat that waits for its worker or for maintenance offers it only once it goes on. To change a queued message, choose **Edit** in its menu: see [Edit a message](#edit-a-message). The agent receives queued messages in the order the queue shows them. To change it, drag a card by its handle (the grip beside its menu), with a mouse or a finger, choose **Move up** or **Move down** in its menu, or focus the handle and press ↑ or ↓.
 
 **Stop** ends the agent's work, not the commands it started. Servers, workers, builds and other processes keep running, as they do when the model provider fails and the chat stops by itself. A compact banner above the chat input shows how many processes are running (on a large screen, [the chat's sidebar](#the-chat’s-sidebar-on-a-large-screen) lists them in its **Commands** tab instead). Select it to open the process list, then select a command to follow it as a terminal: the prompt with the worker, the directory and the time it started, the command, then everything it writes, stdout and stderr in the order it writes them. A line from stderr is marked in the margin. When the command ends, the prompt comes back with how it ended, such as its exit code and how long it ran. **Copy** copies the command, its output or both, and **Wrap** turns off line wrapping for wide output. With just one process, the banner shows its description and command preview and opens its details directly. The viewer fills the screen on mobile. Use **Stop** on a process or **Stop all** in the list and confirm to end them, or ask the agent to after you resume. A stopped process gets SIGTERM (a terminal gets a hangup) and 10 seconds to shut down before it is killed, so it can release its locks and save its state.
+
+**Stop** also works within seconds while a worker or browser is connected but doesn't answer, for example because it is overloaded. An action it hadn't taken yet is cancelled and never runs. One it had taken gets 4 seconds to answer. After that the chat stops: a read shows as failed, anything else as **outcome unknown**. When the chat continues, the agent checks whether the action took effect before doing it again ([Recover an interrupted chat](#recover-an-interrupted-chat)). A message you send with **Force** interrupts such an action in the same way. A move to another worker, a new branch and a step on a computer's screen that a worker has begun finish first.
 
 A stopped chat stays stopped until you send it a message or select **Resume**. The same holds for the sub-agents the Stop reached: those still working, and any sub-agent between the chat and them. Nothing that happens meanwhile restarts them. A sub-agent finishing, a command exiting, a transfer completing and other notices are kept, and the agent reads them first when it continues. They don't stop you from going back with **Continue from here** or **Edit message**: the agent reads them when it continues from the point you chose. A message from another agent, such as the chat that started a sub-agent, continues it like yours does.
 
@@ -529,7 +531,7 @@ While the agent works, its current run of tool work stays open under **Working**
 
 While the agent waits for its model to respond, the **Working** line also says so and for how long, such as **Working · 3 tool calls · 1m 12s · Waiting for model response · 11s** (**Connected; waiting for model output** once the model's provider has started its response). Without a run of tool work, for example right after you send a message, the same status shows on its own line below the last message. It goes away as soon as the model's reply starts to show.
 
-The current position of the chat, its **Head**, a point where it branches (‹ 1/2 ›) and a call without a result always show as their own row, so a folded line never hides them. One divider closes each turn: it names the model and effort the agent ran on, as the chat input's model chip shows them, and the worker it ran on, then when the turn ended and how long it took. Point at the model for its provider and model ID. A sub-agent's start row in the transcript names its model the same way, with the effort's name (**GPT Astra 6 · High**), and a chat shared with you shows the display names its owner gave the models, without the workers it ran on ([Teams](/platform/teams#reading-a-shared-session)).
+A point where the chat branches (‹ 1/2 ›) and a call without a result always show as their own row, so a folded line never hides them. One divider closes each turn: it names the model and effort the agent ran on, as the chat input's model chip shows them, and the worker it ran on, then when the turn ended and how long it took. Point at the model for its provider and model ID. A sub-agent's start row in the transcript names its model the same way, with the effort's name (**GPT Astra 6 · High**), and a chat shared with you shows the display names its owner gave the models, without the workers it ran on ([Teams](/platform/teams#reading-a-shared-session)).
 
 The tool call, its result and each message have a menu (**⋮**) with **Continue from here** (on a result, **Continue from this result**), **Fork chat from here** and **Copy reference**; your messages also have **Edit message**, and messages have **Pin message** ([Pin a message](#pin-a-message)) and **Copy message**. On a desktop the menu appears when you point at the message. **Copy reference** copies the link to that place in the chat, which opens the chat there. Paste it into a chat to point your agent at it: `otti conversation inspect-node` reads the message from the link alone.
 
@@ -593,12 +595,16 @@ If nobody answers within a minute, Octomerge emails you what is asked, with a li
 
 ## Recover an interrupted chat
 
-During automatic recovery, the chat says it is checking saved results and shows
-the next scheduled check when it is waiting. Your accepted messages are retained.
+An interrupted chat continues by itself. When a machine the agent uses doesn't
+answer, for example because it was switched off, the chat names it, such as
+**Waiting for laptop to answer**, and continues once it answers. After
+another interruption it says **Continuing after an interruption**. The messages
+you sent before are kept, and it takes new ones once it has continued.
 To end the task instead, select **Stop** in the chat input, as while the agent
 works: Octomerge checks nothing further and starts nothing new, and an action whose
 outcome it had not confirmed reaches the agent as **Outcome unknown** when the
-chat continues.
+chat continues. To go on without a machine that is gone, select **Stop**, then
+send a message that says so.
 
 Sometimes Octomerge cannot tell whether an action took effect: a server failed after
 receiving a request, a worker never reported a result, or an action ran past its
@@ -848,7 +854,8 @@ make it grow are refused until it is under them again.
 The menu (**⋮**) of a message, a tool call or a result has **Continue from
 here** (on a result, **Continue from this result**), which moves the
 chat to it, and **Fork chat from here**, which copies the
-chat up to it into a new chat. Later steps stay readable, faded, on
+chat up to it into a new chat. Later steps stay readable, faded, below a line
+that says **Continues from here**, and then on
 their branch (‹ 1/2 ›); their menus still work, so **Continue from this result**
 there brings you back. Continuing from a tool call leaves the call without a
 result: its row shows **No result**. Files on disk are unchanged. When the
@@ -967,8 +974,8 @@ Select a result to load and highlight its message. Use the arrows or **Enter** /
 fetches the next page. **Refresh search** includes newly saved messages. Search
 shows loading, no-results, and retry states without downloading the full history.
 
-Searching another branch only changes what you are viewing; it does not move
-the chat head or change files. **Escape** closes search. Use the
+Searching another branch only changes what you are viewing; it does not change
+where the chat continues from, or any file. **Escape** closes search. Use the
 **Scroll to latest messages** button to return to the live chat.
 
 ## Pin a message
