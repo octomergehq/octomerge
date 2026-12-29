@@ -1,20 +1,20 @@
 ---
 title: "Open source"
-description: "Octomerge's clients, Otti Desktop, the web app and Otti Connect are open source under the MIT License."
+description: "Octomerge's clients, the desktop app, the web app and Octomerge Connect are open source under the MIT License."
 ---
 
-Everything Octomerge runs on your computers is open source under the MIT License: the command-line clients, the worker, the browser client, Otti Desktop and Otti Connect. So is the web app you use at octomerge.dev and inside Otti Desktop. You can read what runs on your machines, what it stores, how it keeps your sign-in, what it sends and how it updates, build it yourself, and run your own build.
+Everything Octomerge runs on your computers is open source under the MIT License: the command-line clients, the worker, the browser client, the desktop app and Octomerge Connect. So is the web app you use at octomerge.dev and inside the desktop app. You can read what runs on your machines, what it stores, how it keeps your sign-in, what it sends and how it updates, build it yourself, and run your own build.
 
 | Repository | What it holds |
 | --- | --- |
 | [octomergehq/otti](https://github.com/octomergehq/otti) | `otti`, `otti-worker`, `otti-browser`, the TypeScript API client `@octomerge/api`, `otti-macos-vm` with the macOS VM app, the worker's and the browser's container images, and the worker's Helm chart |
-| [octomergehq/otti-desktop](https://github.com/octomergehq/otti-desktop) | Otti Desktop, the desktop app |
-| [octomergehq/otti-ui](https://github.com/octomergehq/otti-ui) | The web app: octomerge.dev's interface and Otti Desktop's |
-| [octomergehq/otti-connect](https://github.com/octomergehq/otti-connect) | [Otti Connect](/platform/your-agents), which connects the coding agents signed in on a computer |
+| [octomergehq/otti-desktop](https://github.com/octomergehq/otti-desktop) | The desktop app for macOS, Windows and Linux |
+| [octomergehq/otti-ui](https://github.com/octomergehq/otti-ui) | The web app: octomerge.dev's interface and the desktop app's |
+| [octomergehq/otti-connect](https://github.com/octomergehq/otti-connect) | [Octomerge Connect](/platform/your-agents), which connects the coding agents signed in on a computer |
 
 The server, which runs your agents and keeps your workspace, isn't open source.
 
-The repositories follow octomerge.dev's releases: each release of octomerge.dev adds its changes to them. A tag `v<version>` marks the commit a published release was built from: in octomergehq/otti, each release of the clients; in octomergehq/otti-desktop, each release of Otti Desktop, once octomerge.dev's releases include its source.
+The repositories follow octomerge.dev's releases: each release of octomerge.dev adds its changes to them. A tag `v<version>` marks the commit a published release was built from: in octomergehq/otti, each release of the clients; in octomergehq/otti-desktop, each release of the desktop app, once octomerge.dev's releases include its source.
 
 ## License and names
 
@@ -26,9 +26,9 @@ Each repository's README says how to build and run it. The worker and the browse
 
 The packages you install come from the same source: Octomerge builds each release from it and publishes it to its npm registry, `npm.octomerge.dev`.
 
-## Your own interface in Otti Desktop
+## Your own interface in the desktop app {#your-own-interface-in-otti-desktop}
 
-The web app in Otti Desktop is your server's own, so it always matches the server. A build of Otti Desktop from source can show another interface instead, such as your own build of otti-ui: in **Settings → This computer → UI source**, choose **A local UI** and give its folder (with `index.html`) or a development server on `http://localhost`. The API stays your server's, and your interface doesn't update itself: build it from the commit that matches your server's release.
+The web app in the desktop app is your server's own, so it always matches the server. A build of the desktop app from source can show another interface instead, such as your own build of otti-ui: in **Settings → This computer → UI source**, choose **A local UI** and give its folder (with `index.html`) or a development server on `http://localhost`. The API stays your server's, and your interface doesn't update itself: build it from the commit that matches your server's release.
 
 ## Contributing
 

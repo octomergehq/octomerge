@@ -57,7 +57,7 @@ Turn it off in the same place, and visitors no longer see them: a page somebody 
 
 These stay out, also of chats you published before:
 
-- **The system prompt**, which holds your account's `AGENTS.md`, the project's and your [private instructions](/platform/agent-instructions-and-skills#private-project-instructions) for it. Where it would stand, the **Usage** tab, the chat's text and `otti` say that it isn't shown.
+- **The system prompt**, which holds your account's `AGENTS.md`, the project's and your [private instructions](/platform/agent-instructions-and-skills#private-project-instructions) for it. Where it would stand, the **Usage** tab, the chat's text and the command line say that it isn't shown.
 - **Your MCP servers**: their names and the tools they offer.
 - **The agent's summary** when the chat's context is [compacted](/platform/workspace-chats#long-conversations), since it can repeat your instructions in the agent's own words. The messages that go with it stay.
 - **Files** that older chats show as **Added context**.
@@ -88,7 +88,7 @@ The page has the chat's plan, its open questions, its queued messages and the co
 
 A published chat you don't own has **Report** at the bottom of its page: it opens an email to the people who run the installation, with the page's link in it. An installation without a contact address doesn't show it.
 
-An administrator can take a published chat off the web. Its link then stops working, for its sub-agents too. The chat stays its owner's, who reads the reason in the **Share…** dialog and can publish the chat again only once an administrator allows it.
+An administrator can take a published chat off the web. Its link then stops working, for its sub-agents too. The chat stays its owner's, who gets an email with the reason, what it breaks and how to object, and reads the same in the **Share…** dialog. They can publish the chat again only once an administrator allows it.
 
 ## Give it to another agent
 
@@ -107,9 +107,9 @@ The text starts with a short header: the chat's name, whose it is, its links, wh
 
 as `otti conversation`'s `--tools` and `--raw` do; both with `?tools&raw`, in quotes in a shell: `curl -s 'https://octomerge.dev/p/SESSION_ID.txt?tools&raw'`. The system prompt [stays out](#what-stays-out). Anyone with the link reads the text as they read the page, until you unpublish the chat: then its text link answers as for a chat that doesn't exist. Search engines don't list it.
 
-## Read it with otti
+## Read it from the command line {#read-it-with-otti}
 
-`otti` reads a published chat by its link or its chat ID, as it reads a teammate's shared chat, also without signing in:
+The command line reads a published chat by its link or its chat ID, as it reads a teammate's shared chat, also without signing in:
 
 ```bash
 otti conversation https://octomerge.dev/p/SESSION_ID --last
@@ -122,4 +122,4 @@ otti conversation files SESSION_ID
 otti -s SESSION_ID conversation -f              # follow it live
 ```
 
-A line on stderr first says whose chat it is, with its link (`published` in `--json`). Your agents read a published chat's link the same way, for example when you give it to them in a message. `otti share list` says whether one of your chats is published, with its link and whether it shows its branch's code ([otti](/cli/otti#share-with-a-team-and-show-work-items)).
+A line on stderr first says whose chat it is, with its link (`published` in `--json`). Your agents read a published chat's link the same way, for example when you give it to them in a message. `otti share list` says whether one of your chats is published, with its link and whether it shows its branch's code ([command line](/cli/otti#share-with-a-team-and-show-work-items)).
