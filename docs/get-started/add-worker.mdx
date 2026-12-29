@@ -282,7 +282,7 @@ A worker keeps its state, your checkouts among it, in its root: `--root`, else `
 
 To delete a branch, delete it in Octomerge. If you delete or move a branch's folder, or a whole project's, on one machine, its worker gets the folder from the server again within seconds, with your commits and staged changes, and your other workers keep their files. What only that folder had, such as an ignored `.env` or `node_modules/`, doesn't come back: copy it from where you moved the folder. Don't move the old folder back over the new one, or its files replace what changed on your other machines since.
 
-- If you stop a move half way, nothing in that branch is synchronized on that machine until you delete the rest of the folder, or for an hour. **Settings → Workers** says so.
+- If you stop a move half way, that branch isn't synchronized on that machine until you move the missing files back or delete the rest of the folder. Otherwise the worker copies them from the server again after an hour. **Settings → Workers** says so.
 - A link in the folder's place stops the worker until the link is gone. For more room, put the worker's root on a larger drive instead.
 
 ### Moving the worker root
