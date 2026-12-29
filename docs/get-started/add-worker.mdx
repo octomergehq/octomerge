@@ -280,6 +280,11 @@ When the worker stops, its log says who asked, as far as the worker can tell. A 
 
 A worker keeps its state, your checkouts among it, in its root: `--root`, else `OTTI_WORKER_ROOT`, else `~/.local/share/otti`. It keeps the output of the commands it runs only until Octomerge has it: it copies an agent's command's output to Octomerge when the command ends and deletes its own copy a day later, and deletes a terminal's output seven days after the terminal ended ([Command output](/platform/persistence#command-output)). Each worker that uses a root has a directory of its own there, under `personal/`, and its workspace, the directory agents know as `OTTI_ROOT`, is in that directory's `workspace/`, named after the server's installation. A root that is a symbolic link is used where the link leads. On a machine you no longer use, stop the worker, then delete its directory: it may hold your secrets. Never delete it while the worker runs. The worker would take your files for deleted and delete them on your other workers too. Removing the worker while it is connected does all of that for you ([A machine's settings](#a-machine’s-settings)).
 
+To delete a branch, delete it in Octomerge. If you delete or move a branch's folder, or a whole project's, on one machine, its worker gets the folder from the server again within seconds, with your commits and staged changes, and your other workers keep their files. What only that folder had, such as an ignored `.env` or `node_modules/`, doesn't come back: copy it from where you moved the folder. Don't move the old folder back over the new one, or its files replace what changed on your other machines since.
+
+- If you stop a move half way, nothing in that branch is synchronized on that machine until you delete the rest of the folder, or for an hour. **Settings → Workers** says so.
+- A link in the folder's place stops the worker until the link is gone. For more room, put the worker's root on a larger drive instead.
+
 ### Moving the worker root
 
 `otti-worker move` moves a root, with the state of every worker and remote that uses it, to another directory on the same file system and mount, such as `/var/lib/otti`. The worker keeps its identity, its chats and its checkouts. It isn't available on Windows.
