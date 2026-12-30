@@ -1054,7 +1054,7 @@ Octomerge deletes what you chose, with what can't stand without it:
 | Your answer to a question | With **Delete answer…**, the answer: the question stays, and doesn't ask again. With **Delete question and answer…**, both |
 | A question or a request for environment values that waits for you | The question or request |
 | A card, such as **Model provider usage limit reached**, or a notice | The card or notice |
-| A tool call, once you expand it | The call, with its result |
+| A tool call, once you expand it | The call, with its result. A command also leaves **Commands**, with what it printed |
 | The line that folds tool calls, such as **Worked for 2m 10s** | Every tool call under it. On a phone, expand the line first |
 
 The agent no longer reads what you deleted: its next answer starts from the chat
@@ -1068,7 +1068,8 @@ backups](/platform/persistence#deleted-data-and-backups)). These stay: the files
 attached to it or that its tools wrote, on the worker; forks of the chat that
 already have it; and what the agent wrote about it in other messages.
 
-While the agent works, select **Stop** first. In an
+While the agent works, select **Stop** first. You can delete a command once it
+has ended, or once you have stopped it in **Commands**. In an
 [archived](/platform/archiving) chat, and in one that [one of your
 agents](/platform/your-agents#one-session-per-chat) runs in its own session,
 nothing can be deleted.
