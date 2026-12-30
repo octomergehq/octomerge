@@ -71,7 +71,6 @@ Only you can share your Wrapped, in the app. Your agents can't.
 
 | | Free | Standard, and each member of a team's [Team plan](/platform/teams#the-team-plan) | Pro |
 | --- | --- | --- | --- |
-| [Agents at once](#agents-at-once) | 3 | 10 | 25 |
 | Agents waiting to start | 100 | no limit | no limit |
 | [Storage](#storage): workspace and chats together | 1 GiB | 10 GiB | 50 GiB |
 | [Files in your workspace](#workspace) | 50,000 | 200,000 | 1,000,000 |
@@ -79,7 +78,7 @@ Only you can share your Wrapped, in the app. Your agents can't.
 | [Each project's history](#project-history) | 1 GiB | 1 GiB | 2 GiB |
 | [Archive](#archive) | 1 GiB | 50 GiB | 250 GiB |
 
-How many chats a team shares at a time depends on the team's plan ([Share without the Team plan](/platform/teams#share-without-the-team-plan)).
+No plan limits [how many agents run at once](#agents-at-once). How many chats a team shares at a time depends on the team's plan ([Share without the Team plan](/platform/teams#share-without-the-team-plan)).
 
 When your account holds more than its plan allows, for example because a paid plan ended, nothing is deleted for you.
 
@@ -147,6 +146,6 @@ Free holds up to 20 projects. The other plans have no limit. At the limit, **New
 
 ## Agents at once
 
-Your account runs a limited number of agents at the same time: 10 by default, 3 on Free, 25 on the Pro plan. When your limit is reached, new prompts, wakes and sub-agents wait in a queue and start by themselves as your runs end; the page shows how many wait. A waiting chat says what it waits for, such as **Waiting for another agent to finish**.
+No plan limits how many agents you run at the same time. The server does: on octomerge.dev one account runs up to half of the agents the server has room for, on every plan. Where Octomerge has no plans, an account runs 10 unless an administrator chose another number. When your limit is reached, new prompts, wakes and sub-agents wait in a queue and start by themselves as your runs end; the page shows how many wait. A waiting chat says what it waits for, such as **Waiting for another agent to finish**.
 
 On octomerge.dev the accounts on Free also share a limited number of places for running agents, so that they never take the room of the accounts that pay. When all of them are taken, an agent on Free says **Waiting for a place** and starts by itself when one opens. On Free at most 100 agents wait at once, and more are refused. An Octomerge server also limits how many agents run at once for all of its accounts together ([Agents running at once](/get-started/add-worker#agents-running-at-once)).
