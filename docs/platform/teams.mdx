@@ -5,6 +5,8 @@ description: "Share chats, branches or whole projects read-only with your team, 
 
 A team lets teammates follow agent work in Octomerge. You share a chat, every chat on a branch, or every chat of a project **read-only** with a team, or a chat with [specific members](#share-with-specific-members) of it. Its members read the chat live, with its status, work items and pull request, and can [mention it](#mention-a-session) so their own agent reads it. They can't send messages, answer the agent's questions, stop a chat or the commands it runs, change its code, fork it, or reach your workers: what they read of a worker, such as the chat's files they open and the output of its commands, comes to them through Octomerge ([Reading a shared chat](#reading-a-shared-session)). When a teammate is the one who knows how to follow up, you can give them [prompt access](#prompt-access) to a chat: they then write in it, with files, stop it and answer its questions, as you.
 
+For chats that belong to the whole team, on a machine of the team's, give it [workers of its own](/platform/team-workers).
+
 ## Create a team and invite members
 
 Select **Teams** at the bottom of the sidebar and choose **Create team**. A dot on it means an invitation is waiting for you. Give it a name and a URL: `https://octomerge.dev/t/<url>`. The URL is permanent, because branch links use it. You become the team's admin.
@@ -102,7 +104,7 @@ Sharing something that is already shared changes nothing. `--member` names membe
 
 ## The team page
 
-`https://octomerge.dev/t/<team>` is the team's list of everything shared with it, yours included, drawn like your sidebar's list. Its tabs are **Active**, **Archive**, **Files**, **Members and shares**, **Integrations** and, where Octomerge sells plans, **Billing** ([The Team plan](#the-team-plan)).
+`https://octomerge.dev/t/<team>` is the team's list of everything shared with it, yours included, drawn like your sidebar's list. Its tabs are **Active**, **Archive**, **Files**, **Workers** ([the team's own](/platform/team-workers)), **Members and shares**, **Integrations** and, where Octomerge sells plans, **Billing** ([The Team plan](#the-team-plan)).
 
 **Active** has one line a chat, grouped by repository, the latest activity first. The page is wide, so a line also says whose chat it is and its status in words, such as "Priya Shah · waiting for Priya" or "You · working", the branch it works on, the branch's pull request (a review on other hosts) in the colour of its state, and when it was last active. Every status has its colour. Chats are grouped by the project's repository, so two members' chats on the same repository appear together, also repositories you have no project for; a project without a remote is listed by its owner and name, and a member's chats without a project under **priya's chats**, without a branch or pull request. **Details** in a line's menu (**⋯**) shows the whole name, how long it has had its status, its branch and who reads it, and how many of its sub-agents aren't shared with the team.
 
