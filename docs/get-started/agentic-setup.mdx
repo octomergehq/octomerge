@@ -23,13 +23,13 @@ Octomerge serves three plain Markdown endpoints for coding agents:
 | --- | --- |
 | `https://octomerge.dev/setup.md` | Full agentic setup briefing (initial workspace setup and `#add-a-worker`). |
 | `https://octomerge.dev/agents.md` | Alias returning the same briefing. |
-| `https://octomerge.dev/llms.txt` | Concise index linking to `/setup.md`, `/setup.md#add-a-worker`, and the user manual. |
+| `https://octomerge.dev/llms.txt` | Concise index linking to `/setup.md`, `/setup.md#add-a-worker`, the guides, and the user manual. |
 
 ## What the setup briefing does
 
 1. **Installs the command-line tool and checks readiness.** Your agent installs `@octomerge/otti` if needed, runs `otti auth login --access full --no-qr` (opening your browser to sign in and approve), and calls `otti account status --json`. Anything already configured is skipped.
 2. **Connects models** (if not yet ready). You choose between **Octomerge Connect** (reusing local Claude Code, Codex, or Antigravity sign-ins via `@octomerge/otti-connect`) or opening **Settings → Models** in your browser to add an API key.
-3. **Connects a workspace worker** (if not yet ready). Your agent asks where you want the worker to run — an always-on ~$7/mo Hetzner VPS, your current computer, an existing Linux SSH server, an on-demand VM (beam.cloud or boat.dev), or a cloud-credit VM (such as GCP) — installs the worker, authorizes it, sets up a background service, and confirms it appears live.
+3. **Connects a workspace worker** (if not yet ready). Your agent asks where you want the worker to run — your current computer, an existing Linux SSH server, an always-on Hetzner VPS, an on-demand VM (beam.cloud or boat.dev), or a cloud-credit VM (such as GCP) — installs the worker, authorizes it, sets up a background service, and confirms it appears live.
 4. **Optional extras.** Offers to connect your Chrome or add an initial repository with `otti create project <slug> --github <owner/repo>` (or `--ssh`, `--https`, or `--no-remote`).
 5. **Verifies and opens Octomerge.** Confirms `ready === true` via `otti account status --json` and that the new worker shows as live (`ready` counts every registered worker, connected or not), summarizes what is connected, and opens `https://octomerge.dev/`. If you explicitly ask to start a chat without a project from your terminal, the agent can run `otti session start --workspace "<prompt>"`, which returns the chat URL.
 
@@ -55,10 +55,10 @@ The `setup.md` briefing enforces two strict credential boundaries:
 If you want to review the exact commands your agent will run — or run them yourself — each hosting option has a standalone, CLI-first guide:
 
 <Columns cols={2}>
-  <Card title="Hetzner Cloud VPS (~$7/mo)" icon="server" href="/guides/hetzner-vps-worker">Recommended default: always-on Ubuntu 24.04 VPS with Docker, systemd, and two-step SSH auth.</Card>
-  <Card title="Laptop, home server, or SSH box" icon="laptop" href="/guides/existing-machine-worker">Connect a Mac or Linux computer you already have, locally or over SSH.</Card>
-  <Card title="beam.cloud persistent VM" icon="bolt" href="/guides/beam-cloud-worker">On-demand Ubuntu microVM billed by the second with fast cold boots and optional GPU.</Card>
-  <Card title="boat.dev sandbox" icon="box" href="/guides/boat-dev-worker">On-demand Ubuntu sandbox with clean pre-stop hooks and an optional keep-alive skill.</Card>
-  <Card title="Google Cloud VM (credits)" icon="cloud" href="/guides/gcp-worker">CLI-first `gcloud` setup for users running workers on monthly cloud credits.</Card>
+  <Card title="Laptop, home server, or SSH box" icon="laptop" href="https://octomerge.dev/blog/guides/existing-machine-worker">Recommended to start with: a Mac or Linux computer you already have, locally or over SSH.</Card>
+  <Card title="Hetzner Cloud VPS" icon="server" href="https://octomerge.dev/blog/guides/hetzner-vps-worker">Always-on Ubuntu 24.04 VPS with Docker, systemd, and two-step SSH auth.</Card>
+  <Card title="beam.cloud persistent VM" icon="bolt" href="https://octomerge.dev/blog/guides/beam-cloud-worker">On-demand Ubuntu microVM billed by the second with fast cold boots and optional GPU.</Card>
+  <Card title="boat.dev sandbox" icon="box" href="https://octomerge.dev/blog/guides/boat-dev-worker">On-demand Ubuntu sandbox with clean pre-stop hooks and an optional keep-alive skill.</Card>
+  <Card title="Google Cloud VM (credits)" icon="cloud" href="https://octomerge.dev/blog/guides/gcp-worker">CLI-first `gcloud` setup for users running workers on monthly cloud credits.</Card>
   <Card title="Docker or Kubernetes container" icon="cubes" href="/get-started/worker-container">Run the official worker image with a one-time enrollment token.</Card>
 </Columns>

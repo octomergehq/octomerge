@@ -17,6 +17,8 @@ Approve the sign-in on the page that showed its command. The `auth` command **Se
 
 The client opens a separate Chrome profile. On macOS it is the same Google Chrome app as your own, so Chrome's icon in the Dock, in Applications and in Spotlight only brings up whichever Chrome is already running. If the client starts while your own Chrome is closed, those clicks bring up the client's Chrome, and the terminal says so. To open your own Chrome next to it, run `open -na "Google Chrome"`; `-n` asks macOS for a new instance. Start your own Chrome first and it keeps the Dock icon. Sign in to websites in that window when a task needs your account. Those sign-ins remain available when you restart the client, and server deployments do not close your local browser. In this profile Chrome doesn't warn that a password you just used appeared in a data breach: that warning would hold the whole tab, for you and the agent, until someone answered it on the computer running it. Chrome still offers to save passwords. Pressing **Ctrl+C** disconnects the client and leaves Chrome's tabs and windows open. Starting the client again with the same options reconnects to that Chrome session. If you press **Ctrl+C** before the client says that it is connected, it closes the Chrome that it just opened.
 
+To open Chrome only when an agent needs it, run `otti-browser start --open-when-needed`. Chrome then opens in the background when an agent opens a tab, still signed in where it was, and closes after 10 minutes without tabs. It doesn't reopen the tabs of its last run. You can quit it at any time: the client goes on, and the next tab opens it again.
+
 On a Mac, a Chrome left open can outlive its windows: when macOS's window server restarts, for example after it crashed and ended your login session, Chrome keeps running, but its windows can't come back on the screen. The next `otti-browser start` then quits that Chrome instead of reconnecting to it and starts it again, Chrome reopens its tabs, and the terminal says so. Have the agent list tabs again afterwards: tab IDs change.
 
 If your machine loses its network connection, or Octomerge stops answering, the client keeps running and reconnects by itself: it retries, waiting at most 15 seconds between attempts, until Octomerge answers again. The terminal shows **Lost the connection** once the connection has been gone for 10 seconds, and **Reconnected** when it is back. Chrome and its tabs stay open meanwhile; browser tools are unavailable until the client reconnects.
@@ -41,6 +43,13 @@ Each environment has its own browser profile and account authorization. You can 
 Use `--root /absolute/private/browser-state` to place Octomerge's browser binding, receipts, downloads, default Chrome profile and the profiles of its [isolated sessions](#isolated-sessions) in a separate state directory. Octomerge adds an environment-specific subdirectory beneath that path. Without `--root`, state stays under `~/.local/share/otti-browser`. Symbolic links in the path are followed, so on macOS `--root /tmp/browser-state` keeps the state in `/private/tmp/browser-state`. The state directory must be accessible only to you, and only you or the system may be able to change the directories above it. Keep your normal `HOME` environment variable; changing it can interfere with Chrome's operating-system integration.
 
 If the client cannot start, it says why and exits: for example when Chrome is not installed, another browser client already uses the same state directory, a state file is readable by other users, or `--base-url` does not name an Octomerge server. A missing or refused sign-in exits with code 78, any other failure with 1. It checks that it can run on this machine (its system, Chrome, its state directory) before it contacts Octomerge, so a failed start on another machine adds no browser to your account. When Octomerge cannot be reached, a browser that connected to it before waits instead, and says so: a start or an automatic update's restart while your network is down connects once Octomerge answers. Press **Ctrl+C** to stop waiting.
+
+## Telling it from your own Chrome
+
+- **Its windows** are dark violet, with Octomerge's octopus in the tab bar. Each [isolated session](#isolated-sessions)'s windows have a color of their own.
+- **On a Mac**, its icon in the Dock wears the octopus too. The app's name there is still Google Chrome.
+
+A Chrome that you connected before gets this look the next time it starts. A theme or a color that you chose in it stays. To go back to Chrome's own look, choose **Reset to default** in that Chrome's **Settings → Appearance**. Where your company's policy blocks Chrome extensions, the windows have the color without the octopus.
 
 ## When macOS asks whether to open Chrome
 
@@ -162,7 +171,7 @@ To close Chrome when stopping the client, run `otti-browser start --close-browse
 
 Chrome's own updates install the new version beside the one that runs, and need nothing from you until Chrome restarts. An installer that replaces the whole Chrome app while Chrome runs, such as a managed update from your company's IT (for example Jamf), leaves the running Chrome unable to open new tabs or load other sites. The client keeps running and says so in its terminal, with the version Chrome runs and the version now installed. Until that Chrome restarts, browser actions in it that need a page are refused, and the agent asks you to restart it; listing, closing and bringing tabs to the front still work.
 
-- **The default session's Chrome:** quit it. The client stops with it and says so; run `otti-browser start` again, and Chrome reopens its tabs on the new version. Agents list tabs again afterwards: tab IDs change.
+- **The default session's Chrome:** quit it. The client stops with it and says so; run `otti-browser start` again, and Chrome reopens its tabs on the new version. Agents list tabs again afterwards: tab IDs change. With `--open-when-needed` the client goes on instead, and the next tab opens Chrome on the new version, without its old tabs.
 - **An [isolated session](#isolated-sessions)'s Chrome** is reported on its own: quit it, for example by bringing one of its windows to the front with a [tab link](#tab-links) and pressing **⌘Q** (on Windows, closing its windows), or with the `kill` command the terminal shows. It starts again on the new version, still signed in, when an agent next opens a tab in that session; its old tabs are gone.
 
 ## Tab links
@@ -216,6 +225,10 @@ To know about passkey prompts, the client adds a small script to the pages it ru
 ## Browser controls and verification
 
 The agent can hover menus, drag items, select text or position a caret, edit rich text, go back or forward, reload, and explicitly show or focus a browser window. It can read the resulting state alongside an action and check a condition before reporting success. When a control appears missing, it can inspect its focus and expanded state, wait for the expected change, or read a wider view and take a screenshot.
+
+In the browser's Chrome, Back and Forward load the page again, also when you press them there yourself: it can take a moment, and what was typed into the page before may be gone.
+
+In the chat, an action's result names a page by its address up to the `?` or `#`, with `…` for the rest, such as `https://www.youtube.com/watch?…`. The agent reads the whole address from the page when it needs it. **Settings → Browser** and a [remote takeover](#remote-takeover) show you whole addresses.
 
 The agent clicks and types the way you would. A code editor, such as the one Octomerge uses for instructions, draws its own text over a hidden input, and a styled checkbox can hide its real box: the agent's click lands where the editor or box is drawn, and then it types into the editor like a keyboard. A code editor treats that typing as it treats yours, indenting new lines and closing brackets, so the agent checks the result. When something covers what the agent wants to click, such as a cookie banner or a dialog, the click is not made and the agent is told what is in the way.
 
