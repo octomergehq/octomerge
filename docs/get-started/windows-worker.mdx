@@ -101,12 +101,12 @@ curl -fsSL https://bun.sh/install | bash
 source ~/.bashrc
 bun install --global --backend=copyfile --exact @octomerge/otti-worker @octomerge/otti --registry https://npm.octomerge.dev
 otti-worker auth
-otti-worker start --label my-pc
+otti-worker start --label my-pc-wsl
 ```
 
-Ubuntu 24.04's Git, 2.43, is new enough. For a remote instead of a worker, sign in with `otti-worker auth --remote` and start it with `otti-worker start --remote --label my-pc` ([Connect a remote](/get-started/add-remote)).
+Ubuntu 24.04's Git, 2.43, is new enough. For a remote instead of a worker, sign in with `otti-worker auth --remote` and start it with `otti-worker start --remote --label my-pc-wsl` ([Connect a remote](/get-started/add-remote)).
 
-Keep the worker's files in Ubuntu, where they are by default, rather than under `/mnt/c`: Windows' drive is much slower from WSL. To Octomerge, Ubuntu and Windows are two machines, each with its own sign-in: a worker in Ubuntu and one on Windows run side by side, with a label each.
+Keep the worker's files in Ubuntu, where they are by default, rather than under `/mnt/c`: Windows' drive is much slower from WSL. To Octomerge, Ubuntu and Windows are two machines, each with its own sign-in: a worker in Ubuntu and one on Windows run side by side, so give each its own label.
 
 ### Start the Ubuntu worker when you sign in
 
@@ -116,7 +116,7 @@ Windows stops a WSL distribution once nothing runs in it, so a worker you start 
 cat > ~/start-otti-worker.sh <<'EOF'
 #!/bin/bash
 export PATH="$HOME/.bun/bin:$PATH"
-exec otti-worker start --label my-pc >> ~/otti-worker.log 2>&1
+exec otti-worker start --label my-pc-wsl >> ~/otti-worker.log 2>&1
 EOF
 ```
 
