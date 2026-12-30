@@ -41,7 +41,7 @@ Signing out (**Settings → This computer**) signs out the command-line tools on
 
 ## Set up this computer
 
-The first time you sign in, the app opens **Set up your workspace**. You need no terminal, and you leave the app only to approve something in your browser. It takes about five minutes. On Windows, only Claude Code, Codex and Antigravity take one: they connect from WSL, and the setup shows the commands. Everything else has its own button there.
+The first time you sign in, the app opens **Set up your workspace**. You need no terminal, and you leave the app only to approve something in your browser. It takes about five minutes. On Windows, only Claude Code, Codex and Antigravity take one: you connect them with a command in PowerShell, which the setup shows. Everything else has its own button there.
 
 On a Mac or a Linux computer the app asks once in a new account: **Let your agents work on this computer?** Choose **Allow**, and your agents, this computer and a Chrome for your agents connect by themselves. Your agents can then run commands on this computer and use its files, as you can. With **Not Now** nothing is installed, and each step has its own button. If you close the setup before a computer is connected, **New chat** offers **Use this computer** too.
 
@@ -91,7 +91,7 @@ The first time you start the worker or the browser, the app asks before it insta
 - **Awake while agents work.** While agents work on this computer, it doesn't go to sleep by itself, and the tray's menu says **Keeping this computer awake**. Turn that off with **Keep awake while agents work** in **Settings → This computer**; closing a laptop's lid still puts it to sleep ([Keep the computer awake](/get-started/add-worker#keep-the-computer-awake)).
 - On macOS and Linux, the worker needs Git 2.42 or newer. The browser needs Google Chrome.
 - **The folder for your projects on Windows** is `%LOCALAPPDATA%\otti`. To use another one, such as one on a bigger disk, choose **Change Folder…** when the app asks whether to install the worker. The folder has to be on a disk of this computer that is formatted as NTFS or ReFS, and not in OneDrive or another folder that a program synchronizes. To change it later, choose **Revoke** in **Settings → This computer** and start the worker again: the app asks once more, and downloads your projects into the new folder. Delete the old folder yourself.
-- **On Windows**, agents' commands run in Git Bash. When [Git for Windows](https://git-scm.com/download/win) isn't installed, the app downloads its own copy for them. Octomerge Connect doesn't run on Windows yet: run it in WSL.
+- **On Windows**, agents' commands run in Git Bash. When [Git for Windows](https://git-scm.com/download/win) isn't installed, the app downloads its own copy for them. The app doesn't start Octomerge Connect there yet: [run it in PowerShell](/platform/your-agents#connect-a-computer).
 - **A PC that ran the app before version 0.1.18** was connected as a [remote](/get-started/add-remote), and stays one under the same name. For chats to run on it, start its worker in **Settings → This computer**. The worker's name ends with `-worker` then.
 
 ## A macOS VM for your agents
