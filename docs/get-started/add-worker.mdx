@@ -243,7 +243,7 @@ The state ends by itself when the keeper answers again. Commands that were alrea
 
 #### Right after a worker starts
 
-After each start, an automatic update's restart included, a worker compares all its files with what it knew before. Agents and terminals work on it meanwhile, but changes made on it don't reach the app or your other workers until it is through, and theirs don't reach it. That usually takes seconds, and minutes on a busy computer with hundreds of branches. **Settings → Workers** says so under the worker (**Not syncing yet**, with since when), and so does `otti workspace status`. There is nothing to do.
+After each start, an automatic update's restart included, a worker compares all its files with what it knew before: one branch after the other, those used last first. Each branch synchronizes from its turn on, so those you work in do within seconds. Until a branch had its turn, changes made in it don't reach the app or your other workers, and theirs don't reach it; agents and terminals work in it all the same. All branches together usually take seconds, and minutes on a busy computer with hundreds of them. **Settings → Workers** shows under the worker how many branches are done, and so does `otti workspace status`. There is nothing to do.
 
 A new worker copies your workspace first. It shows as **Copying…** until that is done, and commands on it wait for it.
 
