@@ -21,7 +21,7 @@ So the chat's files can be on any worker, such as a VPS, a container or another 
 
 ## What you need
 
-- A computer with macOS or Linux. On Windows, run Octomerge Connect in WSL, where it works as on Linux.
+- A computer with macOS, Linux or Windows 11 (on x64). It also runs in [WSL](/get-started/windows-worker#install-wsl-and-ubuntu), as on Linux.
 - Node.js 18 or newer, with npm: they run Octomerge Connect and install the agents.
 - For each agent you want to use, an account with its maker that the agent signs in with: Claude for Claude Code, ChatGPT for Codex, Google for Antigravity.
 - A worker for your chats, where the agents' commands and file edits run, as for every agent ([Connect a worker](/get-started/add-worker)). It can be the same computer.
@@ -30,20 +30,26 @@ Your own agents count toward the [agents your account runs at once](/platform/us
 
 ## Connect a computer
 
-On a Mac or a Linux computer, [the desktop app](/get-started/desktop#set-up-this-computer) connects your agents when you set it up in a new account, or later with one button: **Connect your agents**, in its setup or in **Settings → Your agents**. It runs Octomerge Connect for you, also after a restart. Or run it yourself:
+[The desktop app](/get-started/desktop#set-up-this-computer) connects your agents when you authorize them as you sign in to it, or later with one button: **Connect your agents**, in its setup or in **Settings → Your agents**. It runs Octomerge Connect for you, also after a restart. Or run it yourself:
 
 <Steps>
   <Step title="Start Octomerge Connect">
 
-    In a terminal on the computer, run:
+    In a terminal on the computer, run this command. On Windows, that is PowerShell or the Command Prompt, and the command starts with `npx.cmd`: PowerShell refuses npm's `npx` unless you allowed scripts.
 
-    ```bash
+    <CodeGroup>
+    ```bash macOS and Linux
     npx --registry https://npm.octomerge.dev @octomerge/otti-connect@latest
     ```
 
+    ```powershell Windows
+    npx.cmd --registry https://npm.octomerge.dev @octomerge/otti-connect@latest
+    ```
+    </CodeGroup>
+
     **Settings → Your agents** shows the same command under **Connect a computer**. For an installation other than octomerge.dev, it adds `--base-url` with that installation's address. With `@latest`, running the command again runs the newest release of Octomerge Connect.
 
-    On its first start, Octomerge Connect shows a code to approve, and meanwhile installs the agents you use on that computer, at the versions Octomerge has tested, in a folder of its own, `~/.otti-connect/agents`: about 190 MB to download for Claude Code, 180 MB for Codex and 100 MB for Antigravity's CLI. It shows its progress, and later starts use them. When it finds none of the three, it installs all of them. Copies of the agents you installed yourself stay as they are, and both use the same sign-ins.
+    On its first start, Octomerge Connect shows a code to approve, and meanwhile installs the agents you use on that computer, at the versions Octomerge has tested, in a folder of its own, `~/.otti-connect/agents` (`%USERPROFILE%\.otti-connect\agents` on Windows): about 190 MB to download for Claude Code, 180 MB for Codex and 100 MB for Antigravity's CLI (240 MB on Windows). It shows its progress, and later starts use them. When it finds none of the three, it installs all of them. Copies of the agents you installed yourself stay as they are, and both use the same sign-ins.
 
     To get an agent that it didn't find, choose **Download** beside it in **Settings → Your agents**, or run `otti-connect install` with its name, such as `codex`. An agent that you begin to use later comes by itself within a few minutes.
 
@@ -52,7 +58,7 @@ On a Mac or a Linux computer, [the desktop app](/get-started/desktop#set-up-this
 
     The first time, Octomerge Connect signs the computer in to Octomerge: it shows a code and a link, and opens the link in your browser (`--no-open` leaves that to you). In the browser where you're signed in to Octomerge, check that the code matches and approve. A code that expires before you approve it is replaced by a new one.
 
-    The approval page, **Connect your agents**, says that Octomerge Connect asks to run the coding agents on that computer for your chats. That sign-in can do nothing else in your account. Approve it only for a computer of your own: whoever uses that computer sees those chats and steers their agents. Octomerge Connect saves it in `~/.otti-connect`, readable only by you, and never prints it; later starts connect with it, without a code.
+    The approval page, **Connect your agents**, says that Octomerge Connect asks to run the coding agents on that computer for your chats. That sign-in can do nothing else in your account. Approve it only for a computer of your own: whoever uses that computer sees those chats and steers their agents. Octomerge Connect saves it in the folder `.otti-connect` in your home folder, readable only by you, and never prints it; later starts connect with it, without a code.
 
     The computer then appears in **Settings → Your agents**, with its agents and whether each is signed in. If you have no default model yet, as on a new account, **Your agents** becomes your default on its first signed-in model; choose which models to offer and which one is your default in **Settings → Models**, or switch per chat in the model menu.
 
@@ -67,7 +73,7 @@ On a Mac or a Linux computer, [the desktop app](/get-started/desktop#set-up-this
     agy acp --login     # Antigravity
     ```
 
-    An agent already signed in on the computer needs nothing more. When you haven't installed an agent yourself, its command isn't on your `PATH`: `otti-connect status` and **Settings → Your agents** show the command that signs in Octomerge Connect's copy. If none of your agents is signed in yet and you have no other models, the model button at the bottom of the composer reads **Select a model to start**: its **Log in to your agents** shows each agent's command for that computer, with a button that copies it; once you're signed in, the button offers the agent's models within seconds.
+    An agent already signed in on the computer needs nothing more. When you haven't installed an agent yourself, its command isn't on your `PATH`: `otti-connect status` and **Settings → Your agents** show the command that signs in Octomerge Connect's copy, on Windows as PowerShell takes it. If none of your agents is signed in yet and you have no other models, the model button at the bottom of the composer reads **Select a model to start**: its **Log in to your agents** shows each agent's command for that computer, with a button that copies it; once you're signed in, the button offers the agent's models within seconds.
 
   </Step>
 </Steps>
@@ -76,7 +82,9 @@ Leave Octomerge Connect running: your chats use the computer's agents while it r
 
 **Ctrl+C** stops it: it ends the turns running there first, and the computer shows as **Offline** at once. Start it again with the same command; it connects with its saved sign-in. While a turn runs there, the computer doesn't go to sleep by itself ([Keep the computer awake](/get-started/add-worker#keep-the-computer-awake)). While it sleeps all the same or Octomerge Connect is stopped, your chats use your next connected computer with the agent ([In a chat](#in-a-chat)).
 
-One Octomerge Connect runs per sign-in: a second one on the same computer refuses to start. To connect the computer to another Octomerge installation too, give that one a folder of its own with `--config-dir`.
+**Ctrl+C** and closing its window end everything the agents started on the computer. On Windows, npm then asks whether to terminate the batch job: answer with **Y**.
+
+One Octomerge Connect runs per sign-in: a second one on the same computer refuses to start. A PC can run one in Windows and one in WSL, though: they are two computers to Octomerge, each with its own agents and sign-ins, and the second one's name gets `-windows` or `-linux` after it. To connect the computer to another Octomerge installation too, give that one a folder of its own with `--config-dir`.
 
 ### Name the computer
 
