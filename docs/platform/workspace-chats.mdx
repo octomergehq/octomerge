@@ -961,6 +961,12 @@ choose how the new branch starts:
 A worker synchronizes a change within seconds of making it. To be sure a
 commit or a change made a moment ago is included, synchronize first
 ([`otti workspace sync`](/cli/otti#workspace-status-and-synchronization)).
+A worker that is busy, or can't send its files at the moment, can have sent a
+commit before the files that belong to it. With **Bring uncommitted changes**,
+the new branch then gets the files from that worker. If it isn't connected and
+the source has uncommitted changes, the branch isn't created, and the message
+names the worker: try again once it is connected, or start with **Clean from last
+commit**.
 A branch an agent creates from its own worker starts from that worker's files
 and commits as they are at that moment.
 Commits that are only on the remote need a fetch and pull in the source
