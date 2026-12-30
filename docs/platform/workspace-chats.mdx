@@ -588,8 +588,8 @@ Deleting a file needs a worker version that supports it; an older one says to up
 Most of an agent's work is tool calls: reading files, running commands, editing. The transcript folds that work so you can follow the chat, and every level opens down to the complete input and output of each call.
 
 - **Your messages, the agent's text, questions, notices** (a model failure or a fresh context) and MCP tool calls that involve you (an MCP App view, or a server asking for your input) always show. Sub-agent starts, completions and messages appear as compact rows: select a row for its details, or **Open** to visit the source chat. A message is labelled with the kind its agent gave it: **Agent direction**, **Agent question**, **Agent answer**, **Agent report** or **Agent notification** ([`session prompt --kind`](/cli/otti#start-and-continue-a-conversation)). Messages with no recorded sender identity are labelled unverified, never attributed to you.
-- **A run of tool work** between them is one line that says how long the agent worked, such as **Worked for 41s · 1 failed**. Other MCP tool calls are part of that work. Select it to open one row per tool call, with the agent's thinking and platform notices in place. A run of a single tool call is not folded: it shows as that call's row.
-- **A tool call's row** shows what it did and how it ended, for example **Ran** `bun test` **· exit 1 · 18s**, or **Edited** `src/upload.ts` **· +12 −3**. A command that was never started reads **Didn't run**, for example because its machine was gone or you stopped the chat first. Select it to see the call, with its complete input, and the result, with its complete output, each with its time.
+- **A run of tool work** between them is one line that says how long the agent worked, such as **Worked for 41s**. Other MCP tool calls are part of that work. Select it to open one row per tool call, with the agent's thinking and platform notices in place. A run of a single tool call is not folded: it shows as that call's row.
+- **A tool call's row** shows what it did and how it ended, for example **Ran** `bun test` **· exit 1 · 18s**, or **Edited** `src/upload.ts` **· +12 −3**. A command's exit code looks the same whatever it is, since many commands end with another one than 0 and still did their work. A command that was never started reads **Didn't run**, for example because its machine was gone or you stopped the chat first. Select it to see the call, with its complete input, and the result, with its complete output, each with its time.
 
 While the agent works, its current run of tool work stays open under **Working**, with the number of tool calls and the time so far. It shows the last three rows; **Show N earlier** shows the rest. A call that is running says how long it has run. Streaming and running calls start completely collapsed, just like completed calls; select their row to see the input and output. **Expand all tool work** in the chat menu overrides this default.
 
@@ -597,7 +597,7 @@ While the agent waits for its model to respond, the **Working** line also says s
 
 A point where the chat branches (‹ 1/2 ›) and a call without a result always show as their own row, so a folded line never hides them. One divider closes each turn: it names the model and effort the agent ran on, as the chat input's model chip shows them, and the worker it ran on, then when the turn ended and how long it took. Point at the model for its provider and model ID. A sub-agent's start row in the transcript names its model the same way, with the effort's name (**GPT Astra 6 · High**), and a chat shared with you shows the display names its owner gave the models, without the workers it ran on ([Teams](/platform/teams#reading-a-shared-session)).
 
-The tool call, its result and each message have a menu (**⋮**) with **Continue from here** (on a result, **Continue from this result**), **Fork chat from here** and **Copy reference**; your messages also have **Edit message**, and messages have **Pin message** ([Pin a message](#pin-a-message)) and **Copy message**. On a desktop the menu appears when you point at the message. **Copy reference** copies the link to that place in the chat, which opens the chat there. Paste it into a chat to point your agent at it: `otti conversation inspect-node` reads the message from the link alone.
+The tool call, its result and each message have a menu (**⋮**) with **Continue from here** (on a result, **Continue from this result**), **Fork chat from here** and **Copy reference**; your messages also have **Edit message**, and messages have **Pin message** ([Pin a message](#pin-a-message)) and **Copy message**. Each menu ends with **Delete** ([Delete a message](#delete-a-message)). On a desktop the menu appears when you point at the message. **Copy reference** copies the link to that place in the chat, which opens the chat there. Paste it into a chat to point your agent at it: `otti conversation inspect-node` reads the message from the link alone.
 
 On a wide screen, a vertically centered rail hugs the left edge of the chat pane, with evenly spaced marks for messages, final answers and questions (amber when outside the view). Every message visible above the composer has a darker mark; only the current mark is taller. The marks gently widen around the pointer, with a message preview beside the hovered mark. Expanding tool output does not stretch or move the marks; long outlines scroll within the rail. Point at a mark to preview the message and select it to jump there. The destination briefly pulses to show which message you selected (unless you prefer reduced motion). **Alt+↑** and **Alt+↓**, outside editable fields, step through the same marks on any screen.
 
@@ -649,7 +649,7 @@ The agent can ask you questions, ask you for environment values such as an API k
 - If you answer in an ordinary message instead, or the agent no longer needs what it asked, the agent dismisses its own questions or environment request; your message reminds it of the requests still open. The chat then says that the agent dismissed it and why, and the questions or the banner, the question icon and the email about it go away. Dismissing answers nothing: the agent acts only on what you wrote.
 - Your answer to questions, environment values, or a dismissal of either that tells the agent, run on the model and the worker the reply or the form shows: the chat input's choice, or what you choose in its own chips for that reply. Choosing a browser in the reply's chips chooses the chat's browser, as in the chat input. A worker other than the chat's moves the chat there ([Moving a chat to another worker](#moving-a-chat-to-another-worker)), so you can answer even while the chat's worker is offline. **Dismiss quietly** runs nothing, so it needs neither.
 - Your answer, or a dismissal that tells the agent, reaches the agent as a message that names the request. It steers: a working agent reads it at its next step, a waiting one wakes up, and an agent that ended its turn starts again. Until it arrives, the queue shows it as **Answer**, **Env response** or **Dismissal**. A request you dismiss quietly while its agent is working waits in the queue too, as **Dismissal**, until the agent's next step, which records it without telling the agent; remove it from the queue to open the request again.
-- You answer, and so can another of your agents, with `otti` in its shell: for example the agent that started a sub-agent, when its instructions or your earlier answers already settle what the sub-agent asks. It can also dismiss a request that no longer matters. The chat then says which agent answered or dismissed it, and that you didn't, and the asking agent is told the same. Only you answer an MCP server's request, in its card. Messages from other agents, a sub-agent's report and other notices never answer a request, and team members only read it. An agent that started a sub-agent is told when the sub-agent asks you something, so it can answer it or point you to the sub-agent's chat.
+- You answer, and so can another of your agents, with `otti` in its shell: for example the agent that started a sub-agent, when its instructions or your earlier answers already settle what the sub-agent asks. It can also dismiss a request that no longer matters. The chat then says which agent answered or dismissed it, and that you didn't, and the asking agent is told the same. Only you answer an MCP server's request, in its card. Messages from other agents, a sub-agent's report and other notices never answer a request. Team members only read it, but a teammate with [prompt access](/platform/teams#prompt-access) answers questions and gives environment values as you do, and the chat says who did. An agent that started a sub-agent is told when the sub-agent asks you something, so it can answer it or point you to the sub-agent's chat.
 
 Agents are told to ask in such a form whatever they need you to answer, such as a decision, a choice between options or your approval of a step, rather than in their messages. An offer of more work once the task is done, such as implementing what an investigation found, can still end a message.
 
@@ -1077,6 +1077,52 @@ you back to the live chat. The new version of a message you edit isn't pinned. A
 fork starts with the pins of the messages it copied. An
 [archived](/platform/archiving) chat keeps its pins; unarchive it to change
 them. A chat holds up to 100 pinned messages.
+
+## Delete a message
+
+You can delete any message of a chat for good: one you sent to the wrong chat, an
+answer you don't want the agent to go on from, or a failure's card. Choose
+**Delete message…** in its menu (**⋮**) and confirm. What you
+[left behind](#continue-from-an-earlier-step) on another branch of the chat can
+go too.
+
+Octomerge deletes what you chose, with what can't stand without it:
+
+| In the menu of | Goes |
+| --- | --- |
+| Your message, a teammate's or another agent's | The message. The answer to it stays |
+| The agent's message | The message, with the tool calls the agent made in it and their results, and a question it asked there with your answer |
+| Your answer to a question | With **Delete answer…**, the answer: the question stays, and doesn't ask again. With **Delete question and answer…**, both |
+| A question or a request for environment values that waits for you | The question or request |
+| A card, such as **Model provider usage limit reached**, or a notice | The card or notice |
+| A tool call, once you expand it | The call, with its result. A command also leaves **Commands**, with what it printed |
+| The line that folds tool calls, such as **Worked for 2m 10s** | Every tool call under it. On a phone, expand the line first |
+
+The agent no longer reads what you deleted: its next answer starts from the chat
+as it is now. If its context was
+[compacted](#what-the-agent’s-context-holds) after the message, the summary it
+goes on from stays as it is and may still mention the message, and the summary
+itself can't be deleted.
+
+A deleted message can't be restored ([Deleted data and
+backups](/platform/persistence#deleted-data-and-backups)). These stay: the files
+attached to it or that its tools wrote, on the worker; forks of the chat that
+already have it; and what the agent wrote about it in other messages.
+
+While the agent works, select **Stop** first. You can delete a command once it
+has ended, or once you have stopped it in **Commands**. In an
+[archived](/platform/archiving) chat, and in one that [one of your
+agents](/platform/your-agents#one-session-per-chat) runs in its own session,
+nothing can be deleted.
+
+A teammate with [prompt access](/platform/teams#prompt-access) can delete
+messages too, yours included. The chat then says in the message's place who
+deleted it, such as **Priya Shah deleted a message**, and only you can delete
+that line.
+
+In a chat on [a team's own workers](/platform/team-workers), every member can
+delete messages, and the chat always says who did. Whoever started the chat, and
+the team's admins, can delete that line.
 
 ## Long chats {#long-conversations}
 

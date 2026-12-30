@@ -102,13 +102,13 @@ On the branch's **Git** page, **Commit** (at the bottom of **Compare** → **Wor
 
 A commit holds the files the page lists. What an agent writes after the page read them stays an uncommitted change, and changes that a disconnected worker hasn't sent yet aren't in it.
 
-The page shows each step (queued, committing, pushing) above its bottom bar, across reloads and other browser tabs. When it is done, the page refreshes the changed files and **History**, and a message says so. If it failed, the reason stands above the buttons. A commit that also pushes reports both results. If the commit succeeds but the push fails, choose **Retry push** to push the same commit again.
+The page shows each step (queued, committing, pushing) above its bottom bar, across reloads and other browser tabs. When it is done, the page refreshes the changed files and **History**, and a message says so. If it failed, the reason stands above the buttons. A commit that also pushes reports both results. If the commit succeeds but the push fails, choose **Retry push** to push the same commit again. A push with nothing new reports **Already up to date**.
 
 Pull, commit, and push on the same branch wait for each other: while one is in progress, the others are disabled and the page explains why. If a push breaks off, Octomerge asks the remote whether it arrived. If the outcome is reported as unknown, check **History** before committing or pushing again.
 
 After a push or pull on the page, `git status` in a checkout can still say that the branch is ahead or behind. `git fetch` there brings it up to date.
 
-At the bottom of **History** and **Commits**, beside **Pull** and **Push**, the page says how the branch stands against the remote, as the branch's header and the sidebar do: **In step with the remote**, **2 not pushed**, **3 behind the remote**, **New commits on the remote** (pull to get them, or merge or rebase in the checkout if the branch has commits of its own), **Not on the remote yet**, and **Remote unavailable** with why and when the remote was last read ([Git remotes](/platform/git-remotes)). Choose it to open **History**. **Stale** before it means the changes shown were read from an older synchronized snapshot.
+At the bottom of **History** and **Commits**, beside **Pull** and **Push**, the page says how the branch stands against the remote, as the branch's header and the sidebar do: **In step with the remote**, **2 not pushed**, **3 behind the remote**, **New commits on the remote** (pull to get them, or merge or rebase in the checkout if the branch has commits of its own), **Not on the remote yet**, and **Remote unavailable** with why and when the remote was last read ([Git remotes](/platform/git-remotes)). Choose it to open **History**. **Refresh** at the top looks at the remote at once, for example after somebody else pushed. **Stale** before it means the changes shown were read from an older synchronized snapshot.
 
 ### Commits made at the same time
 
