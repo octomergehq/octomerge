@@ -27,7 +27,7 @@ The file you get is named for its version, as in `octomerge-<version>-mac-arm64.
 
 ## Sign in
 
-Open the app and choose **Sign in with your browser**. Your browser asks once whether to authorize the app, and names the computer and your account. Choose **Authorize**, and the app is signed in; it never asks for your password. It gets **Full access** to your account: whoever uses the app can do everything you can in Octomerge, so authorize it only on a computer of your own. On a Mac or a Linux computer it can then also run the coding agents there for your chats, which is a sign-in of its own.
+Open the app and choose **Sign in with your browser**. Your browser asks once whether to authorize the app, and names the computer and your account. Choose **Authorize**, and the app is signed in; it never asks for your password. It gets **Full access** to your account: whoever uses the app can do everything you can in Octomerge, so authorize it only on a computer of your own. It can then also run the coding agents there for your chats, which is a sign-in of its own.
 
 Above that button is **Let my agents work on this computer**, ticked. The app then starts a worker on this computer once you're signed in, and from then on whenever the app starts. Your agents can then run commands on this computer and use its files, as you can, and your projects are kept there. On your first computer, a Chrome for your agents starts with it. On Windows the folder for your projects stands under it: choose **Change…** for another one. Untick it, and nothing for your agents starts on this computer until you start it yourself. A computer that you use only as a [remote](/get-started/add-remote) doesn't ask, and stays one.
 
@@ -43,13 +43,13 @@ Signing out (**Settings → This computer**) signs out the command-line tools on
 
 ## Set up this computer
 
-The first time you sign in, the app opens **Set up your workspace**. You need no terminal, and you leave the app only to approve something in your browser. It takes about five minutes. On Windows, only Claude Code, Codex and Antigravity take one: they connect from WSL, and the setup shows the commands. Everything else has its own button there.
+The first time you sign in, the app opens **Set up your workspace**. You need no terminal, and you leave the app only to approve something in your browser. It takes about five minutes.
 
 If **Let my agents work on this computer** was ticked when you signed in, your agents, this computer and a Chrome for your agents connect by themselves, and the setup goes past what is done. Otherwise each step has its own button. If you close the setup before a computer is connected, **New chat** offers **Use this computer** too.
 
 <Steps>
   <Step title="Your agents">
-    Agents that you authorized with the app connect by themselves. Otherwise choose **Connect your agents**. The app runs [Octomerge Connect](/platform/your-agents) for them, which downloads its own copy of each agent you use on this computer, once: about 190 MB for Claude Code, 180 MB for Codex and 100 MB for Antigravity's CLI. If it finds none of the three, it downloads them all. You don't have to wait for it: **Continue** opens the next step.
+    Agents that you authorized with the app connect by themselves. Otherwise choose **Connect your agents**. The app runs [Octomerge Connect](/platform/your-agents) for them, which downloads its own copy of each agent you use on this computer, once: about 190 MB for Claude Code, 180 MB for Codex and 100 MB for Antigravity's CLI (240 MB on Windows). If it finds none of the three, it downloads them all. You don't have to wait for it: **Continue** opens the next step.
 
     The step then shows which of your agents are signed in on this computer. **Sign in** beside one that isn't gives you its own sign-in command to run in a terminal; the step shows it within seconds. One that wasn't found on this computer has **Download** beside it. To use an API key instead, choose **Add an API key**.
   </Step>
@@ -93,7 +93,7 @@ To stop using a server in the app, choose **Server → Remove Server**. The app 
 - **Awake while agents work.** While agents work on this computer, it doesn't go to sleep by itself, and the tray's menu says **Keeping this computer awake**. Turn that off with **Keep awake while agents work** in **Settings → This computer**; closing a laptop's lid still puts it to sleep ([Keep the computer awake](/get-started/add-worker#keep-the-computer-awake)).
 - On macOS and Linux, the worker needs Git 2.42 or newer. The browser needs Google Chrome.
 - **The folder for your projects on Windows** is `%LOCALAPPDATA%\otti`. To use another one, such as one on a bigger disk, choose **Change…** beside it before you start the worker for the first time: under **Let my agents work on this computer**, in the setup, in **New chat** or in the worker menu. The folder has to be on a disk of this computer that is formatted as NTFS or ReFS, and not in OneDrive or another folder that a program synchronizes. To change it later, stop the worker and choose **Change…** in **Settings → This computer**. The worker copies your projects to the new folder when it starts, and the old one no longer synchronizes. Before you delete it, copy what is only there, such as `.env` files.
-- **On Windows**, agents' commands run in Git Bash. When [Git for Windows](https://git-scm.com/download/win) isn't installed, the app downloads its own copy for them. Octomerge Connect doesn't run on Windows yet: run it in WSL.
+- **On Windows**, agents' commands run in Git Bash. When [Git for Windows](https://git-scm.com/download/win) isn't installed, the app downloads its own copy for them. If you started Octomerge Connect in PowerShell before, stop it there first, then start it in the app.
 - **A PC that ran the app before version 0.1.18** was connected as a [remote](/get-started/add-remote), and stays one under the same name. For chats to run on it, start its worker in **Settings → This computer**. The worker's name ends with `-worker` then.
 
 ## A macOS VM for your agents
