@@ -1,0 +1,123 @@
+---
+title: "A team's own workers"
+description: "Connect a worker that belongs to your team, so that everyone works in the same chats, with the team's projects and secrets and each on their own model."
+---
+
+A team can have workers, projects and secrets of its own. A chat in one of its projects belongs to the team, not to whoever started it: every member reads it, writes in it, answers the agent's questions and stops it. Each message runs on the model of whoever wrote it.
+
+To let teammates follow a chat of your own, [share it](/platform/teams#share) instead.
+
+| | A chat you share | A chat in a team's project |
+| --- | --- | --- |
+| It belongs to | you | the team |
+| Who writes in it | you, and teammates you give [prompt access](/platform/teams#prompt-access) | every member |
+| Where it runs | on your worker, with your secrets | on the team's worker, with the team's secrets |
+| Whose model it runs on | yours | the one of whoever wrote last |
+| [Claude Code, Codex and Antigravity](/platform/your-agents) | can run in it | can't, because each runs on one person's computer |
+
+A chat you already have stays yours: it can't move to the team's workers.
+
+## Set it up
+
+An admin does this once, in a browser, on the **Workers** tab of the team's page.
+
+<Steps>
+  <Step title="Set up the team's workers">
+    Choose **Set up *Acme*'s workers**. The tab then shows what the team has of its own.
+  </Step>
+  <Step title="Add a worker">
+    Everyone in the team can do on the machine what its user account can. Use a machine, a virtual machine or a [container](/get-started/worker-container) that holds nothing of your own. Members could also run up each other's model costs there, or commit in each other's name, so do this only with people you trust. A machine where somebody is signed in to Octomerge is refused. It needs [Bun, Node.js and Git](/get-started/add-worker).
+
+    Give the worker a name, choose **Get the commands** and run both on the machine. The second one signs the machine in, which works once and within an hour, and starts the worker.
+
+    The worker runs until you close that terminal. To keep it running, set it up [as a service](/get-started/worker-service).
+  </Step>
+  <Step title="Add a project">
+    Under **Projects**, choose **Add project** and enter the address of a repository on GitHub, GitLab or another Git host. For an SSH address, Octomerge makes a key that you add to the repository as a deploy key, with write access. For an HTTPS address, you enter an access token. A public repository that the team only reads needs neither: use its HTTPS address and leave the token empty.
+
+    Your own GitHub connection isn't offered, because it reaches all your repositories. To use one key or token for every repository on a host, add the host under **SSH keys** or **Access tokens**, with an account of the team's there.
+  </Step>
+  <Step title="Add secrets">
+    Under **Secrets and variables**, add what the agents' commands need. An agent can also [ask for one](#secrets) later.
+  </Step>
+</Steps>
+
+## Work in a team's chat
+
+In **New chat**, choose one of the team's projects. The chat shows in every member's sidebar, and each message names who wrote it.
+
+Every member needs [a model](/#ai-connections) of their own, since the team has none. They need no worker of their own.
+
+A team's chats, projects and workers open in a browser. The [desktop app](/get-started/desktop) leads there.
+
+## Whom the agent works for
+
+The agent works for whoever wrote last. An answer to its question counts too, and so does continuing a stopped chat, going back in it, forking it or compacting it. Stopping the agent changes nothing.
+
+While it works for you:
+
+- It runs on your model, and counts toward [the agents you run at once](/platform/usage#agents-at-once).
+- Its commits carry your name.
+- Its questions and finished tasks notify you.
+
+The sub-agents it starts work for you too, and so does a chat that your schedule started. [**Scheduled jobs**](/cli/otti#view-scheduled-jobs-in-the-web-app) lists the team's schedules, with the person each runs for. The chat's **Usage & cost** shows what each person spent, at the [prices](/platform/usage#model-cost-parameters-and-presets) they set.
+
+When you leave the team or remove the model, the chat stops. Another member's next message continues it, on a model of theirs.
+
+Everyone can change the messages that wait in a chat, whoever wrote them: edit them, move them, send them at once or take them out. When you change the words of someone else's message, it becomes yours, and the agent works for you on it. A message of someone else's that you take out stays as a [draft](/platform/workspace-chats#drafts), so that they see it. The chat's drafts are everyone's too: whoever sends one is its writer.
+
+## Secrets
+
+Commands in the team's chats get the team's secrets and variables, never yours.
+
+When an agent asks for a secret, any member can enter it in the chat. It is then saved with the team's, for all its projects. If the team has a value for it, the form says that yours replaces it, and who entered the old one. Only the person the agent works for is told of the request. The **Workers** tab shows who entered a value, and when.
+
+Some variables change what other programs run or connect to, such as `PATH`, `BASH_ENV` or `HTTPS_PROXY`. An agent can't ask for these. An admin sets them on the **Workers** tab.
+
+<Warning>
+  Everyone in the team can have an agent print any of the team's secrets. The chat hides the value, but its **Commands** show every member the whole output. Save only what every member may have, and write no key of your own in the team's chats.
+</Warning>
+
+## What members and admins can do
+
+| | Members | Admins |
+| --- | --- | --- |
+| Chats, branches, commits and shells | yes | yes |
+| Archive a chat, for the whole team | yes | yes |
+| Delete a message in a chat | yes | yes |
+| Delete a chat | those they started | yes |
+| Delete a branch, with everyone's chats on it | no | yes |
+| Show a secret's value on the team's page | no | yes |
+| Change the workers, projects, secrets and Git access | no | yes |
+
+The team's agents can do what a member can, never what only an admin can. They can't share or publish a chat.
+
+To delete the team, its admin first deletes its projects here.
+
+## When someone leaves
+
+They can't open the team's chats any more. They are cut off from a shell they still have open there within about half a minute, and messages of theirs that waited in a chat are removed.
+
+These stop working as they leave:
+
+- the credentials that the team's agents had until then
+- commands to connect a worker that nobody has run yet. They also stop when an admin becomes a member.
+
+What they started on a worker themselves goes on running there. They may have kept copies of the team's secrets and keys, and of a worker's sign-in, which ends when you remove that worker and connect it again. The **Workers** tab lists for the admins what to check:
+
+- every secret, key and worker that person could use, until each is replaced
+- the variables they entered, and the API keys, webhooks and open invitations they made
+
+The list goes away when an admin dismisses it, or when the person is back in the team.
+
+A machine that signed in and isn't connected is listed under **Signed in, not connected**. End its sign-in there if you don't know it.
+
+## Limits
+
+Every team can have workers of its own. Without the [Team plan](/platform/teams#the-team-plan), a team has up to 3 chats at a time, counted together with the chats its members share with it. An archived chat doesn't count. With the Team plan there is no limit on chats, and the team's chats and files get 10 GiB of storage.
+
+A team's workers don't have these yet:
+
+- chats without a project, and [work queues](/platform/work-queues)
+- browsers, [remotes](/get-started/add-remote) and [MCP servers](/get-started/mcp-servers)
+- starting a team's chat with `otti`
