@@ -41,6 +41,8 @@ Results follow the same rules as Octomerge's own tools:
 - An answer of more than 32 MB is discarded. The agent is told, and can ask the server for less, such as a narrower search or a smaller page.
 - A server that reports an error, or rejects a call before doing anything, gives the agent an error it can correct.
 
+An answer over 1 MB may wait for other large answers to finish. This wait counts toward the call’s time limit. Answers of 1 MB or less skip the queue.
+
 If a call's outcome is uncertain, for example because the server failed or the connection dropped after the request was sent, Octomerge never repeats it automatically and does not stop to ask you. The agent receives the call's result as **outcome unknown**, with the reason, and checks the service itself before deciding whether to call the tool again: reconnecting cannot prove that the first call did nothing. Tools the agent asked for in the same step after that call are not run.
 
 Some servers hand long operations back as tasks. Octomerge follows the task until it finishes and cancels it if you stop the agent.
