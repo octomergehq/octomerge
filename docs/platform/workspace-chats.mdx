@@ -36,7 +36,7 @@ On a phone, the sidebar is a screen of its own, one step back from every page ([
 
 ### The list
 
-The list shows your chats under their projects, the most recently active first: a chat moves up when it is created, when a message is sent to it or to one of its sub-agents, and when one of their agents starts or finishes a run. Renaming a chat, changing its notification setting or moving it to another worker doesn't move it.
+The list shows your chats under their projects, the most recently active first: a chat moves up when it is created, when a message is sent to it or to one of its sub-agents, and when one of their agents starts or finishes a run. Renaming a chat, muting it or moving it to another worker doesn't move it.
 
 A project is a row with its [icon](#project-icons), which opens and closes when you select it. Projects start closed, pinned ones too: open the ones you work in. In a browser you haven't used before, the list's first three groups are open. Open, a project lists its five most recently active chats, yours and your teammates', and **10 more** shows ten more; while they load, grey placeholder rows stand where they will appear. The chat you have open, and the one you had open before it, stay in their project's list even when they aren't among its five, so switching between them moves no rows. Closed, it shows how many chats it holds, and what it hides of your own: the question icon when one of them asks you something, else a spinner while one works, else a dot when one is unseen. Your browser remembers which projects you opened; opening a chat opens its project. **No project**, your chats without a project, is a group that opens and closes like a project, at the top of the list above your projects (only what you pin and your [folders](#folders) stay above it). **+** at the top of the list, beside **View**, makes a new folder or a new project; archived projects are in [All projects](#projects). Projects keep the order you give them by dragging them or with **Move up or down** in their menu ([Order, paging and sub-agents](#order-paging-and-subagents)).
 
@@ -189,7 +189,7 @@ Every chat in the list has a menu (**⋯**); the chat's top bar has the same men
 - **Usage & cost…**: what the agent's context holds (its latest request, with the parts to read, as the sidebar's **Usage** tab shows it), then the token usage and estimated API-equivalent cost for the chat and its sub-agents, broken down by agent and model, with an inline cost preview directly in the menu ([Chat and sub-agent usage](/platform/usage#session-and-sub-agent-usage));
 - **View text**: read the chat as plain text in a new tab;
 - **Files…**: the chat's files, in two tabs. **Files** lists the files the agent worked with in the chat, each once, newest first, with its folder: the files its messages and its questions to you linked, your attachments, what its browser downloads and page exports saved, and the files of the chat's artifacts folder it uploaded to pages in the browser. Select one to open it as it is now, or the copy Octomerge keeps when it was deleted or its worker is offline. While no team reads the chat, **Share** beside a file shares that one file with a team without sharing the chat ([Share one file](/platform/teams#share-one-file)). Once a team reads the chat, it opens the chat's files too, and only a file it can't open, such as one in `/tmp`, is marked **Not shared**, with **Share** ([Files of a shared chat](/platform/teams#files-of-a-shared-session)). **Viewed images** browses the images from the chat's recorded history, including file reads, browser screenshots, MCP images, and image attachments. Select a thumbnail to enlarge it; use the arrow buttons or left/right keys to browse, and **All images** or Escape to return to the gallery. **Load more images** includes older history without scrolling the chat; **Refresh** checks for new images and retries previews that were unavailable. An image the agent viewed several times with the same contents shows once, with how many times it was viewed. Images show as the agent's model received them: Octomerge keeps that copy with the chat, so it shows even when the file was changed or deleted or its worker is offline, and a large image the model received downscaled has **Open original** for the full-size file on its worker. An image marked **Not seen by the model** was left out of the model's requests: it didn't fit the image budget of the agent's context, or it couldn't be loaded. Images from before Octomerge kept these copies show their original files as they are now on their worker, when it is connected. Previews are private to you and the teams you share the chat with. Your browser caches the images Octomerge kept, so browsing back and forth, reopening the gallery or reloading the page doesn't download them again; logging out doesn't remove them from that cache;
-- **Notify me on completion** (see [Email notifications](#email-notifications));
+- **Mute chat**: nothing of the chat and its sub-agents reaches you by email or on your phone until you turn it off again ([Turn them off](#turn-them-off));
 - **Pinned messages…** (in the chat's top bar, while the chat has any): the messages pinned in the chat, to go to one ([Pin a message](#pin-a-message));
 - **Search chat** (in the chat or preview's top bar): search its full history (**⌘⇧F** / **Ctrl+Shift+F** in the chat);
 - **Expand all tool work** (in the chat or preview's top bar): open every run of tool work and every tool call in the transcript, for example to follow an agent's work in detail. Your browser remembers it for all chats until you choose it again;
@@ -356,7 +356,7 @@ The tabs say what they hold while another tab is open or the sidebar is folded. 
 
 The sidebar has one width for all its tabs: 40% of the page to start with, at least 360 pixels, leaving the chat at least 480. Drag its left edge, or focus the edge and use the arrow keys; double-click it for the default width. Fold the sidebar to its strip, and open it again, with the button at its top, by selecting the open tab again, or with **⌘⌥B** (**Ctrl+Alt+B** on Windows and Linux). Your browser remembers the width, whether the sidebar is folded, and the tab you used last, which another chat opens with. The chat's address keeps the tab open, so Back and reloading the chat show it again.
 
-On a large screen, a project chat's top bar has **New chat**, which opens New Chat with the chat's branch selected, and neither the views nor the sub-agents, which are tabs. Its menu leaves out **New chat in same branch**, **Commands…**, **Usage & cost…**, **Files…** and **Pinned messages…**, which the sidebar and the top bar have, and keeps **Compact context…** and **Notify me on completion**. Neither the plan nor the running commands show above the chat input, and the agent's questions show there only as a one-line banner while their tab isn't open. A file link in a message or in an opened tool call ([below](#files-in-tool-calls)) opens the file in the **File** tab, and a link to a text file of the chat's branch opens it in the **Code** tab, both unfolding a folded sidebar; Cmd-click (Ctrl-click) still opens the file in a browser tab of its own.
+On a large screen, a project chat's top bar has **New chat**, which opens New Chat with the chat's branch selected, and neither the views nor the sub-agents, which are tabs. Its menu leaves out **New chat in same branch**, **Commands…**, **Usage & cost…**, **Files…** and **Pinned messages…**, which the sidebar and the top bar have, and keeps **Compact context…** and **Mute chat**. Neither the plan nor the running commands show above the chat input, and the agent's questions show there only as a one-line banner while their tab isn't open. A file link in a message or in an opened tool call ([below](#files-in-tool-calls)) opens the file in the **File** tab, and a link to a text file of the chat's branch opens it in the **Code** tab, both unfolding a folded sidebar; Cmd-click (Ctrl-click) still opens the file in a browser tab of its own.
 
 A teammate's chat you read has the same sidebar, read-only, with the branch's **Git** and **Code** only ([Reading a shared chat](/platform/teams#reading-a-shared-session)).
 
@@ -1175,8 +1175,8 @@ worker again only when the agent continues. A message at the bottom of the
 screen says which. A chat that is compacting already isn't compacted again, and
 one whose context has nothing new since it started or was last compacted says
 so. Compacting an idle or stopped chat doesn't count as a finished run: a sub-agent
-doesn't report it to the agent that started it, and **Notify me on completion**
-doesn't email you about it.
+doesn't report it to the agent that started it, and you aren't told that a task
+finished.
 `otti session compact` does the same from a terminal or an agent's shell
 ([command line](/cli/otti#compact-a-conversation’s-context)).
 
@@ -1257,74 +1257,69 @@ shows the same for the chat it starts.
 
 ## Email notifications
 
-When an agent asks you something, Octomerge emails you: questions, environment
-values, and an MCP server asking for your input during a call. It doesn't
-matter whether the agent goes on working, waits or ends its turn, and
-sub-agents' questions are emailed too. The email lists what is still
-unanswered a minute after it was asked (the questions with their options, or
-the names of the environment values), names the project, branch and
-chat, and links to the chat, where you answer. Replying to the
-email does not reach the agent. If a request is answered within that minute,
-by you or by another agent, no email is sent. A chat sends you at most
-one such email every 10 minutes; what it asks meanwhile goes in the next one,
-unless it was answered by then.
-The questions, their options and the descriptions of environment values read
-as the chat shows them, without Markdown syntax. A link the agent wrote isn't
-a link in the email: its text is followed by its web or email address, so you
-see where it leads, and a link to one of the chat's files reads as its
-text.
-These emails are on by default. To stop them, including the ones not sent yet,
-turn off **When an agent asks me something** under **Settings →
-Notifications**.
+A chat emails you what you would miss while you aren't looking at it. The emails
+go to your account's verified address, name the project, branch and chat, and
+link to the chat. **Settings → Notifications** has a switch for each kind:
 
-An agent can also email you itself when work is ready for your review or needs
-you while you are away, for example at the end of a long task. The email goes only
-to your account's verified address; the agent cannot choose recipients. It
-names the project, branch and chat, contains the agent's short subject
-and message, and links back to the chat. Opening that link (or tapping
-the notification on your phone) opens the chat with the full
-notification text in a modal. The chat shows each request
-and whether it was accepted for sending or why no email was sent. When a
-request is refused, the agent is told why and continues in the chat.
+- **When an agent asks me something**: questions, environment values, and an MCP
+  server asking for your input during a call. It doesn't matter whether the
+  agent goes on working, waits or ends its turn, and sub-agents' questions are
+  emailed too. The email lists what is still unanswered a minute after it was
+  asked. If a request is answered within that minute, by you or by another
+  agent, no email is sent. A chat sends you at most one such email every 10
+  minutes; what it asks meanwhile goes in the next one, unless it was answered by
+  then. You answer in the chat: replying to the email does not reach the agent.
+- **When an agent sends me a notification**: an agent writes you itself when work
+  is ready for your review or needs you, for example at the end of a long task.
+  Opening the email's link (or tapping the notification on your phone) opens the
+  chat with the full text in a modal. The chat shows each notification and
+  whether it was accepted for sending or why not; the agent is told too.
+- **When a task finishes**: off until you turn it on. When an agent finished its
+  work and you haven't looked at the chat a minute later, you get one email with
+  the start of its reply, and no other about this chat until you have opened it.
+  None is sent when the agent wrote you itself, or ended its turn with a question.
+- **When a chat stops unexpectedly**: the model provider kept failing and the
+  retries ran out, recovery of an interrupted step found records it could not
+  verify, or the agent reported a critical platform problem. The email says what
+  happened and what to do.
+- **When someone shares a chat with me**: a teammate [shares a chat with
+  you](/platform/teams#share-with-specific-members) and not with the whole team,
+  unless they chose not to email you. One chat emails you at most once a day, and
+  all of them together at most 10 times a day.
 
-Agent emails are on by default. To stop them, including emails that have not
-been sent yet, turn off **When an agent sends me a notification**
-under **Settings → Notifications**. Each email links to that setting.
+Finished tasks and stops are emailed for your own chats; sub-agents report to the
+chat that started them.
 
-To prevent excessive email from agents:
+The questions, their options and the descriptions of environment values read as
+the chat shows them, without Markdown syntax. A link the agent wrote isn't a
+link in the email: its text is followed by its web or email address, so you see
+where it leads, and a link to one of the chat's files reads as its text.
 
-- a chat can email you at most once every 10 minutes;
-- all agents together can email you at most 10 times an hour and 30 times a day;
-- the same subject and message from one chat is sent at most once a day;
-- sub-agents cannot email you; they report to the agent that started them.
+To prevent excessive email from agents, a chat can send you a notification at
+most once every 10 minutes, all agents together at most 10 times an hour and 30
+times a day, and the same subject and message from one chat at most once a day.
+Sub-agents cannot send you any.
 
-Turn on **Notify me on completion** in a chat's **⋮** menu (in the top bar or
-sidebar) to receive an email when its run finishes. You can change this setting
-before or during a run. If the agent already emailed you during the last 10
-minutes of that run, you receive only the agent's email. When the run ends or
-waits while the agent asks you something, the question email tells you, and
-**Notify me on completion** waits for the run that finishes; with question
-emails turned off, it emails you then instead.
+### Turn them off
 
-Octomerge also emails you when a chat stops without you stopping it and waits for
-you: the model provider kept failing and the retries ran out, recovery of an
-interrupted step found records it could not verify, or the agent reported a
-critical platform problem. The email says what happened and what to do, and links to
-the chat. Sub-agents report to the chat that started them instead, unless you
-turned on **Notify me on completion** for one. To stop these emails, turn off
-**When a chat stops unexpectedly** under **Settings →
-Notifications**.
+- **From an email**: **Turn off emails from chats**, at its end, opens a page with
+  one button, without signing in. It turns off all of these emails, and the same
+  page turns them on again. Your mail program may show an **Unsubscribe** of its
+  own beside the sender: it does the same.
+- **In Settings → Notifications**: **Emails from chats** turns all of them off, and
+  the switches under it one kind.
+- **For one chat**: **Mute chat** in its menu (**⋯**). Nothing of the chat and its
+  sub-agents reaches you by email or on your phone any more. The chat itself
+  stays as it is, and shows its questions when you open it.
 
-When a teammate [shares a chat with you](/platform/teams#share-with-specific-members)
-and not with the whole team, Octomerge emails you its link, unless they chose
-not to. One chat emails you at most once a day, and all of them together at most
-10 times a day. To stop these emails, turn off **When someone shares a chat with
-me** under **Settings → Notifications**.
+Turning them off also stops what hasn't been sent yet. Emails that aren't about a
+chat, such as a code that confirms it's you or a team invitation, still reach you.
 
 Email requires an email sender configured for your installation. Without
 one, no email is sent, and agents are told that email is unavailable and tell
 you in the chat instead, unless the Octomerge app on your phone takes their
-notifications.
+notifications. An administrator can also turn off the emails from chats for
+everybody; **Settings → Notifications** then says so.
 
 ## The iPhone app
 
@@ -1356,9 +1351,8 @@ The phone is notified when:
 - an agent asks you something (questions, environment values, an MCP server
   asking for your input), sub-agents too, 10 seconds after it was asked, unless
   it was answered by then;
-- a task finishes in one of your top-level chats and you haven't looked at it
-  within 30 seconds, so a chat you watch on your computer sends nothing (or,
-  if you choose, only chats with **Notify me on completion**, or never);
+- a task finishes in one of your chats and you haven't looked at it within 30
+  seconds, so a chat you watch on your computer sends nothing;
 - an agent sends you a notification;
 - a chat stops without you stopping it.
 
@@ -1366,10 +1360,13 @@ The app icon's badge counts your chats that need you: unseen, asking you
 something, or waiting for you after a stop.
 
 While a phone is notified of something, Octomerge doesn't also email it to you:
-turn off **Instead of email** for that phone to get both. Each phone's
-notifications are set under **Settings → Notifications → Phones**, in the app
-or in a browser, where **Remove and sign out** signs the app out and ends its
-notifications, as signing out in the app does.
+turn off **Instead of email** for that phone to get both. Each phone has a card
+under **Settings → Notifications → Phones**, in the app or in a browser: the
+switch beside its name turns off everything from your chats on it, and the ones
+under it one kind. **Remove and sign out**, in the card's menu, signs the app out
+and ends its notifications, as signing out in the app does. Requests that wait
+for your approval always reach your phone. **Mute chat** in a chat's menu
+silences one chat ([Turn them off](#turn-them-off)).
 
 ## Chat memory {#session-working-memory}
 
