@@ -72,7 +72,7 @@ powershell -c "irm bun.sh/install.ps1 | iex"
 winget install OpenJS.NodeJS.LTS
 ```
 
-Then open a new PowerShell window, so that it finds both, and run the install, `otti-browser auth` and `otti-browser start` above, or the commands **Settings → Browser** shows: they are the same in Windows PowerShell and PowerShell 7. Bun puts `otti-browser` in `%USERPROFILE%\.bun\bin`, which its installer adds to your `PATH`.
+Then open a new PowerShell window, so that it finds both, and run the install, `otti-browser auth` and `otti-browser start` above, or the commands **Settings → Browser** shows: they are the same in Windows PowerShell and PowerShell 7. Bun puts `otti-browser` in `%USERPROFILE%\.bun\bin`, which its installer adds to your `PATH`. If Windows blocks `otti-browser.exe` there, install it with npm (`npm install --global @octomerge/otti-browser --registry https://npm.octomerge.dev`) and run `otti-browser.cmd`: [why, and how](/get-started/windows-worker#if-windows-blocks-the-command).
 
 - **Its windows stay on your screen.** Windows doesn't draw the tabs of a minimized window, so agents open new windows as ordinary windows behind the one you are using, not minimized. They keep working while other windows cover them and while the screen is off. If you minimize one yourself, agents can still take screenshots of its tabs, and it stays minimized.
 - **Bring to front** on a [tab link](#tab-links) brings the tab's window in front of the program you are using.
