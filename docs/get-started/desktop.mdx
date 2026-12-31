@@ -3,7 +3,7 @@ title: "Desktop app"
 description: "Octomerge for macOS, Windows and Linux: your chats in a window of their own, and this computer's worker and browser in one app."
 ---
 
-The desktop app is Octomerge in a window of its own: the same chats, projects and settings as octomerge.dev, with a tray, notifications and a dock or taskbar badge for the chats that need you. It also runs this computer's worker and browser for you: **Start** beside this computer in the worker menu, and **Start browser on this computer** in the browser menu, install and start them, and the app keeps them running. On a Mac with Apple silicon it can also [set up and run a macOS VM for your agents](#a-macos-vm-for-your-agents). And it opens your agents' work in your own editor: [your branches in your editor](#your-branches-in-your-editor).
+The desktop app is Octomerge in a window of its own: the same chats, projects and settings as octomerge.dev, with a tray, notifications and a dock or taskbar badge that says how many things you have to do. It also runs this computer's worker and browser for you: **Start** beside this computer in the worker menu, and **Start browser on this computer** in the browser menu, install and start them, and the app keeps them running. On a Mac with Apple silicon it can also [set up and run a macOS VM for your agents](#a-macos-vm-for-your-agents). And it opens your agents' work in your own editor: [your branches in your editor](#your-branches-in-your-editor).
 
 It is [open source](/platform/open-source) under the MIT License.
 
@@ -64,7 +64,7 @@ In a new account the app then asks once: **Let your agents work on this computer
 
 The app always asks before it installs something here. What a server may install is in **Settings → This computer**, where you can take it back. What you connect here also starts with the app from then on. Turn that off for each in **Settings → This computer**.
 
-On Windows, Claude Code, Codex and Antigravity connect from WSL, and your projects need a worker: [one on this PC](/get-started/windows-worker) or [a server](/get-started/cloud-server). The setup shows the commands for both.
+On Windows, you connect Claude Code, Codex and Antigravity with a command in PowerShell, and your projects need a worker: [one on this PC](/get-started/windows-worker) or [a server](/get-started/cloud-server). The setup shows the commands for both.
 
 ## Several servers
 
@@ -72,7 +72,7 @@ The app connects to octomerge.dev. To use another Octomerge server, such as your
 
 You can stay signed in to several servers, such as octomerge.dev and your company's installation, and switch between them. The **Server** menu, in the app menu (the File menu on Windows and Linux) and in the tray's menu, lists the servers you're signed in to and who you are on each, with the one the window shows checked: choose another to show it. The others stay active while you look at one:
 
-- Their notifications still reach you, and the chats that need you there count in the badge. The tray's menu has a submenu for each other server, with the chats that need you there and its worker and browser.
+- Their notifications still reach you, and what you have to do there counts in the badge. The tray's menu has a submenu for each other server, with the chats that need you there and its worker and browser.
 - The worker, browser and Octomerge Connect the app started for each server keep running. Each server's worker and browser have their own state, so a second server's worker keeps a second copy of your workspace.
 
 When you use several servers, notifications and the window's title name the server, and clicking a notification shows its server and the chat.
