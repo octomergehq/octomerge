@@ -9,7 +9,7 @@ Archive a chat you are done with to take it off your list, keep everything in it
 
 ## Archive a chat {#archive-a-session}
 
-Archiving a chat puts it away with all of its sub-agents. It is about your attention, not storage: it frees no workspace limits and leaves its branch as it is.
+Archiving a chat puts it away with all of its sub-agents. A chat with nothing left for you leaves your list by itself, until something new happens in it ([Chats that are done](/platform/workspace-chats#done)); archive one you want to put away for good. It is about your attention, not storage: it frees no workspace limits and leaves its branch as it is.
 
 | | While a chat is archived |
 | --- | --- |
@@ -18,7 +18,7 @@ Archiving a chat puts it away with all of its sub-agents. It is about your atten
 | Its transcript, tool results, images and files | Kept, unchanged, and so is its [artifacts folder](/platform/artifact-storage) on your workers. Deleting the chat deletes all of it. |
 | Its links | Still open it, read-only: commit trailers, pull requests, emails and team pages that point at it. |
 | Messages, answers and resumes | Refused, from you, an agent, a schedule and `otti session prompt` alike: an archived chat takes nothing that would wake it. **Fork chat** still works: the fork is a new chat of its own. |
-| **Unseen**, **Needs you** and your phone's badge | It stops counting. Archiving marks it read. |
+| **Unseen**, **Needs you** and your phone's badge | It stops counting, and so do your to-dos in it. Archiving marks it read. |
 | Emails and pushes | None. Its open questions and requests stay open, without a reminder, and are back in your list when you unarchive it. |
 | Work in progress | Stopped first (**Stop and archive**, below). |
 | Its schedules | Paused. Unarchiving resumes them from their next occurrence; one that came due meanwhile is skipped. |
@@ -30,9 +30,9 @@ Unarchiving brings it all back. The chat returns to its place in your list by it
 
 ### In the app
 
-- **The chat's menu** (**⋯** on its row in the sidebar, and in the chat's top bar): **Archive chat**, after **Mark as unread**, on your own chats (a sub-agent archives with the chat that started it). Its key is **E**, which also archives the chat the keyboard is on in the list.
+- **The chat's menu** (**⋯** on its row in the sidebar, and in the chat's top bar): **Archive chat**, after **Move to Done**, on your own chats (a sub-agent archives with the chat that started it). Its key is **E**, which also archives the chat the keyboard is on in the list.
 - **All chats** or a project's **Chats** page: check chats and select **Archive** in the bar at the bottom.
-- **Archived** suggests the chats that are done and haven't been touched for 14 days: **Review** lists them all checked, so that one click archives them after a look. Nothing is archived by itself.
+- **Archived** suggests the chats that have finished and haven't been touched for 14 days: **Review** lists them all checked, so that one click archives them after a look. Nothing is archived by itself.
 
 A chat that is idle, done or asking you something is archived at once, and the message at the bottom of the screen offers **Undo** and **Show in Archived**. When it was the last live chat of a branch that is merged (its pull request merged, or its work is in the project's primary branch), the message offers **Archive branch…** instead, to put the branch away too. When a team reads the chat, the message says **Archived for you**, names the teams that still list it, frozen, and offers **Also archive for Acme**, which archives it for that team too ([Archiving with teams](#archiving-with-teams)).
 
