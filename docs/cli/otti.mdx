@@ -32,6 +32,8 @@ Bun's installer adds `%USERPROFILE%\.bun\bin`, where the install puts `otti.exe`
 
 With npm instead (`npm install -g @octomerge/otti --registry https://npm.octomerge.dev`), PowerShell refuses the `otti.ps1` npm creates while running scripts is disabled, as it is by default ("running scripts is disabled on this system"). Run `otti.cmd` there, or allow the scripts you install with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
+If Windows says that an Application Control policy has blocked `otti.exe`, install `otti` with npm: [If Windows blocks the command](/get-started/windows-worker#if-windows-blocks-the-command).
+
 To pass a message on stdin in PowerShell ([Start and continue a conversation](#start-and-continue-a-conversation)), use a single-quoted here-string, which keeps it exactly as written, like a heredoc with a quoted delimiter:
 
 ```powershell

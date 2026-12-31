@@ -55,7 +55,7 @@ otti-worker auth --remote
 otti-worker start --remote --label my-pc --description "Windows PC for builds and tests"
 ```
 
-Bun puts `otti-worker` in `%USERPROFILE%\.bun\bin`, which its installer adds to your `PATH`. Without Git for Windows the remote starts only with `--shell pwsh`, `--shell powershell` or `--shell cmd`; started without one of them, it says what to install. The desktop app starts its remote with PowerShell then.
+Bun puts `otti-worker` in `%USERPROFILE%\.bun\bin`, which its installer adds to your `PATH`. If Windows blocks `otti-worker.exe` there, [install it with npm](/get-started/windows-worker#if-windows-blocks-the-command). Without Git for Windows the remote starts only with `--shell pwsh`, `--shell powershell` or `--shell cmd`; started without one of them, it says what to install. The desktop app starts its remote with PowerShell then.
 
 - **Agents' commands run in Git Bash** unless the remote starts with another shell (below), as they would on Linux, in your home folder unless the remote starts with `--cwd`. Their `PATH` is your Windows `PATH`, so they run Windows programs too (`dotnet`, `msbuild`, `cmd.exe //c ver`, `powershell.exe -Command …`). A program you install later reaches them once its folder is on your Windows `PATH` and you start the remote again from a new window. Git Bash converts arguments that look like POSIX paths (`/c/…`, `/tmp`) into Windows paths for Windows programs; a command that must keep them sets `MSYS_NO_PATHCONV=1`.
 - **Paths.** The file tools take `C:\…`, `C:/…`, Git Bash's `/c/…` and `~\…` (your user folder), and show Windows paths.

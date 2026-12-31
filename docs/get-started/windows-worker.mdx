@@ -28,6 +28,18 @@ otti-worker start --label my-pc
 
 Bun puts the commands in `%USERPROFILE%\.bun\bin`, which its installer adds to your `PATH`.
 
+### If Windows blocks the command
+
+"An Application Control policy has blocked this file" in PowerShell, or "blocked by your organization's Device Guard policy" in cmd, means that Smart App Control is on, a protection that Windows 11 can turn on by itself on a new PC. It blocks the small programs that Bun makes for commands, such as `otti-worker.exe`, but not the commands that npm installs:
+
+```powershell
+npm install --global @octomerge/otti-worker @octomerge/otti --registry https://npm.octomerge.dev
+otti-worker.cmd auth
+otti-worker.cmd start --label my-pc
+```
+
+Keep the `.cmd` in PowerShell, which refuses npm's other form of the command until you allow scripts. The same goes for `otti`, for [the browser client](/get-started/browser#on-windows) and for a remote. In the shortcut below, the program is then `%APPDATA%\npm\otti-worker.cmd`.
+
 The first start copies your workspace to the PC. Microsoft Defender checks each file of it, so this takes longer than on a Mac or on Linux: about a minute and a half for 120,000 files on a PC with an NVMe disk. After that the worker synchronizes within seconds, like any other.
 
 [Connect a worker](/get-started/add-worker) says the rest: signing in, labels, updates and the machine's settings.
