@@ -147,7 +147,7 @@ Each file shows an icon for its kind, its name in the color of its change, where
 
 ## Command lifecycle
 
-Each agent shell call includes a short description, shown on one line of up to 40 characters (a longer one is cut short). Collapsed chat rows and the running-command banner above the composer show that description instead of a clipped command. Expand the call, or click the description in the banner, to inspect the command and its output.
+Each agent shell call includes a short description. Collapsed chat rows and the running-command banner above the composer show it on one line instead of a clipped command, cut only where it doesn't fit. Expand the call, or click the description in the banner, to inspect the command and its output.
 
 The keeper records a command before starting it. Closing the UI or releasing a new application generation does not silently rerun that command. Reconnect to its existing receipt to inspect output. If an outcome is uncertain, preserve the operation identity and reconcile it before starting another copy.
 
