@@ -106,9 +106,21 @@ Click a notification to open its chat, with a to-do's details unfolded. **This c
 - **After a crash or a force quit.** If the app ends without stopping its worker and you open it again soon after, the worker it left may still run for a moment. The app never starts a second one beside it. With **Start with the app** on, it starts its own once that one has stopped. Otherwise it shows the worker as stopped, says why, and offers **Start**.
 - **Awake while agents work.** While agents work on this computer, it doesn't go to sleep by itself, and the tray's menu says **Keeping this computer awake**. Turn that off with **Keep awake while agents work** in **Settings → This computer**; closing a laptop's lid still puts it to sleep ([Keep the computer awake](/get-started/add-worker#keep-the-computer-awake)).
 - On macOS and Linux, the worker needs Git 2.42 or newer. The browser needs Google Chrome.
-- **The folder for your projects on Windows** is `%LOCALAPPDATA%\otti`. To use another one, such as one on a bigger disk, choose **Change…** beside it before you start the worker for the first time: under **Let my agents work on this computer**, in the setup, in **New chat** or in the worker menu. The folder has to be on a disk of this computer that is formatted as NTFS or ReFS, and not in OneDrive or another folder that a program synchronizes. To change it later, stop the worker and choose **Change…** in **Settings → This computer**. The worker copies your projects to the new folder when it starts, and the old one no longer synchronizes. Before you delete it, copy what is only there, such as `.env` files.
+- **The folder for your projects on Windows** is `%LOCALAPPDATA%\otti`. To use another one, such as one on a bigger disk, choose **Change…** beside it before you start the worker for the first time: under **Let my agents work on this computer**, in the setup, in **New chat** or in the worker menu. The folder has to be on a disk of this computer that is formatted as NTFS or ReFS, and not in OneDrive or another folder that a program synchronizes. To change it later, stop the worker and choose **Change…** in **Settings → This computer**. The worker copies your projects to the new folder when it starts, and the old one no longer synchronizes. Before you delete it, copy what is only there, such as `.env` files and files that chats saved for you.
 - **On Windows**, agents' commands run in Git Bash. When [Git for Windows](https://git-scm.com/download/win) isn't installed, the app downloads its own copy for them. If you started Octomerge Connect in PowerShell before, stop it there first, then start it in the app.
 - **A PC that ran the app before version 0.1.18** was connected as a [remote](/get-started/add-remote), and stays one under the same name. For chats to run on it, start its worker in **Settings → This computer**. The worker's name ends with `-worker` then.
+
+## Windows or WSL
+
+If you use a Linux in WSL 2, such as Ubuntu, your worker and your coding agents can run in it instead of in Windows itself. Choose it under **Let my agents work on this computer** when you sign in, or in the setup. Windows is chosen at first, and there is a choice only if you have opened a Linux in WSL before.
+
+To change it later, open **Settings → This computer**, stop the worker, the remote or Octomerge Connect, and choose another place beside **Runs in**. Each has its own.
+
+- **What it needs.** The app brings everything except Git, which the worker needs in your Linux: on Ubuntu and Debian, install it with `sudo apt install git`. A Linux without glibc, such as Alpine, doesn't work.
+- **Your projects** are in `~/.local/share/otti-desktop/worker` in your Linux, and your agents' commands run there. When you change the worker's place, it copies your projects to the new one as it starts, and the old copy no longer synchronizes. Before you delete it, copy what is only there, such as `.env` files and files that chats saved for you. If you choose the old place again, its worker goes on there.
+- **Your coding agents** use their sign-ins in your Linux. For one that isn't signed in there, **Sign in** beside it shows a command to run in PowerShell.
+- **Your agents' Chrome** stays in Windows.
+- **When WSL shuts down**, after `wsl --shutdown` or when it updates itself, the worker and your agents stop, too. Those that start with the app start again after 30 seconds. To keep WSL off, stop them first, or quit the app.
 
 ## A macOS VM for your agents
 
@@ -159,10 +171,10 @@ The app checks for a new version when it starts and every four hours (**Settings
 
 ## Uninstalling on Windows
 
-Uninstall Octomerge in Windows' own **Settings → Apps**. The app quits first, so what your agents run on this computer gets time to clean up. The uninstaller then deletes the app, everything it downloaded, its links and its start at login. Check **Also delete my settings** to delete the app's settings too. Without it, a later install finds your servers and your choices for this computer again.
+Uninstall Octomerge in Windows' own **Settings → Apps**. The app quits first, so what your agents run on this computer gets time to clean up. The uninstaller then deletes the app, everything it downloaded, in WSL too, its links and its start at login. Check **Also delete my settings** to delete the app's settings too. Without it, a later install finds your servers and your choices for this computer again.
 
 What your agents left on this computer stays:
 
-- **This computer's copy of your projects**, in `%LOCALAPPDATA%\otti` or the folder you chose, which the uninstaller names, and the logs and artifacts of its remote, in `%USERPROFILE%\.local\share\otti-desktop`. To delete them and take this computer off your lists, remove its worker and its remote in **Settings → Workers** before you uninstall the app ([A machine's settings](/get-started/add-worker#a-machine’s-settings)). Your other workers keep your projects.
+- **This computer's copy of your projects**, in `%LOCALAPPDATA%\otti`, the folder you chose or your Linux in WSL, which the uninstaller names, and the logs and artifacts of its remote, in `%USERPROFILE%\.local\share\otti-desktop`. To delete them and take this computer off your lists, remove its worker and its remote in **Settings → Workers** before you uninstall the app ([A machine's settings](/get-started/add-worker#a-machine’s-settings)). Your other workers keep your projects.
 - **Your browser's Chrome profile**, with its sign-ins and downloads, in `%USERPROFILE%\.local\share\otti-browser`. The Chrome your agents used stays open too. Quit it, and delete the folder if you no longer need it.
 - **The computer's sign-in**, which `otti` and `otti-browser` use as well. To sign the computer out, choose **Sign out** in the app's **Settings → This computer** before you uninstall it.
