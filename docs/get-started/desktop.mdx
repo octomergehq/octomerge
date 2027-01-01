@@ -22,7 +22,7 @@ Download the file for your computer. These links always give the newest release:
 The file you get is named for its version, as in `octomerge-<version>-mac-arm64.dmg`. A `.zip` is there too, for macOS ([Apple silicon](https://octomerge.dev/download/otti-desktop/mac-arm64.zip), [Intel](https://octomerge.dev/download/otti-desktop/mac-x64.zip)) and [Windows](https://octomerge.dev/download/otti-desktop/win-x64.zip). The release's [`release.json`](https://octomerge.dev/download/otti-desktop/release.json) lists every file, with [`SHA256SUMS`](https://octomerge.dev/download/otti-desktop/SHA256SUMS) to check your download: `shasum -a 256 -c SHA256SUMS --ignore-missing` on macOS, `sha256sum -c SHA256SUMS --ignore-missing` on Linux, or compare `Get-FileHash <file>` with its line on Windows. Every release stays available at `https://downloads.octomerge.dev/otti-desktop/<version>/`. Once installed, the app updates itself to each new release.
 
 - **macOS:** the app is signed and notarized by Apple, so it opens without a warning. Open the `.dmg` and drag Octomerge to Applications.
-- **Windows:** the installer isn't code-signed yet, so SmartScreen says "Windows protected your PC" when you open it: choose **More info**, then **Run anyway**. It installs for your user, without asking for an administrator.
+- **Windows:** the installer isn't code-signed yet, so Windows asks whether you trust it. In Edge, keep the download first: point at the file under **Downloads**, choose **…** and **Keep**, then the arrow beside **Delete** and **Keep anyway**. When you open the file, SmartScreen says "Windows protected your PC": choose **More info**, then **Run anyway**. It installs for your user, without asking for an administrator.
 - **Linux:** make the AppImage executable (`chmod +x`) and run it, or install the `.deb`. On distributions that restrict unprivileged user namespaces, such as Ubuntu 24.04 and later, prefer the `.deb`, which installs what Chromium's sandbox needs.
 
 ## Sign in
@@ -41,9 +41,9 @@ Signing out (**Settings → This computer**) signs out the command-line tools on
 
 ## Set up this computer
 
-The first time you sign in, the app opens **Set up your workspace**. On a Mac or a Linux computer you need no terminal, and you leave the app only to approve something in your browser. It takes about five minutes.
+The first time you sign in, the app opens **Set up your workspace**. You need no terminal, and you leave the app only to approve something in your browser. It takes about five minutes. On Windows, only Claude Code, Codex and Antigravity take one: you connect them with a command in PowerShell, which the setup shows. Everything else has its own button there.
 
-In a new account the app then asks once: **Let your agents work on this computer?** Choose **Allow**, and your agents, this computer and a Chrome for your agents connect by themselves. Your agents can then run commands on this computer and use its files, as you can. With **Not Now** nothing is installed, and each step has its own button. If you close the setup before a computer is connected, **New chat** offers **Use this computer** too.
+On a Mac or a Linux computer the app asks once in a new account: **Let your agents work on this computer?** Choose **Allow**, and your agents, this computer and a Chrome for your agents connect by themselves. Your agents can then run commands on this computer and use its files, as you can. With **Not Now** nothing is installed, and each step has its own button. If you close the setup before a computer is connected, **New chat** offers **Use this computer** too.
 
 <Steps>
   <Step title="Your agents">
@@ -52,7 +52,7 @@ In a new account the app then asks once: **Let your agents work on this computer
     The step then shows which of your agents are signed in on this computer. **Sign in** beside one that isn't gives you its own sign-in command to run in a terminal; the step shows it within seconds. One that wasn't found on this computer has **Download** beside it. To use an API key instead, choose **Add an API key**.
   </Step>
   <Step title="Where your agents work">
-    After **Allow** this computer connects by itself, and the setup goes past this step. Otherwise choose **Use this computer**. The app runs a worker here, where your agents run their commands and which keeps your projects. When Git is missing or old, the step says what to do. To let your agents work on a server or another computer, open **Use a server or another computer**.
+    After **Allow** this computer connects by itself, and the setup goes past this step. Otherwise choose **Use this computer**. The app runs a worker here, where your agents run their commands and which keeps your projects. When Git is missing or old, the step says what to do; on Windows the app gets Git for Windows by itself. To let your agents work on a server or another computer, open **Use a server or another computer**.
   </Step>
   <Step title="Browser (optional)">
     After **Allow** it connects by itself, and the setup goes past this step. Otherwise choose **Connect Google Chrome** to give your agents a Google Chrome of their own on this computer, or **Skip for now**. When Google Chrome isn't installed, the step says where to get it.
@@ -63,8 +63,6 @@ In a new account the app then asks once: **Let your agents work on this computer
 </Steps>
 
 The app always asks before it installs something here. What a server may install is in **Settings → This computer**, where you can take it back. What you connect here also starts with the app from then on. Turn that off for each in **Settings → This computer**.
-
-On Windows, you connect Claude Code, Codex and Antigravity with a command in PowerShell, and your projects need a worker: [one on this PC](/get-started/windows-worker) or [a server](/get-started/cloud-server). The setup shows the commands for both.
 
 ## Several servers
 
@@ -79,12 +77,23 @@ When you use several servers, notifications and the window's title name the serv
 
 To stop using a server in the app, choose **Server → Remove Server**. The app stops the worker, browser and Octomerge Connect it runs for that server, and its notifications, and asks again before it installs them for that server later. The command-line tools on the computer stay signed in there; choose the server with **Other Server…** to use it in the app again.
 
+## Notifications
+
+While its window isn't in front, also while it is closed, the app notifies you when:
+
+- an agent asks you something;
+- an agent sends you a notification;
+- a task finishes and you haven't looked at its chat for half a minute;
+- a chat stops unexpectedly.
+
+Click a notification to open its chat. **This computer** in **Settings → Notifications** has a switch for each, and one for all of them. To hear nothing of one chat, choose **Mute chat** in its menu (**⋯**).
+
 ## This computer's worker and browser
 
 The first time you start the worker or the browser, the app asks before it installs them, and names the server they serve. If you cancel, nothing is installed, and **Start** asks again. The app installs them, and the Bun and Node.js they run on if your computer lacks them, into its own folder, at the version your server expects. Their output is in **Settings → This computer**.
 
 - **In the worker menu.** This computer is at the top of a chat's worker menu, under **This computer**, whether its worker runs or not: with what the worker is doing, or why it didn't start, and **Start** or **Stop**. **Stop** asks first while agents work there, or commands or terminals run. **Settings → This computer** and the tray's menu start and stop it too.
-- **The app's own worker.** The app runs one worker of its own, labelled with your computer's name followed by `-desktop`, with its state in `~/.local/share/otti-desktop/worker`. Workers you start yourself with `otti-worker start`, on this computer or in WSL on Windows, are separate workers: they never stop the app from starting its own, and the worker menu lists them with your other workers, the ones that run on this computer marked "this computer". If you used an earlier version of the app, its worker, labelled with your computer's name, stays in your list of workers, disconnected, until you remove it in **Settings → Workers**.
+- **The app's own worker.** The app runs one worker of its own, labelled with your computer's name followed by `-desktop`, with its state and your projects in `~/.local/share/otti-desktop/worker`, or on Windows in the folder that the app's question names. Workers you start yourself with `otti-worker start`, on this computer or in WSL on Windows, are separate workers: they never stop the app from starting its own, and the worker menu lists them with your other workers, the ones that run on this computer marked "this computer". If you used an earlier version of the app, its worker, labelled with your computer's name, stays in your list of workers, disconnected, until you remove it in **Settings → Workers**.
 - **Stopping the worker.** **Stop** ends the commands and terminals it runs, your agents' included, and so do quitting the app and signing out. They get up to 10 seconds to clean up, so stopping or quitting can take that long.
 - **Your agents' Chrome.** It opens in the background when an agent first needs it, not when the app starts, and closes after 10 minutes without tabs. Its windows are dark violet with Octomerge's octopus in the tab bar, and on a Mac its icon in the Dock wears the octopus too ([Telling it from your own Chrome](/get-started/browser#telling-it-from-your-own-chrome)). You can quit it at any time: it opens again, still signed in to its sites, when an agent opens a tab.
 - **Stopping the browser.** **Stop**, quitting the app and signing out leave the Chrome your agents use open, with its tabs. The next time the browser starts, it connects to that Chrome again. Quit that Chrome yourself when you don't need it. A browser that you stop while it is still starting closes the Chrome that it just opened.
@@ -92,7 +101,9 @@ The first time you start the worker or the browser, the app asks before it insta
 - **After a crash or a force quit.** If the app ends without stopping its worker and you open it again soon after, the worker it left may still run for a moment. The app never starts a second one beside it. With **Start with the app** on, it starts its own once that one has stopped. Otherwise it shows the worker as stopped, says why, and offers **Start**.
 - **Awake while agents work.** While agents work on this computer, it doesn't go to sleep by itself, and the tray's menu says **Keeping this computer awake**. Turn that off with **Keep awake while agents work** in **Settings → This computer**; closing a laptop's lid still puts it to sleep ([Keep the computer awake](/get-started/add-worker#keep-the-computer-awake)).
 - On macOS and Linux, the worker needs Git 2.42 or newer. The browser needs Google Chrome.
-- **On Windows**, the computer connects as a [remote](/get-started/add-remote), and the worker menu marks it **Remote**. Agents can run commands on it, but chats can't run there. Agents' commands run in Git Bash, or in PowerShell while [Git for Windows](https://git-scm.com/download/win) isn't installed. After you install it, stop and start the remote to use Git Bash. For chats to run on that PC, [run a worker on it](/get-started/windows-worker) beside the app. Octomerge Connect doesn't run on Windows yet: run it in WSL.
+- **The folder for your projects on Windows** is `%LOCALAPPDATA%\otti`. To use another one, such as one on a bigger disk, choose **Change Folder…** when the app asks whether to install the worker. The folder has to be on a disk of this computer that is formatted as NTFS or ReFS, and not in OneDrive or another folder that a program synchronizes. To change it later, choose **Revoke** in **Settings → This computer** and start the worker again: the app asks once more, and downloads your projects into the new folder. Delete the old folder yourself.
+- **On Windows**, agents' commands run in Git Bash. When [Git for Windows](https://git-scm.com/download/win) isn't installed, the app downloads its own copy for them. The app doesn't start Octomerge Connect there yet: [run it in PowerShell](/platform/your-agents#connect-a-computer).
+- **A PC that ran the app before version 0.1.18** was connected as a [remote](/get-started/add-remote), and stays one under the same name. For chats to run on it, start its worker in **Settings → This computer**. The worker's name ends with `-worker` then.
 
 ## A macOS VM for your agents
 
@@ -133,7 +144,7 @@ Every worker keeps a copy of every branch of your projects, and a change on any 
 - **A project's menu** has **Reveal in Finder** and **Copy path** for the project's folder, which holds a folder for each of its branches.
 - **Another editor**, such as PyCharm: in **Settings → This computer → Branches on this computer**, choose **Another application** and pick it in the dialog that opens (on macOS the app, on Windows its `.exe`, such as `bin\pycharm64.exe` in PyCharm's folder, on Linux its program, such as `bin/pycharm.sh`). The menus then say **Open in** and its name, which you can change there.
 
-The copy is the app's own worker's while it runs, else that of another worker of yours on this computer. On Windows, where the app connects as a remote, [a worker you run yourself](/get-started/windows-worker), in Windows or in WSL, keeps your projects: the app finds it while it runs, File Explorer shows its folders, and VS Code opens them (those in WSL with its WSL extension). Settings → This computer shows where your projects are.
+The copy is the app's own worker's while it runs, else that of another worker of yours on this computer. That can be one in WSL: File Explorer shows its folders, and VS Code opens them with its WSL extension. Settings → This computer shows where your projects are.
 
 The folder is the branch itself, kept in step with every worker in both directions: what you change there reaches the branch everywhere, also where an agent works on it, and so do files your editor writes into it (such as `.idea/`, unless the project's `.gitignore` leaves it out). Don't switch branches in it (`git switch`, or your editor's branch picker): each branch has a folder of its own.
 
@@ -147,6 +158,6 @@ Uninstall Octomerge in Windows' own **Settings → Apps**. The app quits first, 
 
 What your agents left on this computer stays:
 
-- **The logs and artifacts of this computer's remote**, in `%USERPROFILE%\.local\share\otti-desktop`. To delete them and take the remote off your lists, remove it in **Settings → Workers** before you uninstall the app ([A machine's settings](/get-started/add-worker#a-machine’s-settings)).
+- **This computer's copy of your projects**, in `%LOCALAPPDATA%\otti` or the folder you chose, which the uninstaller names, and the logs and artifacts of its remote, in `%USERPROFILE%\.local\share\otti-desktop`. To delete them and take this computer off your lists, remove its worker and its remote in **Settings → Workers** before you uninstall the app ([A machine's settings](/get-started/add-worker#a-machine’s-settings)). Your other workers keep your projects.
 - **Your browser's Chrome profile**, with its sign-ins and downloads, in `%USERPROFILE%\.local\share\otti-browser`. The Chrome your agents used stays open too. Quit it, and delete the folder if you no longer need it.
 - **The computer's sign-in**, which `otti` and `otti-browser` use as well. To sign the computer out, choose **Sign out** in the app's **Settings → This computer** before you uninstall it.
