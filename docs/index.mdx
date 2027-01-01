@@ -6,7 +6,7 @@ description: "An agent workspace using your machines and model access."
 Octomerge brings project files, chats, and agent tools into one workspace. Connect your agents and a computer they work on, with [the desktop app](/get-started/desktop#set-up-this-computer), with [a coding agent](/get-started/agentic-setup) or through the web checklist. On octomerge.dev you start on the [Free plan](#plans). New accounts start with no workers. Choose your worker and a project, then ask the agent for a useful change.
 
 <Columns cols={2}>
-  <Card title="Set up with the desktop app" icon="laptop" href="/get-started/desktop#set-up-this-computer">Connect your agents and this computer with one button each.</Card>
+  <Card title="Set up with the desktop app" icon="laptop" href="/get-started/desktop#set-up-this-computer">Sign in, and your agents and this computer connect by themselves.</Card>
   <Card title="Set up with a coding agent" icon="sparkles" href="/get-started/agentic-setup">Paste one prompt into Claude Code or Codex to connect your models and workers.</Card>
   <Card title="Connect a worker" icon="server" href="/get-started/add-worker">Connect your own machine or VPS and choose where project commands run.</Card>
   <Card title="Worker hosting guides" icon="map" href="https://octomerge.dev/blog/guides">CLI-first guides for your own computer, Hetzner VPS, beam.cloud, boat.dev, and GCP.</Card>
@@ -37,7 +37,7 @@ Octomerge takes a limited number of paying accounts at a time (seats), and an ac
 
 ### Set up with the desktop app
 
-On a Mac or a Linux computer, [download the desktop app](/get-started/desktop#download) and sign in. Its setup connects your agents, this computer and its browser with one button each ([Set up this computer](/get-started/desktop#set-up-this-computer)).
+[Download the desktop app](/get-started/desktop#download) for macOS, Windows or Linux, and sign in. Your agents, this computer and a browser for your agents then connect by themselves ([Set up this computer](/get-started/desktop#set-up-this-computer)).
 
 ### Set up with a coding agent
 
@@ -51,7 +51,7 @@ Your coding agent reads `https://octomerge.dev/setup.md` (also served at `https:
 
 ### Set up your workspace
 
-After you sign in without models and a worker already connected, Octomerge opens **Set up your workspace**. At the top, a browser on a Mac, a Windows PC or a Linux computer offers the desktop app, with the prompt for Claude Code and Codex right under it. Below, under **Without the app**, is a checklist with one step open at a time. In the desktop app, the same steps [start with a button](/get-started/desktop#set-up-this-computer):
+After you sign in without models and a worker already connected, Octomerge opens **Set up your workspace**. At the top, a browser on a Mac, a Windows PC or a Linux computer offers the desktop app, with the prompt for Claude Code and Codex right under it. Below, under **Without the app**, is a checklist with one step open at a time. In the desktop app, the same steps [connect by themselves or start with a button](/get-started/desktop#set-up-this-computer):
 
 1. **Your agents** gives your chats their models. Its first choice, **Connect your agents**, opens **Settings → Your agents** in a new tab to bring the coding agents you already use, such as Claude Code and Codex ([Bring your own agents](/platform/your-agents)); once your computer is connected with an agent that is signed in, the step is done. Or choose **Add an API key**.
 2. **Worker** connects the machine where agents run commands and hold your workspace, with the same steps as the **Add worker or remote** dialog ([Connect a worker](/get-started/add-worker)). At the top, **Set up with an agent** gives you a copyable prompt (`Add a new worker to my Octomerge workspace: https://octomerge.dev/setup.md#add-a-worker`) that works in a coding harness like Claude Code or Codex, or in any Octomerge chat. Below it come numbered steps that check off as you run them: install the CLIs, sign in (approving the paired code right on the page), and start the worker with a name; **Use an enrollment token** makes a one-time token for a headless server or container instead. Once the worker connects, the step shows it with its detected tools (`git`, Node.js, Bun, and Docker) and asks what it is for; **Add another** starts another round.
