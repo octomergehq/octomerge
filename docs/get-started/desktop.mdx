@@ -77,6 +77,17 @@ When you use several servers, notifications and the window's title name the serv
 
 To stop using a server in the app, choose **Server → Remove Server**. The app stops the worker, browser and Octomerge Connect it runs for that server, and its notifications, and asks again before it installs them for that server later. The command-line tools on the computer stay signed in there; choose the server with **Other Server…** to use it in the app again.
 
+## Notifications
+
+While its window isn't in front, also while it is closed, the app notifies you when:
+
+- an agent asks you something;
+- an agent sends you a notification;
+- a task finishes and you haven't looked at its chat for half a minute;
+- a chat stops unexpectedly.
+
+Click a notification to open its chat. **This computer** in **Settings → Notifications** has a switch for each, and one for all of them. To hear nothing of one chat, choose **Mute chat** in its menu (**⋯**).
+
 ## This computer's worker and browser
 
 The first time you start the worker or the browser, the app asks before it installs them, and names the server they serve. If you cancel, nothing is installed, and **Start** asks again. The app installs them, and the Bun and Node.js they run on if your computer lacks them, into its own folder, at the version your server expects. Their output is in **Settings → This computer**.
