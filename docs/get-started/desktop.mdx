@@ -29,7 +29,7 @@ The file you get is named for its version, as in `octomerge-<version>-mac-arm64.
 
 Open the app and choose **Sign in with your browser**. Your browser asks once whether to authorize the app, and names the computer and your account. Choose **Authorize**, and the app is signed in; it never asks for your password. It gets **Full access** to your account: whoever uses the app can do everything you can in Octomerge, so authorize it only on a computer of your own. It can then also run the coding agents there for your chats, which is a sign-in of its own.
 
-Above that button is **Let my agents work on this computer**, ticked. The app then starts a worker on this computer once you're signed in, and from then on whenever the app starts. Your agents can then run commands on this computer and use its files, as you can, and your projects are kept there. On your first computer, a Chrome for your agents starts with it. On Windows the folder for your projects stands under it: choose **Change…** for another one. Untick it, and nothing for your agents starts on this computer until you start it yourself. A computer that you use only as a [remote](/get-started/add-remote) doesn't ask, and stays one.
+Above that button is **Let my agents work on this computer**, ticked. The app then starts a worker on this computer once you're signed in, and from then on whenever you [log in to this computer](#opening-at-login). Your agents can then run commands on this computer and use its files, as you can, and your projects are kept there. On your first computer, a Chrome for your agents starts with it. On Windows the folder for your projects stands under it: choose **Change…** for another one. Untick it, and nothing for your agents starts on this computer until you start it yourself. A computer that you use only as a [remote](/get-started/add-remote) doesn't ask, and stays one.
 
 - If you're signed out in your browser, or new to Octomerge, you sign in or sign up there first and then come back to the question.
 - **Authorize** may first ask you to [confirm it's you](/get-started/sign-in#confirming-it’s-you).
@@ -65,6 +65,14 @@ If **Let my agents work on this computer** was ticked when you signed in, your a
 </Steps>
 
 What you connect here also starts with the app from then on. Turn that off for each in **Settings → This computer**, which also lists what a server may install here. **Revoke** there stops all of it until you start it again.
+
+### Opening at login
+
+While something you connected starts with the app, the app opens by itself when you log in to this computer, in the tray or the menu bar without its window. So your agents find this computer again after a restart. If you only use the app for your chats, it doesn't.
+
+Turn it off with **Open at login** in **Settings → This computer**, or in your system's own list: **Startup apps** in Windows' settings, **Login Items** in a Mac's System Settings, or your Linux desktop's autostart settings. Once you have chosen, here or there, the app keeps to that.
+
+Did your app already run a worker, a browser or your agents before version 0.1.20? Then it stays as it was: turn on **Open at login** if you want it.
 
 ## Several servers
 
