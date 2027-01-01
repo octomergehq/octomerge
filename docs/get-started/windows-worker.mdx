@@ -3,7 +3,9 @@ title: "Run a worker on Windows"
 description: "Connect a Windows PC as a worker, natively or in WSL2."
 ---
 
-A worker runs natively on Windows 11 on x64 (Windows 10 version 1809 or newer should work too). It keeps a copy of every branch on your PC, and agents run their commands there, in Git Bash or PowerShell, with your Windows account's tools.
+A worker runs natively on Windows 10 (version 1809 or newer) and Windows 11, on x64. It keeps a copy of every branch on your PC, and agents run their commands there, in Git Bash or PowerShell, with your Windows account's tools.
+
+[The desktop app](/get-started/desktop) installs and runs one for you. This page is about a worker that you start yourself, with other options than the app's or on a PC without the app.
 
 - For projects that need Linux, run the worker [in WSL2](#in-wsl2) instead, the Linux that Windows includes.
 - To let agents run commands on the PC without keeping your workspace on it, connect it as [a remote](/get-started/add-remote#on-windows).
@@ -27,6 +29,18 @@ otti-worker start --label my-pc
 ```
 
 Bun puts the commands in `%USERPROFILE%\.bun\bin`, which its installer adds to your `PATH`.
+
+### If Windows blocks the command
+
+"An Application Control policy has blocked this file" in PowerShell, or "blocked by your organization's Device Guard policy" in cmd, means that Smart App Control is on, a protection that Windows 11 can turn on by itself on a new PC. It blocks the small programs that Bun makes for commands, such as `otti-worker.exe`, but not the commands that npm installs:
+
+```powershell
+npm install --global @octomerge/otti-worker @octomerge/otti --registry https://npm.octomerge.dev
+otti-worker.cmd auth
+otti-worker.cmd start --label my-pc
+```
+
+Keep the `.cmd` in PowerShell, which refuses npm's other form of the command until you allow scripts. The same goes for `otti`, for [the browser client](/get-started/browser#on-windows) and for a remote. In the shortcut below, the program is then `%APPDATA%\npm\otti-worker.cmd`.
 
 The first start copies your workspace to the PC. Microsoft Defender checks each file of it, so this takes longer than on a Mac or on Linux: about a minute and a half for 120,000 files on a PC with an NVMe disk. After that the worker synchronizes within seconds, like any other.
 
@@ -99,12 +113,12 @@ curl -fsSL https://bun.sh/install | bash
 source ~/.bashrc
 bun install --global --backend=copyfile --exact @octomerge/otti-worker @octomerge/otti --registry https://npm.octomerge.dev
 otti-worker auth
-otti-worker start --label my-pc
+otti-worker start --label my-pc-wsl
 ```
 
-Ubuntu 24.04's Git, 2.43, is new enough. For a remote instead of a worker, sign in with `otti-worker auth --remote` and start it with `otti-worker start --remote --label my-pc` ([Connect a remote](/get-started/add-remote)).
+Ubuntu 24.04's Git, 2.43, is new enough. For a remote instead of a worker, sign in with `otti-worker auth --remote` and start it with `otti-worker start --remote --label my-pc-wsl` ([Connect a remote](/get-started/add-remote)).
 
-Keep the worker's files in Ubuntu, where they are by default, rather than under `/mnt/c`: Windows' drive is much slower from WSL. To Octomerge, Ubuntu and Windows are two machines, each with its own sign-in: a worker in Ubuntu and one on Windows run side by side, with a label each.
+Keep the worker's files in Ubuntu, where they are by default, rather than under `/mnt/c`: Windows' drive is much slower from WSL. To Octomerge, Ubuntu and Windows are two machines, each with its own sign-in: a worker in Ubuntu and one on Windows run side by side, so give each its own label.
 
 ### Start the Ubuntu worker when you sign in
 
@@ -114,7 +128,7 @@ Windows stops a WSL distribution once nothing runs in it, so a worker you start 
 cat > ~/start-otti-worker.sh <<'EOF'
 #!/bin/bash
 export PATH="$HOME/.bun/bin:$PATH"
-exec otti-worker start --label my-pc >> ~/otti-worker.log 2>&1
+exec otti-worker start --label my-pc-wsl >> ~/otti-worker.log 2>&1
 EOF
 ```
 
